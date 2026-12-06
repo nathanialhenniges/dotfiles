@@ -54,7 +54,7 @@ class OrcaTunnelsTest(unittest.TestCase):
                 result = run('install')
                 self.assertEqual(result.returncode, 0, result.stderr)
             cloud, mini = self.agent(home, 'cloud'), self.agent(home, 'mini')
-            self.assertTrue(cloud['RunAtLoad'] and cloud['KeepAlive'])
+            self.assertFalse(cloud['RunAtLoad'] or cloud['KeepAlive'])
             self.assertFalse(mini['RunAtLoad'] or mini['KeepAlive'])
             args = cloud['ProgramArguments']
             self.assertEqual(args[0], '/usr/bin/ssh')
@@ -100,6 +100,23 @@ class OrcaTunnelsTest(unittest.TestCase):
             result = run('status', 'nope')
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('unknown tunnel', result.stderr)
+
+    def test_orca_mbp_requires_existing_private_agent_and_token(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home, run = self.fixture(tmp)
+            result = run('restart', 'orca-mbp')
+            self.assertNotEqual(result.returncode, 0)
+            agent = home / 'Library/LaunchAgents/com.mrdemonwolf.cloudflared.mbp-orca.plist'
+            token = home / '.config/cloudflared/macbook-orca.token'
+            agent.parent.mkdir(parents=True)
+            agent.write_text('<plist/>')
+            token.parent.mkdir(parents=True)
+            token.write_text('secret-token')
+            result = run('restart', 'orca-mbp')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertNotIn('secret-token', result.stdout)
+            self.assertIn('kickstart -k gui/501/com.mrdemonwolf.cloudflared.mbp-orca',
+                          (home / 'launchctl-calls').read_text())
 
 
 if __name__ == '__main__':

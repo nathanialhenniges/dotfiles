@@ -33,14 +33,15 @@ Ask about the audience, tone, key example, timing, and call to action only when 
 
 ## Media handoff
 
-Mobbin is Nathanial's iPhone VTuber recording app. AirDrop recordings arrive in `~/Downloads`; OBS recordings are saved under `~/Movies`. Preserve the original filenames. On Nathanial's Mac, the current recording destinations are:
+Nathanial now records in Vear on iPhone and AirDrops its recordings into `~/Downloads`. He reports no hand tracking and limited manually selectable facial emotes in this setup; favor pauses, voice and occasional supported facial cues over hand gestures. His previous Moblin recording route expired, but retain support for its old filenames. Preserve original filenames. On Nathanial's Mac, the recording destinations are:
 
 ```text
+~/Movies/Recordings/Vear/
 ~/Movies/Recordings/Mobbin/
 ~/Movies/Recordings/OBS/
 ```
 
-The October 20 local workflow notes record active Forel rules for matching iPhone recordings and Mac mini OBS recordings. Dummy routing passed; real video playback and the full edit/export round trip remain unverified. ChatGPT Web cannot inspect the current watcher or move Mac files. The local layout for any video type uses its date and title:
+Forel's Downloads rules route UUID-named MP4s, such as `27DED70B-8DBE-4EE5-B445-7778A536B066.mp4`, to `Vear/`; legacy `Recording_YYYY-MM-DD_HHMMSS.mp4` files to `Mobbin/`; and `OBS-MacMini_YYYY-MM-DD HH-MM-SS.mkv`, `.mp4` or `.mov` files to `OBS/`. The UUID rule requires the entire extensionless UUID name and MP4 extension, accepts uppercase/lowercase hex, and does not scan subfolders. Any UUID-named MP4 can match regardless of its app; renamed files and AirDrop duplicate suffixes need review. Do not broaden it to every video in Downloads. Current verification is recorded in the local workflow summary; real iPhone footage and the full edit/export round trip still need testing. ChatGPT Web cannot inspect the current watcher or move Mac files. The local layout for any video type uses its date and title:
 
 ```text
 YouTube/
@@ -54,7 +55,7 @@ YouTube/
             └── upload-kit.pdf
 ```
 
-The local base is `~/Movies/Final Cut Projects/YouTube`. Import selected takes using Copy to Library and retain the originals in their recording folders until a complete Drive backup is verified. Drive uses `Editing` for closed editing-library backups, `To Upload` for ready upload files, and `Uploaded` for the completed library plus Publish assets, each under year/date-video-title. Existing Thumbnails and channel banner remain. Follow the final ZIP/PDF checklist in SKILL.md; Forel routes only matching Mobbin filenames to the general Mobbin Recordings folder and cannot select an episode.
+The local base is `~/Movies/Final Cut Projects/YouTube`. Import selected takes using Copy to Library and retain the originals in their recording folders until a complete Drive backup is verified. Drive uses `Editing` for closed editing-library backups, `To Upload` for ready upload files, and `Uploaded` for the completed library plus Publish assets, each under year/date-video-title. Existing Thumbnails and channel banner remain. Follow the upload handoff in SKILL.md; Forel sorts recordings into general intake folders and cannot select an episode. Prefer the existing watcher over adding manual sorting or another automation service.
 
 The iPhone sample filename `Recording_2026-10-19_031354.mp4` shows the pattern `Recording_YYYY-MM-DD_HHMMSS.mp4`. It was shared to demonstrate the filename format, not as an episode or a broken transfer.
 
@@ -97,7 +98,7 @@ The current **YouTube Videos** board is under Creator → Content. Each card inc
 | Textream | Yes | Teleprompter for the approved script; already installed. |
 | Final Cut Pro | Yes | Main edit, reusing the existing YouTube template. |
 | Prefab | Configured locally | Date/title template passed a temporary folder test; local folders only. |
-| Forel | Configured locally | iPhone/Mac mini routing passed dummy-file tests; real video round trip remains unverified. |
+| Forel | Configured locally | UUID iPhone intake plus legacy iPhone/Mac mini rules; see local workflow summary for verification. |
 | Clop | Optional | Image/video file compression only when a concrete file-size problem appears. |
 | Other apps from the original shortlist | Not in the first workflow | Revisit only when a specific need appears. |
 

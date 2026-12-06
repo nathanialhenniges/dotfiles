@@ -7,7 +7,8 @@ fi
 export ZSH="$HOME/.oh-my-zsh"
 plugins=(git fzf-tab zsh-autosuggestions zsh-syntax-highlighting)
 ZSH_THEME="robbyrussell"
-[[ -x "$(command -v oh-my-posh 2>/dev/null)" ]] && ZSH_THEME=""
+# Keep the Oh My Zsh prompt when the optional Oh My Posh theme is absent.
+[[ -x "$(command -v oh-my-posh 2>/dev/null)" && -f "$HOME/.config/ohmyposh/mrdemonwolf.omp.json" ]] && ZSH_THEME=""
 
 # Remote terminals must reach a prompt without waiting for updater input.
 zstyle ':omz:update' mode reminder

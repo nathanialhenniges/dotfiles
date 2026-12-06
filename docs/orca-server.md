@@ -35,7 +35,7 @@ The wrapper activates an existing default fnm Node version for agent commands.
 
 ## Connect from the laptop
 
-On the Mac, let launchd keep the forwards for you:
+On the Mac, install the manual forward controls:
 
 ```bash
 bash install.sh --orca-tunnels-only        # add --dry-run to preview
@@ -44,14 +44,20 @@ orca-tunnels status                        # start | stop | restart [cloud|mini]
 
 | Tunnel | Local port | SSH alias | Behaviour |
 |---|---|---|---|
-| `cloud` | 16768 | `mrdemonwolf-dev` | Starts at login, restarts within ~30 s if it drops |
+| `cloud` | 16768 | `mrdemonwolf-dev` | Manual: `orca-tunnels start cloud` |
 | `mini` | 16769 | `mdws-mini-dev` | Manual: `orca-tunnels start mini` (Cloudflare may need a browser sign-in) |
 
 The script holds only SSH alias names; addresses and keys stay in
 `~/.ssh/config`. Forwards bind `127.0.0.1` only, use `BatchMode` (no
 prompts), and log to `~/Library/Logs/orca-tunnels/`. `orca-tunnels stop`
-lasts until the next login or start; `orca-tunnels uninstall` removes it all.
+lasts until the next start; `orca-tunnels uninstall` removes it all.
 Edit `TUNNELS` in `scripts/orca-tunnels.sh` to change aliases or modes.
+
+The MacBook Pro's `orca-mbp.mrdemonwolf.dev` hostname uses a separate
+Cloudflare Tunnel connector, not an SSH forward. Manage its existing LaunchAgent
+from this Mac with `orca-tunnels status orca-mbp`, `orca-tunnels restart
+orca-mbp`, or `orca-tunnels start orca-mbp`. Its token stays in
+`~/.config/cloudflared/macbook-orca.token` and is never printed.
 
 Manual fallback, if you are not on your own Mac. Keep this running for the
 Linux server:
@@ -73,9 +79,8 @@ bash ~/dotfiles/scripts/setup-orca-server.sh --pairing-link
 ```
 
 Paste it into Orca's **Settings → Remote Orca Servers → Add server**. Keep the
-link private. With `orca-tunnels`, the cloud forward returns by itself after
-sleep or a restart; start `mini` again when you need it. Manual forwards must be
-reopened by hand. A stale entry paired to an old machine needs a fresh pairing, not a
+link private. Start the forwards again when needed after a disconnect or restart.
+A stale entry paired to an old machine needs a fresh pairing, not a
 firewall change or a bypass of server identity checks.
 
 ## Service and pairing behavior

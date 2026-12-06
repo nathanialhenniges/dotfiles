@@ -690,8 +690,8 @@ Replicates the Claude Code + Codex setup on the box (implies
 
 `--orca-server` also configures a private Orca runtime reached through SSH.
 The targeted Mac equivalent is `bash install.sh --orca-server-only`.
-On the Mac client, `bash install.sh --orca-tunnels-only` keeps the SSH forwards
-running (`orca-tunnels status`).
+On the Mac client, `bash install.sh --orca-tunnels-only` installs manual SSH
+forward controls (`orca-tunnels start cloud` or `orca-tunnels start mini`).
 See [Orca server setup](docs/orca-server.md) for pairing and client commands.
 
 ### Android development with a physical device on macOS
