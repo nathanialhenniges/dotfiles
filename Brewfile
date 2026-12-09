@@ -114,9 +114,9 @@ cask "shottr"
 cask "stablyai/orca/orca", trusted: true
 cask "steipete/tap/codexbar", trusted: true
 cask "tablepro"
-cask "tailscale-app"
 cask "telegram"
 cask "transmit"
+cask "twingate"
 cask "upscayl"
 cask "visual-studio-code"
 cask "voiceink"
