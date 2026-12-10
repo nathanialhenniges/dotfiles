@@ -53,7 +53,6 @@ brew "mas"
 brew "mobile-dev-inc/tap/maestro", trusted: true
 brew "mole"
 brew "mrdemonwolf/den/iconwolf", trusted: true
-brew "mrdemonwolf/den/obs-backup", trusted: true
 brew "ncdu"
 brew "nmap"
 brew "openssh"

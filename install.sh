@@ -28,7 +28,7 @@ apply_macos_dotfiles() (
     ".nuxtrc:.nuxtrc:644"
     ".config/ohmyposh/mrdemonwolf.omp.json:.config/ohmyposh/mrdemonwolf.omp.json:644"
     ".config/ghostty/config:Library/Application Support/com.mitchellh.ghostty/config:644"
-    ".scripts/yt-video-backup:.scripts/yt-video-backup:755"
+    ".scripts/yt-archive-project:.scripts/yt-archive-project:755"
   )
 
   mode_of() {

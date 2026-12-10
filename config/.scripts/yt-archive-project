@@ -2,8 +2,8 @@
 set -euo pipefail
 
 if [ "$#" -ne 1 ] || [ -z "$1" ]; then
-  echo 'Usage: yt-video-backup <project-folder-or-absolute-path>' >&2
-  echo 'Example: yt-video-backup 2026/2026-11-03-my-video' >&2
+  echo 'Usage: yt-archive-project <project-folder-or-absolute-path>' >&2
+  echo 'Example: yt-archive-project 2026/2026-11-03-my-video' >&2
   exit 1
 fi
 

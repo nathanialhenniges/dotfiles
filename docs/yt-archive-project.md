@@ -19,7 +19,7 @@ Drive folder and checks the local copy. You then confirm the cloud upload.
 ## Quick checklist
 
 - [ ] Close Final Cut Pro, Motion, Logic Pro, and Compressor.
-- [ ] Run `yt-video-backup '2026/2026-11-03-my-video'` with your actual folder name.
+- [ ] Run `yt-archive-project '2026/2026-11-03-my-video'` with your actual folder name.
 - [ ] Wait for **Local copy verified**.
 - [ ] Wait for Google Drive to say **Up to date**.
 - [ ] Check the library and exported video on Drive's website.
@@ -57,15 +57,15 @@ from the repo root:
 ./install.sh --apply-only
 ```
 
-It installs `~/.scripts/yt-video-backup`, the short alias, and the shell
+It installs `~/.scripts/yt-archive-project`, the short alias, and the shell
 config that reads `~/.secrets`. If you only want this one script, use:
 
 ```bash
 mkdir -p "$HOME/.scripts"
-install -m 755 config/.scripts/yt-video-backup "$HOME/.scripts/yt-video-backup"
+install -m 755 config/.scripts/yt-archive-project "$HOME/.scripts/yt-archive-project"
 ```
 
-With the one-script method, type `~/.scripts/yt-video-backup` in place of
+With the one-script method, type `~/.scripts/yt-archive-project` in place of
 the short alias unless you set up that alias separately.
 
 ### 2. Connect Drive
@@ -83,7 +83,7 @@ main `YouTube` folder, which helps catch a wrong account or location.
 ### 3. Add the private variable
 
 Copy the line from the
-[example file](../examples/yt-video-backup.env.example) into `~/.secrets`.
+[example file](../examples/yt-archive-project.env.example) into `~/.secrets`.
 Replace the example account name with your `GoogleDrive-...` folder name from
 `~/Library/CloudStorage/`. Stop **before** `/My Drive`:
 
@@ -102,12 +102,12 @@ Open a new terminal. Check setup without printing the account path:
 
 ```bash
 test -d "$MEDIA_BACKUP_DRIVE/My Drive/MultiMedia Projects/Social Media/YouTube" && echo 'Drive folder ready'
-command -v yt-video-backup
+command -v yt-archive-project
 ```
 
 The first line should print `Drive folder ready`. The second should find the
 alias with the full dotfiles install. With the one-script install, check
-`test -x "$HOME/.scripts/yt-video-backup"` instead, and load your variable
+`test -x "$HOME/.scripts/yt-archive-project"` instead, and load your variable
 with `source "$HOME/.secrets"` in that terminal if your shell does not
 already do so.
 
@@ -120,18 +120,18 @@ variable loaded:
 ```bash
 mkdir -p "$HOME/Movies/Final Cut Projects/YouTube/2026/backup-demo/Publish"
 printf 'dummy backup test\n' > "$HOME/Movies/Final Cut Projects/YouTube/2026/backup-demo/Publish/README.txt"
-yt-video-backup '2026/backup-demo'
+yt-archive-project '2026/backup-demo'
 ```
 
 With the one-script install, replace the last line with
-`~/.scripts/yt-video-backup '2026/backup-demo'`. Wait for **Up to date**, then
+`~/.scripts/yt-archive-project '2026/backup-demo'`. Wait for **Up to date**, then
 find `Editing/2026/backup-demo/Publish/README.txt` on Drive's website. The
 command refuses another run with the same name because the backup exists.
 Keep the dummy folders until you have inspected them; remove only those
 exact `backup-demo` folders when you are ready.
 
 For a temporary script check with **no Drive copy**, run
-`bash tests/test_yt_video_backup.sh` from this repo. It creates and removes
+`bash tests/test_yt_archive_project.sh` from this repo. It creates and removes
 its own fixture.
 
 ## Back up a real video
@@ -142,7 +142,7 @@ its own fixture.
 3. Run the command, replacing the example with your real folder name:
 
    ```bash
-   yt-video-backup '2026/2026-11-03-my-video'
+   yt-archive-project '2026/2026-11-03-my-video'
    ```
 
 An absolute source path also works if it points inside the same
@@ -200,7 +200,7 @@ For a non-interactive local agent shell, use this form. It loads the private
 variable without printing the contents of `~/.secrets`:
 
 ```bash
-zsh -c 'source "$HOME/.secrets"; "$HOME/.scripts/yt-video-backup" "$1"' _ '2026/2026-11-03-my-video'
+zsh -c 'source "$HOME/.secrets"; "$HOME/.scripts/yt-archive-project" "$1"' _ '2026/2026-11-03-my-video'
 ```
 
 The agent can check remote visibility through a connected Drive tool or the

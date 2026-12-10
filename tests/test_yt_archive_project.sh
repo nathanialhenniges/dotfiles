@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-script="$(cd "$(dirname "$0")/.." && pwd)/config/.scripts/yt-video-backup"
+script="$(cd "$(dirname "$0")/.." && pwd)/config/.scripts/yt-archive-project"
 fixture=$(mktemp -d)
 trap 'rm -rf "$fixture"' EXIT
 
@@ -48,4 +48,4 @@ if env PATH="$fixture/bin:$PATH" HOME="$home" MEDIA_BACKUP_DRIVE="$drive" \
 fi
 test ! -e "$drive/My Drive/MultiMedia Projects/Social Media/YouTube/Editing/2026/2026-11-03-corrupt"
 
-echo 'yt-video-backup: copy, verification, and safety checks passed'
+echo 'yt-archive-project: copy, verification, and safety checks passed'
