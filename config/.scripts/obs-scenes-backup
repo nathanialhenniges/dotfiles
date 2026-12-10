@@ -1,0 +1,151 @@
+#!/bin/bash
+# obs-scenes-backup: zip this Mac's OBS scenes, profiles and settings to Google Drive.
+#
+# Everything is auto-detected: the OBS folder, the Drive mount, and this Mac's
+# name. Nothing needs configuring.
+#
+#   obs-scenes-backup              back up now
+#   obs-scenes-backup --dry-run    show what would happen, write nothing
+#   obs-scenes-backup --keep 20    keep the newest 20 zips for this Mac (default 10)
+#
+# Optional override: MEDIA_BACKUP_DRIVE (same variable yt-archive-project uses).
+#
+# The zip holds stream keys and tokens. It goes only to Drive, mode 600, and
+# must never be committed. The browser cache and logs are left out.
+set -euo pipefail
+
+KEEP=10
+DRY_RUN=0
+
+usage() {
+  sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
+}
+
+die() {
+  echo "obs-scenes-backup: $*" >&2
+  exit 1
+}
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --dry-run) DRY_RUN=1 ;;
+    --keep)
+      [ "$#" -ge 2 ] || die '--keep needs a number'
+      KEEP=$2
+      shift
+      ;;
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    *) die "unknown option: $1 (try --help)" ;;
+  esac
+  shift
+done
+
+[[ "$KEEP" =~ ^[1-9][0-9]*$ ]] || die '--keep must be a whole number of 1 or more'
+
+OBS_DIR="$HOME/Library/Application Support/obs-studio"
+[ -d "$OBS_DIR/basic" ] || die "no OBS config found at: $OBS_DIR"
+
+# Find the Drive mount at run time. Never create a lookalike local folder when
+# Drive is not mounted; that would "succeed" into a dead directory.
+resolve_drive() {
+  local d
+  if [ -n "${MEDIA_BACKUP_DRIVE:-}" ]; then
+    [ -d "$MEDIA_BACKUP_DRIVE/My Drive" ] && { printf '%s' "${MEDIA_BACKUP_DRIVE%/}"; return 0; }
+    return 1
+  fi
+  for d in "$HOME/Library/CloudStorage/GoogleDrive-"*/; do
+    [ -d "${d}My Drive" ] && { printf '%s' "${d%/}"; return 0; }
+  done
+  return 1
+}
+
+DRIVE=$(resolve_drive) ||
+  die 'Google Drive is not mounted. Open Drive, wait for sign-in, then retry. Nothing was written.'
+
+HOST=$(scutil --get LocalHostName 2>/dev/null || hostname -s)
+[[ "$HOST" =~ ^[A-Za-z0-9._-]+$ ]] || die "unsafe host name: $HOST"
+
+BACKUPS="$DRIVE/My Drive/Backups"
+[ -d "$BACKUPS" ] && [ ! -L "$BACKUPS" ] || die "Drive folder is missing or a symlink: $BACKUPS"
+DEST="$BACKUPS/OBS/$HOST"
+STAMP=$(date +%Y-%m-%d-%H%M%S)
+NAME="OBS-$HOST-$STAMP.zip"
+
+OBS_APP=/Applications/OBS.app
+OBS_VERSION=$(defaults read "$OBS_APP/Contents/Info" CFBundleShortVersionString 2>/dev/null || echo unknown)
+
+if pgrep -x obs >/dev/null 2>&1; then
+  echo 'Note: OBS is running. Close it first for the cleanest copy.' >&2
+fi
+
+echo "OBS:      $OBS_VERSION"
+echo "Source:   $OBS_DIR"
+echo "Target:   $DEST/$NAME"
+echo "Keep:     newest $KEEP for $HOST"
+if [ "$DRY_RUN" -eq 1 ]; then
+  echo 'Dry run: nothing written.'
+  exit 0
+fi
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+# List installed plugin bundles (skipping debug symbols), one per line.
+list_plugins() {
+  local item
+  for item in "$1"/*; do
+    [ -e "$item" ] || continue
+    case "$item" in *.dSYM) continue ;; esac
+    printf '  %s\n' "${item##*/}"
+  done
+}
+
+# A plain list of what to reinstall. The plugin binaries are not in the zip.
+{
+  echo "OBS $OBS_VERSION on $HOST, $(date '+%Y-%m-%d %H:%M')"
+  echo
+  echo 'User plugins (~/Library/Application Support/obs-studio/plugins):'
+  list_plugins "$OBS_DIR/plugins"
+  echo
+  echo 'System plugins (/Library/Application Support/obs-studio/plugins):'
+  list_plugins '/Library/Application Support/obs-studio/plugins'
+} > "$work/plugins.txt"
+
+(
+  cd "$OBS_DIR"
+  zip -rq "$work/$NAME" \
+    basic global.ini user.ini plugin_manager plugin_config \
+    -x 'plugin_config/obs-browser/*' '*.DS_Store'
+)
+(cd "$work" && zip -q "$NAME" plugins.txt)
+
+unzip -tq "$work/$NAME" >/dev/null || die 'the new zip failed its integrity check; nothing was uploaded'
+listing=$(unzip -Z1 "$work/$NAME")
+case "$listing" in
+  *basic/*) ;;
+  *) die 'the zip has no scenes or profiles; nothing was uploaded' ;;
+esac
+
+mkdir -p "$DEST"
+[ ! -L "$DEST" ] || die "refusing a symlink destination: $DEST"
+[ ! -e "$DEST/$NAME" ] || die "already exists: $DEST/$NAME"
+chmod 600 "$work/$NAME"
+mv "$work/$NAME" "$DEST/.$NAME.partial"
+mv "$DEST/.$NAME.partial" "$DEST/$NAME"
+echo "Saved:    $DEST/$NAME ($(du -h "$DEST/$NAME" | cut -f1))"
+
+# Prune old zips for this Mac only. The name pattern is strict, so nothing else
+# in the folder can match.
+pruned=0
+while IFS= read -r old; do
+  rm -f -- "$old"
+  pruned=$((pruned + 1))
+done < <(
+  find "$DEST" -maxdepth 1 -type f -name "OBS-$HOST-????-??-??-??????.zip" | sort -r | tail -n +"$((KEEP + 1))"
+)
+[ "$pruned" -eq 0 ] || echo "Pruned:   $pruned older backup(s)"
+
+echo 'Done. Wait for Google Drive to show Up to date.'

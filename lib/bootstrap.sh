@@ -50,6 +50,7 @@ config/.nuxtrc:.nuxtrc
 config/.config/ohmyposh/mrdemonwolf.omp.json:.config/ohmyposh/mrdemonwolf.omp.json
 config/.config/ghostty/config:Library/Application Support/com.mitchellh.ghostty/config
 config/.scripts/yt-archive-project:.scripts/yt-archive-project
+config/.scripts/obs-scenes-backup:.scripts/obs-scenes-backup
 EOF
 }
 

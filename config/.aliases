@@ -34,4 +34,5 @@ alias yolo="claude --dangerously-skip-permissions"
 
 # ─── Video / Media Scripts ──────────────────────────────────────────────────
 alias yt-archive-project='~/.scripts/yt-archive-project'
+alias obs-scenes-backup='~/.scripts/obs-scenes-backup'
 alias new-video='~/.scripts/new-video'

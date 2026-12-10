@@ -29,6 +29,7 @@ apply_macos_dotfiles() (
     ".config/ohmyposh/mrdemonwolf.omp.json:.config/ohmyposh/mrdemonwolf.omp.json:644"
     ".config/ghostty/config:Library/Application Support/com.mitchellh.ghostty/config:644"
     ".scripts/yt-archive-project:.scripts/yt-archive-project:755"
+    ".scripts/obs-scenes-backup:.scripts/obs-scenes-backup:755"
   )
 
   mode_of() {

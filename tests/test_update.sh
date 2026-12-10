@@ -30,6 +30,7 @@ done
 cp "$repo_dir/config/.config/ghostty/config" "$fixture/config/.config/ghostty/config"
 cp "$repo_dir/config/.config/ohmyposh/mrdemonwolf.omp.json" "$fixture/config/.config/ohmyposh/"
 cp "$repo_dir/config/.scripts/yt-archive-project" "$fixture/config/.scripts/"
+cp "$repo_dir/config/.scripts/obs-scenes-backup" "$fixture/config/.scripts/"
 cp "$repo_dir/profiles/linux-desktop/.zshrc" "$repo_dir/profiles/linux-desktop/.aliases" \
   "$fixture/profiles/linux-desktop/"
 cp "$repo_dir/profiles/linux-desktop/.config/ghostty/config" \
