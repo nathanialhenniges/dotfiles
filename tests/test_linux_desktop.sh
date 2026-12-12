@@ -34,7 +34,7 @@ run_installer() {
 
 # Keeping the profile outside config/ prevents the existing broad-copy Mac and
 # Codespaces installers from discovering and copying it into ~/linux-desktop/.
-if find "$repo_dir/config/linux-desktop" -type f -print -quit 2>/dev/null | grep -q .; then
+if find "$repo_dir/config/linux-desktop" -type f -print -quit 2>/dev/null | grep . >/dev/null; then
   fail "desktop profile leaked into config/"
 fi
 [[ -f "$profile_dir/.zshrc" && -f "$profile_dir/.aliases" ]] || fail "desktop profile is incomplete"
@@ -122,7 +122,7 @@ if env -u XDG_STATE_HOME PATH="$fake_bin:$PATH" HOME="$state_link_home" \
   "$installer" >/dev/null 2>&1; then
   fail "symbolic-link state path was accepted"
 fi
-if find "$state_link_outside" -mindepth 1 -print -quit | grep -q .; then
+if find "$state_link_outside" -mindepth 1 -print -quit | grep . >/dev/null; then
   fail "symbolic-link state target was written"
 fi
 

@@ -77,22 +77,35 @@ filter_pattern() { # extended regular expression; awk succeeds even if every lin
 }
 
 sync_file() { # source destination [strip_pattern]
-  local source=$1 destination=$2 pattern=${3:-}
+  local source=$1 destination=$2 pattern=${3:-} staged result
   if grep -Eq '(_authToken=|-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----)' "$source"; then
     echo "error: refusing to sync secrets from $source" >&2
     return 1
-  fi
-  mkdir -p "$(dirname "$destination")"
-  if [ -n "$pattern" ]; then
-    strip_local "${source##*/}" < "$source" | filter_pattern "$pattern" | portable_filter > "$destination"
   else
-    strip_local "${source##*/}" < "$source" | portable_filter > "$destination"
+    result=$?
+    [ "$result" -eq 1 ] || return "$result"
+  fi
+  mkdir -p "$(dirname "$destination")" || return 1
+  staged="$(mktemp "${destination}.tmp.XXXXXX")" || return 1
+  if ! (
+    set -o pipefail
+    if [ -n "$pattern" ]; then
+      strip_local "${source##*/}" < "$source" | filter_pattern "$pattern" | portable_filter
+    else
+      strip_local "${source##*/}" < "$source" | portable_filter
+    fi
+  ) > "$staged"; then
+    rm -- "$staged"
+    return 1
   fi
   # Filtering writes a fresh file, so the mode does not come along the way it
   # would with cp. Git tracks the executable bit and install.sh copies it back
   # out, so losing it here would ship ~/.scripts/* unrunnable.
-  [ -x "$source" ] && chmod +x "$destination"
-  return 0
+  if { [ ! -x "$source" ] || chmod +x "$staged"; } && mv -f -- "$staged" "$destination"; then
+    return 0
+  fi
+  rm -- "$staged"
+  return 1
 }
 
 strip_local() { # basename; keeps the marker, drops machine-local lines after it
@@ -278,11 +291,12 @@ fi
 # disappears from the repo and never gets reinstalled on a rebuild. Entries are
 # only ever added. Remove one by editing the Brewfile by hand.
 brewfile="$DOTFILES_DIR/Brewfile"
-dump="$(mktemp)"
-merged="$(mktemp)"
+dump="$(mktemp)" || exit 1
+trap 'rm -f "$dump"' EXIT
+merged="$(mktemp "${brewfile}.tmp.XXXXXX")" || exit 1
 trap 'rm -f "$dump" "$merged"' EXIT
 
-brew bundle dump --force --file="$dump"
+brew bundle dump --force --file="$dump" || exit 1
 # `npm link`ed globals are local checkouts, not registry packages. Recording
 # them makes a rebuild install whatever unrelated package owns that name
 # (acs is a local clone; npm's `acs` is Appcelerator).
@@ -292,25 +306,29 @@ if command -v npm >/dev/null 2>&1; then
     [ -L "$npm_root/$name" ] && sed -i '' "/^npm \"${name//\//\\/}\"/d" "$dump"
   done < <(sed -nE 's/^npm "([^"]+)".*/\1/p' "$dump")
 fi
-merge_brewfile "$brewfile" "$dump" "$merged"
+merge_brewfile "$brewfile" "$dump" "$merged" || exit 1
 added=$(comm -13 <(LC_ALL=C sort "$brewfile") <(LC_ALL=C sort "$merged") | wc -l | tr -d ' ')
-mv -f "$merged" "$brewfile"
+mv -f "$merged" "$brewfile" || exit 1
 echo "Brewfile merged ($added added, 0 removed)"
 
 # Because the merge never subtracts, the Brewfile rots silently: an app you
 # uninstalled a year ago is still queued for the next machine you build, and
 # nothing ever says so. Report it every run; only remove when asked.
-orphans="$(mktemp)"
+orphans="$(mktemp)" || exit 1
 trap 'rm -f "$dump" "$merged" "$orphans"' EXIT
-brewfile_orphans "$brewfile" > "$orphans"
+if ! brewfile_orphans "$brewfile" > "$orphans"; then
+  echo "Could not confirm the installed package inventory. No Brewfile entries were pruned." >&2
+  exit 1
+fi
 orphan_count=$(wc -l < "$orphans" | tr -d ' ')
 
 if [ "$orphan_count" -eq 0 ]; then
   echo "Brewfile is clean: every entry is installed here."
 elif [ "$prune" = true ]; then
-  pruned="$(mktemp)"
-  prune_brewfile "$brewfile" "$pruned"
-  mv -f "$pruned" "$brewfile"
+  pruned="$(mktemp "${brewfile}.tmp.XXXXXX")" || exit 1
+  trap 'rm -f "$dump" "$merged" "$orphans" "$pruned"' EXIT
+  prune_brewfile "$brewfile" "$pruned" "$orphans" || exit 1
+  mv -f "$pruned" "$brewfile" || exit 1
   echo "Brewfile pruned ($orphan_count removed):"
   sed 's/^/    - /' "$orphans"
   echo "  Removed only from the rebuild list. Nothing was uninstalled."

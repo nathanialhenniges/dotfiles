@@ -7,7 +7,7 @@
 # an afternoon — vanished from the repo and never came back on a rebuild.
 set -u
 
-LIB="${1:-$HOME/Developer/nathanialhenniges/dotfiles/lib/bootstrap.sh}"
+LIB="${1:-$(cd "$(dirname "$0")/.." && pwd)/lib/bootstrap.sh}"
 
 # Pull in just merge_brewfile so sourcing the lib cannot run anything else.
 eval "$(awk '/^merge_brewfile\(\) \{/,/^\}/' "$LIB")"

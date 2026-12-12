@@ -7,7 +7,7 @@
 # the Mac quietly degraded every Linux machine reading this repo.
 set -u
 
-SYNC="${1:-$HOME/Developer/nathanialhenniges/dotfiles/sync.sh}"
+SYNC="${1:-$(cd "$(dirname "$0")/.." && pwd)/sync.sh}"
 LIB="$(dirname "$SYNC")/lib/bootstrap.sh"
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
@@ -84,6 +84,14 @@ else
 fi
 check "token file refused without overwrite" yes "$secret_refused"
 check "existing destination preserved" safe=1 "$(cat "$TMP/out/.secret-file")"
+
+printf 'original\n' > "$TMP/out/filter-failure"
+if (portable_filter() { printf 'partial\n'; return 1; }
+    sync_file "$HOME/.zshrc" "$TMP/out/filter-failure"); then
+  check "failed filter rejected" yes no
+else
+  check "failed filter preserves destination" original "$(cat "$TMP/out/filter-failure")"
+fi
 
 printf '%s\n' '-----BEGIN RSA PRIVATE KEY-----' 'secret' '-----END RSA PRIVATE KEY-----' > "$HOME/.private-key"
 if sync_file "$HOME/.private-key" "$TMP/out/.private-key" 2>/dev/null; then

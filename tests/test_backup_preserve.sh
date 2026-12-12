@@ -8,7 +8,7 @@
 # you from, and only on the run where you were most likely to need it.
 set -u
 
-LIB="${1:-$HOME/Developer/nathanialhenniges/dotfiles/lib/bootstrap.sh}"
+LIB="${1:-$(cd "$(dirname "$0")/.." && pwd)/lib/bootstrap.sh}"
 
 # Stub the logging helpers the function calls, then pull in just copy_configs
 # so sourcing the lib cannot run anything else.

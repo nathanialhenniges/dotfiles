@@ -16,7 +16,7 @@ read_local_block() {
 copy_preserving_local() {
   local source=$1 target=$2 destination=$3
   if [ -f "$target" ] && grep -qF "$LOCAL_MARKER" "$source" && grep -qF "$LOCAL_MARKER" "$target"; then
-    awk -v m="$LOCAL_MARKER" '{ print } $0 == m { exit }' "$source" > "$destination"
+    awk -v m="$LOCAL_MARKER" '{ print } $0 == m { exit }' "$source" > "$destination" || return 1
     read_local_block "$target" >> "$destination"
   else
     cp "$source" "$destination"
@@ -122,29 +122,35 @@ mappings_for_os() {
 # all 42 VS Code extensions dead and invite you to delete every one of them.
 brewfile_orphans() {
   local brewfile=$1
-  local installed name short
+  local installed name short entry
 
   # brew is a hard requirement; without it nothing can be judged installed and
   # reporting every entry as an orphan would be actively dangerous.
-  command -v brew >/dev/null 2>&1 || return 0
+  command -v brew >/dev/null 2>&1 || return 1
 
   # ponytail: explicit rm, not `trap ... RETURN`. A RETURN trap fires in the
   # caller's scope once this returns, so prune_brewfile blew up on an unbound
   # $installed under `set -u` — a leak that only shows when someone composes
   # the two functions.
-  installed="$(mktemp)"
+  installed="$(mktemp)" || return 1
 
-  brew list --formula 2>/dev/null | sed 's/^/formula /' >> "$installed"
-  brew list --cask    2>/dev/null | sed 's/^/cask /'    >> "$installed"
-  if command -v code >/dev/null 2>&1; then
-    code --list-extensions 2>/dev/null | tr 'A-Z' 'a-z' | sed 's/^/vscode /' >> "$installed"
-  fi
-  if command -v mas >/dev/null 2>&1; then
-    mas list 2>/dev/null | awk '{print "mas " $1}' >> "$installed"
-  fi
-  if command -v npm >/dev/null 2>&1; then
-    npm ls -g --depth=0 --parseable 2>/dev/null |
-      awk -F/ 'NR>1 {print "npm " ($(NF-1) ~ /^@/ ? $(NF-1) "/" $NF : $NF)}' >> "$installed"
+  if ! (
+    set -o pipefail
+    brew list --formula | sed 's/^/formula /' || exit 1
+    brew list --cask | sed 's/^/cask /' || exit 1
+    if command -v code >/dev/null 2>&1; then
+      code --list-extensions | tr 'A-Z' 'a-z' | sed 's/^/vscode /' || exit 1
+    fi
+    if command -v mas >/dev/null 2>&1; then
+      mas list | awk '{print "mas " $1}' || exit 1
+    fi
+    if command -v npm >/dev/null 2>&1; then
+      npm ls -g --depth=0 --parseable |
+        awk -F/ 'NR>1 {print "npm " ($(NF-1) ~ /^@/ ? $(NF-1) "/" $NF : $NF)}' || exit 1
+    fi
+  ) > "$installed"; then
+    rm -f "$installed"
+    return 1
   fi
 
   while IFS= read -r entry; do
@@ -174,16 +180,18 @@ brewfile_orphans() {
 # Writes BREWFILE to OUT with every orphaned entry removed. Only ever called
 # behind an explicit --prune; sync.sh's default is to report and change nothing.
 prune_brewfile() {
-  local brewfile=$1 out=$2
-  local orphans
-  orphans="$(mktemp)"
-  brewfile_orphans "$brewfile" > "$orphans"
-  if [ -s "$orphans" ]; then
-    grep -Fxv -f "$orphans" "$brewfile" > "$out"
-  else
-    cp "$brewfile" "$out"
+  local brewfile=$1 out=$2 orphans=${3:-} generated='' result=0
+  if [ -z "$orphans" ]; then
+    orphans="$(mktemp)" || return 1
+    generated=yes
+    brewfile_orphans "$brewfile" > "$orphans" || result=1
   fi
-  rm -f "$orphans"
+  if [ "$result" -eq 0 ]; then
+    awk 'FILENAME == ARGV[1] { orphan[$0] = 1; next } !($0 in orphan)' \
+      "$orphans" "$brewfile" > "$out" || result=1
+  fi
+  if [ -n "$generated" ]; then rm -f "$orphans"; fi
+  return "$result"
 }
 
 # merge_brewfile EXISTING DUMP OUT
@@ -284,8 +292,7 @@ copy_configs() {
   local src="$1"
   log "Installing configs from ${src#"$HOME"/}..."
   local file relative target
-  # ponytail: find-in-for is fine here — dotfile names never contain spaces.
-  for file in $(find "$src" -type f); do
+  while IFS= read -r -d '' file; do
     relative="${file#"$src"/}"
     target="$HOME/$relative"
     # Never overwrite an existing .backup. The copy was unconditional, so the
@@ -304,7 +311,7 @@ copy_configs() {
     mkdir -p "$(dirname "$target")"
     cp "$file" "$target"
     substep "Installed $target"
-  done
+  done < <(find "$src" -type f -print0)
 }
 
 set_default_shell() {

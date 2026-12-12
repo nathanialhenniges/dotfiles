@@ -13,7 +13,7 @@
 # (agent_try).
 set -u
 
-SCRIPT="${1:-$HOME/Developer/nathanialhenniges/dotfiles/server-dev.sh}"
+SCRIPT="${1:-$(cd "$(dirname "$0")/.." && pwd)/server-dev.sh}"
 ROOT="$(dirname "$SCRIPT")"
 SETTINGS="$ROOT/config/agent/claude/settings.json"
 

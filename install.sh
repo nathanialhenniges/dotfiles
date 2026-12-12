@@ -223,7 +223,7 @@ git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-m
 git clone https://github.com/zsh-users/zsh-syntax-highlighting ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting 2>/dev/null
 
 # Copy dotfiles (with backup of existing files)
-for file in $(find "$CONFIG_DIR" -type f -not -path "$CONFIG_DIR/server/*"); do
+while IFS= read -r -d '' file; do
   relative="${file#$CONFIG_DIR/}"
 
   # Ghostty stores config in Application Support on macOS
@@ -240,16 +240,19 @@ for file in $(find "$CONFIG_DIR" -type f -not -path "$CONFIG_DIR/server/*"); do
     if [ -e "$target.backup" ]; then
       echo "Kept existing $target.backup (original preserved)"
     else
-      cp "$target" "$target.backup"
+      cp "$target" "$target.backup" || die "Could not back up $target"
       echo "Backed up $target → $target.backup"
     fi
   fi
-  mkdir -p "$(dirname "$target")"
-  temporary_file="$(mktemp "${target}.tmp.XXXXXX")"
-  copy_preserving_local "$file" "$target" "$temporary_file"
-  mv -f "$temporary_file" "$target"
+  mkdir -p "$(dirname "$target")" || die "Could not create directory for $target"
+  temporary_file="$(mktemp "${target}.tmp.XXXXXX")" || die "Could not stage $target"
+  if ! copy_preserving_local "$file" "$target" "$temporary_file" ||
+     ! mv -f "$temporary_file" "$target"; then
+    rm -- "$temporary_file"
+    die "Could not install $target"
+  fi
   echo "Installed $target"
-done
+done < <(find "$CONFIG_DIR" -type f -not -path "$CONFIG_DIR/server/*" -print0)
 
 # Make scripts executable
 if [ -d "$HOME/.scripts" ]; then
@@ -258,6 +261,7 @@ if [ -d "$HOME/.scripts" ]; then
 fi
 
 # Load Homebrew paths so fnm is available
+# shellcheck source=/dev/null
 source ~/.zprofile 2>/dev/null
 
 # Install latest Node.js via fnm and set as default

@@ -8,7 +8,7 @@
 # only symptom is that your change "didn't take" on the next machine.
 set -u
 
-REPO="${1:-$HOME/Developer/nathanialhenniges/dotfiles}"
+REPO="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
 LIB="$REPO/lib/bootstrap.sh"
 
 # Pull in just the table functions so sourcing the lib cannot run anything else.

@@ -38,7 +38,7 @@ check "$base"$'\ninstall_playwright\ninstall_php\ninstall_docker' --playwright -
 check $'install_dev_packages\ninstall_extra_clis\ninstall_bun\ninstall_fnm_node\ninstall_pnpm\ninstall_ai_clis\nagent_setup\ninstall_claude_swap\ninstall_playwright\ninstall_php\ninstall_chrome\ninstall_docker\nrestore_docs' \
   --extras --docs --pnpm --ai --agent-setup --playwright --php --chrome
 for flag in --extras --docs --playwright --php --orca-server; do
-  bash "$SCRIPT" --help | grep -q -- "$flag"
+  bash "$SCRIPT" --help | grep -- "$flag" >/dev/null
 done
 printf 'PASS: optional packages documented in help\n'
 

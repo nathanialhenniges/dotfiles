@@ -54,7 +54,7 @@ command -v brew >/dev/null || die 'install Homebrew first; targeted setup does n
 
 is_java21() {
   [[ -n $1 && -x $1/bin/java ]] && "$1/bin/java" -XshowSettings:properties -version 2>&1 |
-    grep -Eq '^[[:space:]]*java.specification.version = 21$'
+    grep -E '^[[:space:]]*java.specification.version = 21$' >/dev/null
 }
 java_home=''
 for candidate in "${JAVA_HOME:-}" "$HOME/.local/share/java/temurin-21.jdk/Contents/Home"; do

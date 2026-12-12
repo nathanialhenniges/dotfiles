@@ -9,7 +9,7 @@
 # orphan and offer to delete all of them.
 set -u
 
-LIB="${1:-$HOME/Developer/nathanialhenniges/dotfiles/lib/bootstrap.sh}"
+LIB="${1:-$(cd "$(dirname "$0")/.." && pwd)/lib/bootstrap.sh}"
 
 eval "$(awk '/^brewfile_orphans\(\) \{/,/^\}/' "$LIB")"
 eval "$(awk '/^prune_brewfile\(\) \{/,/^\}/' "$LIB")"
@@ -93,6 +93,18 @@ check "prune leaves no orphans"     0 "$(PATH="$TMP/bin:/usr/bin:/bin" brewfile_
 # A clean Brewfile must survive pruning untouched.
 PATH="$TMP/bin:/usr/bin:/bin" prune_brewfile "$TMP/pruned" "$TMP/pruned2"
 check "prune is idempotent" 0 "$(diff "$TMP/pruned" "$TMP/pruned2" | wc -l | tr -d ' ')"
+
+cat > "$TMP/bin/code" <<'EOF'
+#!/bin/sh
+printf 'esbenp.prettier-vscode\n'
+exit 1
+EOF
+printf 'original\n' > "$TMP/pruned2"
+if PATH="$TMP/bin:/usr/bin:/bin" prune_brewfile "$TMP/Brewfile" "$TMP/pruned2"; then
+  check "failed inventory rejected" yes no
+else
+  check "failed inventory preserves destination" original "$(cat "$TMP/pruned2")"
+fi
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [[ $fail -eq 0 ]]

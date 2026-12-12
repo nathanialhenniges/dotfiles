@@ -154,7 +154,7 @@ source "$DOTFILES_DIR/lib/bootstrap.sh"
 create_home_dirs() {
   log "Creating home directories..."
   mkdir -p "$HOME/Developer" "$HOME/Library" "$HOME/Downloads"
-  substep "~/Developer, ~/Library, ~/Downloads ready"
+  substep 'Home directories Developer, Library, and Downloads ready'
 }
 
 # Oracle VCN subnets hand out an IPv6 address AND a default IPv6 route on
@@ -174,7 +174,7 @@ create_home_dirs() {
 #
 # Runs before anything installs, since apt and every curl below benefit too.
 prefer_ipv4_if_v6_is_dead() {
-  ip -6 route show default 2>/dev/null | grep -q . || return 0
+  ip -6 route show default 2>/dev/null | grep . >/dev/null || return 0
   if curl -6 -sS --max-time 6 -o /dev/null https://registry.npmjs.org/ 2>/dev/null; then
     return 0
   fi
@@ -602,7 +602,7 @@ install_chrome() {
 restore_docs() {
   command -v unminimize &>/dev/null || { substep "unminimize is unavailable"; return 1; }
   # Oracle kernel metapackages must advance together before unminimize's fix-policy pass.
-  if dpkg-query -W -f='${db:Status-Status}' linux-oracle 2>/dev/null | grep -qx installed; then
+  if dpkg-query -W -f='${db:Status-Status}' linux-oracle 2>/dev/null | grep -x installed >/dev/null; then
     sudo apt-get install -y linux-oracle || return 1
   fi
   log "Restoring docs and man pages (unminimize)..."
@@ -610,7 +610,7 @@ restore_docs() {
   # yes exits with SIGPIPE when unminimize finishes; only the consumer determines success.
   (set +o pipefail; yes | sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a unminimize) || result=$?
 
-  if systemctl list-unit-files rpcbind.socket --no-legend 2>/dev/null | grep -q '^rpcbind'; then
+  if systemctl list-unit-files rpcbind.socket --no-legend 2>/dev/null | grep '^rpcbind' >/dev/null; then
     sudo systemctl disable --now rpcbind.socket rpcbind.service || return 1
     substep "rpcbind disabled (not needed on this devbox)"
   fi
