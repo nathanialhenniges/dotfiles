@@ -484,7 +484,7 @@ agent_forget_failure() { # <description>
   for f in "${AGENT_SETUP_FAILURES[@]}"; do
     [[ "$f" == "$1" ]] || keep+=("$f")
   done
-  AGENT_SETUP_FAILURES=("${keep[@]}")
+  AGENT_SETUP_FAILURES=(${keep[@]+"${keep[@]}"})
 }
 
 # Where submodule-free marketplace clones live. Not ~/.claude — that directory

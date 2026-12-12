@@ -159,7 +159,7 @@ agent_forget_failure "claude marketplace expo/skills"
 check "fixed one dropped"      "1" "${#AGENT_SETUP_FAILURES[@]}"
 check "the other one kept"     "claude marketplace other/repo" "${AGENT_SETUP_FAILURES[0]}"
 agent_forget_failure "claude marketplace other/repo"
-check "emptying the list is safe" "0" "${#AGENT_SETUP_FAILURES[@]}"
+check "emptying the list is safe" "" "${AGENT_SETUP_FAILURES[*]-}"
 
 echo "== the fallback is wired in, not just defined =="
 check "claude loop falls back"  "yes" \
