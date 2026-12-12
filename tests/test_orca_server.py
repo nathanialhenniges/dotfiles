@@ -46,6 +46,7 @@ class OrcaServerTest(unittest.TestCase):
             p.write_text('#!/bin/sh\n' + body + '\n')
             p.chmod(0o755)
         env = dict(os.environ, HOME=tmp, PATH=f'{bindir}:/usr/bin:/bin')
+        env.pop('HOMEBREW_NO_INSTALL_CLEANUP', None)
 
         def run(*args, **extra):
             return subprocess.run(['bash', str(script), *args],
