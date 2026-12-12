@@ -44,7 +44,7 @@ SENTINELS=(com.apple.Safari com.apple.TextEdit com.apple.systempreferences)
 # ── Helpers (top-level so tests can awk-extract them) ─────────────────────
 
 sql_escape() {
-  printf '%s' "${1//\'/\'\'}"
+  printf '%s' "$1" | sed "s/'/''/g"
 }
 
 valid_bundle_id() {
