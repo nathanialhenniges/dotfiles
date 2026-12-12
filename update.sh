@@ -80,9 +80,16 @@ case "$platform" in
   *) die "unsupported platform: $platform" ;;
 esac
 
+apply_profile() {
+  "${apply_command[@]}" "$@"
+  if [[ "$profile" == mac-mini ]]; then
+    "$repo_dir/install.sh" --orca-tools-only "$@"
+  fi
+}
+
 if [[ "$dry_run" == "true" ]]; then
   printf 'Would fetch origin/main and merge it with --ff-only.\n'
-  "${apply_command[@]}" --dry-run
+  apply_profile --dry-run
   if [[ "$platform" == Darwin && -z "$profile" ]]; then
     printf 'Would upgrade claude-swap if installed via pipx.\n'
   fi
@@ -91,7 +98,7 @@ fi
 
 git -C "$repo_dir" fetch origin main
 git -C "$repo_dir" merge --ff-only origin/main
-"${apply_command[@]}"
+apply_profile
 
 if [[ "$platform" == Darwin && -z "$profile" ]]; then
   if command -v pipx >/dev/null && pipx runpip claude-swap show claude-swap >/dev/null 2>&1; then

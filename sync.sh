@@ -265,7 +265,7 @@ if [ "$profile" != "mac-mini" ] && [ -d "$HOME/.agents/skills" ]; then
 fi
 
 if [ "$profile" = "mac-mini" ]; then
-  echo "Done! Review changes with: git diff -- profiles/mac-mini/.zshrc"
+  echo "Done! Review changes with: git diff -- profiles/mac-mini/.zshrc config/.local/share/orca-tools"
   exit 0
 fi
 

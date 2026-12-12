@@ -25,8 +25,8 @@ Personal dotfiles repo for macOS (Apple Silicon + Intel), Ubuntu Desktop, and Li
 - `./update.sh` — Guarded updater for an existing macOS or Ubuntu Desktop
   checkout (including an explicit Linux server profile). It verifies the exact repository origin, `main`, and a clean
   worktree; fetches and merges only with `--ff-only`; never commits or pushes;
-  then dispatches to `install.sh --apply-only` on standard macOS, `mini.sh` for
-  `--profile mac-mini`, or `linux-desktop.sh` / `server-apply.sh` on Linux with an explicit profile. `--dry-run`
+  then dispatches to `install.sh --apply-only` on standard macOS, `mini.sh`
+  and `install.sh --orca-tools-only` for `--profile mac-mini`, or `linux-desktop.sh` / `server-apply.sh` on Linux with an explicit profile. `--dry-run`
   performs no fetch or writes.
 - `./mini.sh` — Applies only the Mac mini `.zshrc` profile. It installs no
   packages, preserves user-local lines after the local marker, and keeps a
@@ -36,7 +36,7 @@ Personal dotfiles repo for macOS (Apple Silicon + Intel), Ubuntu Desktop, and Li
   allowlist, preserves the first adjacent `.backup`, and skips all package,
   Homebrew, plugin, and Node bootstrap work.
 - `./sync.sh` — Captures only the selected profile. Standard macOS also merges
-  the Brewfile; use `--profile mac-mini` to capture only its `.zshrc` without
+  the Brewfile; use `--profile mac-mini` to capture its `.zshrc` and tracked Orca helpers without
   touching agent skills or the Brewfile. Shared skill mappings merge by name,
   retaining collections captured on other machines. It deliberately skips `.gitconfig`
   and `.npmrc`.

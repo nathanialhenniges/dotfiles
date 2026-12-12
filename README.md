@@ -222,7 +222,7 @@ Sync your current system dotfiles into the repo:
 
 Sync captures only the selected profile's managed files. The standard Mac
 profile writes `config/`, an Ubuntu desktop writes `profiles/linux-desktop/`,
-and the Mac mini writes only `profiles/mac-mini/.zshrc`. Server and devbox
+and the Mac mini captures `profiles/mac-mini/.zshrc` and the two Orca helper files. Server and devbox
 configs are applied by `server-dev.sh` and are never captured.
 
 The full Mac and Linux desktop syncs also merge portable agent skills. The
@@ -270,6 +270,12 @@ matching entry to the apply table in `install.sh` or
 drift apart. Then run `./sync.sh` to pull the file in.
 
 ### Manual macOS installs
+
+The Mac update profiles copy the two tracked Orca helpers to
+`~/.local/share/orca-tools/`. To copy just those helpers, run
+`./install.sh --orca-tools-only`. The helper forwards icon URLs to Orca and
+is only run when invoked separately. Machine-specific icon backups and live
+Orca settings stay outside dotfiles.
 
 **Optional, restricted access:** the eight personal Monokai Orca themes live in the private [nathanialhenniges/orca-monokai-pro](https://github.com/nathanialhenniges/orca-monokai-pro) repo. Access to these public dotfiles does not grant access to the themes. If your GitHub account has permission, run `gh auth login`, then `./install.sh --orca-themes-only`. The installer checks repository access before cloning or updating and stops with instructions if the check fails. Everyone else can skip this optional step; normal dotfiles setup does not use it. See [Orca theme setup](docs/orca-themes.md).
 
@@ -375,7 +381,7 @@ cd ~/Developer/nathanialhenniges/dotfiles
 - `lib/bootstrap.sh` — Shared helper functions sourced by
   `server.sh` and `server-dev.sh` (base packages, Oh My Zsh,
   plugins, Oh My Posh, config copy, shell switch).
-- `./mini.sh [--dry-run]` — Applies only `profiles/mac-mini/.zshrc`.
+- `./mini.sh [--dry-run]` — Applies only `profiles/mac-mini/.zshrc`. The Mac mini updater also copies the Orca helpers.
   It installs no packages or developer tools and preserves the first
   `~/.zshrc.backup`.
 - `./sharedhosting.sh` — Bootstrap a shared hosting environment

@@ -51,12 +51,16 @@ config/.config/ohmyposh/mrdemonwolf.omp.json:.config/ohmyposh/mrdemonwolf.omp.js
 config/.config/ghostty/config:Library/Application Support/com.mitchellh.ghostty/config
 config/.scripts/yt-archive-project:.scripts/yt-archive-project
 config/.scripts/obs-scenes-backup:.scripts/obs-scenes-backup
+config/.local/share/orca-tools/orca-repo-icon.cjs:.local/share/orca-tools/orca-repo-icon.cjs
+config/.local/share/orca-tools/repo-icon-prompt.md:.local/share/orca-tools/repo-icon-prompt.md
 EOF
 }
 
 mac_mini_mappings() {
   cat <<'EOF'
 profiles/mac-mini/.zshrc:.zshrc
+config/.local/share/orca-tools/orca-repo-icon.cjs:.local/share/orca-tools/orca-repo-icon.cjs
+config/.local/share/orca-tools/repo-icon-prompt.md:.local/share/orca-tools/repo-icon-prompt.md
 EOF
 }
 

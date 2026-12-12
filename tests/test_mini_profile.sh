@@ -52,7 +52,7 @@ mv "$root/repo/lib-bootstrap.sh" "$root/repo/lib/bootstrap.sh"
 printf 'keep brewfile\n' > "$root/repo/Brewfile"
 printf 'keep skills\n' > "$root/repo/config/agent/sentinel"
 sync_output="$(env PATH="$root/bin:$PATH" HOME="$root/home" bash "$root/repo/sync.sh" --profile mac-mini)"
-grep -q '1 captured, 0 absent' <<< "$sync_output" || { echo "mini sync did not capture one file" >&2; exit 1; }
+grep -q '1 captured, 2 absent' <<< "$sync_output" || { echo "mini sync did not capture the fixture shell profile" >&2; exit 1; }
 cmp -s "$root/repo/profiles/mac-mini/.zshrc" "$root/expected-profile" || { echo "mini sync captured unexpected config" >&2; exit 1; }
 grep -qx 'keep brewfile' "$root/repo/Brewfile" || { echo "mini sync changed Brewfile" >&2; exit 1; }
 grep -qx 'keep skills' "$root/repo/config/agent/sentinel" || { echo "mini sync changed agent skills" >&2; exit 1; }

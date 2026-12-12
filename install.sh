@@ -15,7 +15,7 @@ die() {
 apply_macos_dotfiles() (
   set -euo pipefail
 
-  local dry_run="$1"
+  local dry_run="$1" scope="${2:-desktop}"
   local home_dir target source relative mode current index last_index temporary_file
   local changed=0
   local -a parts
@@ -30,6 +30,8 @@ apply_macos_dotfiles() (
     ".config/ghostty/config:Library/Application Support/com.mitchellh.ghostty/config:644"
     ".scripts/yt-archive-project:.scripts/yt-archive-project:755"
     ".scripts/obs-scenes-backup:.scripts/obs-scenes-backup:755"
+    ".local/share/orca-tools/orca-repo-icon.cjs:.local/share/orca-tools/orca-repo-icon.cjs:644"
+    ".local/share/orca-tools/repo-icon-prompt.md:.local/share/orca-tools/repo-icon-prompt.md:644"
   )
 
   mode_of() {
@@ -43,6 +45,7 @@ apply_macos_dotfiles() (
 
   # Preflight every mapping before writing the first file.
   for mapping in "${mappings[@]}"; do
+    [[ "$scope" != orca-tools || "$mapping" == .local/share/orca-tools/* ]] || continue
     IFS=: read -r source relative mode <<< "$mapping"
     source="$CONFIG_DIR/$source"
     [[ -f "$source" && ! -L "$source" ]] || die "missing or unsafe managed source: $source"
@@ -68,6 +71,7 @@ apply_macos_dotfiles() (
   done
 
   for mapping in "${mappings[@]}"; do
+    [[ "$scope" != orca-tools || "$mapping" == .local/share/orca-tools/* ]] || continue
     IFS=: read -r source relative mode <<< "$mapping"
     source="$CONFIG_DIR/$source"
     target="$home_dir/$relative"
@@ -110,6 +114,7 @@ apply_macos_dotfiles() (
 )
 
 apply_only=false
+apply_scope=desktop
 dry_run=false
 orca_themes_only=false
 orca_server_only=false
@@ -120,6 +125,7 @@ android_tools=false
 for argument in "$@"; do
   case "$argument" in
     --apply-only) apply_only=true ;;
+    --orca-tools-only) apply_only=true; apply_scope=orca-tools ;;
     --orca-themes-only) orca_themes_only=true ;;
     --orca-server-only) orca_server_only=true ;;
     --orca-server) orca_server=true ;;
@@ -128,7 +134,7 @@ for argument in "$@"; do
     --android-tools) android_tools=true ;;
     --dry-run) dry_run=true ;;
     -h|--help)
-      echo "Usage: ./install.sh [--orca-server] [--android-tools] | --apply-only | --orca-themes-only | --orca-server-only | --orca-tunnels-only | --android-tools-only [--dry-run]"
+      echo "Usage: ./install.sh [--orca-server] [--android-tools] | --apply-only | --orca-tools-only | --orca-themes-only | --orca-server-only | --orca-tunnels-only | --android-tools-only [--dry-run]"
       exit 0
       ;;
     *) die "unknown option: $argument" ;;
@@ -179,7 +185,7 @@ if [[ "$dry_run" == "true" && "$apply_only" != "true" ]]; then
   die "--dry-run is available only with --apply-only"
 fi
 if [[ "$apply_only" == "true" ]]; then
-  apply_macos_dotfiles "$dry_run"
+  apply_macos_dotfiles "$dry_run" "$apply_scope"
   exit $?
 fi
 
@@ -225,6 +231,7 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting ${ZSH_CUSTOM:-~/.
 # Copy dotfiles (with backup of existing files)
 while IFS= read -r -d '' file; do
   relative="${file#$CONFIG_DIR/}"
+  [[ "$OS" == Darwin || "$relative" != .local/share/orca-tools/* ]] || continue
 
   # Ghostty stores config in Application Support on macOS
   if [[ "$relative" == ".config/ghostty/"* && "$OS" == "Darwin" ]]; then

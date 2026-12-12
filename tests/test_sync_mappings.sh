@@ -46,7 +46,7 @@ installer_linux=$(
     grep -oE '"[^"]+"' | tr -d '"' | sort
 )
 check "Linux table matches linux-desktop.sh" "$installer_linux" "$(linux_mappings | sort)"
-check "Mac mini table is isolated" "profiles/mac-mini/.zshrc:.zshrc" "$(mac_mini_mappings)"
+check "Mac mini table is isolated" "$(printf '%s\n' profiles/mac-mini/.zshrc:.zshrc; macos_mappings | grep -F 'config/.local/share/orca-tools/')" "$(mac_mini_mappings)"
 check "Mac mini profile exists" yes "$([ -f "$REPO/profiles/mac-mini/.zshrc" ] && echo yes || echo no)"
 
 # Every repo-side path in both tables must actually exist, or sync writes a file

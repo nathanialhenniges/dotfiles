@@ -31,6 +31,8 @@ cp "$repo_dir/config/.config/ghostty/config" "$fixture/config/.config/ghostty/co
 cp "$repo_dir/config/.config/ohmyposh/mrdemonwolf.omp.json" "$fixture/config/.config/ohmyposh/"
 cp "$repo_dir/config/.scripts/yt-archive-project" "$fixture/config/.scripts/"
 cp "$repo_dir/config/.scripts/obs-scenes-backup" "$fixture/config/.scripts/"
+mkdir -p "$fixture/config/.local/share"
+cp -R "$repo_dir/config/.local/share/orca-tools" "$fixture/config/.local/share/"
 cp "$repo_dir/profiles/linux-desktop/.zshrc" "$repo_dir/profiles/linux-desktop/.aliases" \
   "$fixture/profiles/linux-desktop/"
 cp "$repo_dir/profiles/linux-desktop/.config/ghostty/config" \
@@ -90,6 +92,11 @@ mini_dry_run="$(env PATH="$fake_bin:$PATH" HOME="$mini_home" "$fixture/update.sh
 [[ "$mini_dry_run" == *"Would apply $mini_home/.zshrc"* ]] || fail "Mac mini dry run did not use its profile"
 [[ -z "$(find "$mini_home" -mindepth 1 -print -quit)" ]] || fail "Mac mini dry run wrote to HOME"
 mini_output="$(env PATH="$fake_bin:$PATH" HOME="$mini_home" "$fixture/update.sh" --profile mac-mini)"
+for tool in orca-repo-icon.cjs repo-icon-prompt.md; do
+  for applied_home in "$home_dir" "$mini_home"; do
+    cmp -s "$fixture/config/.local/share/orca-tools/$tool" "$applied_home/.local/share/orca-tools/$tool" || fail "Orca helper not applied: $tool"
+  done
+done
 [[ ! -e "$mini_home/pipx-calls" ]] || fail "Mac mini invoked pipx"
 grep -q 'robbyrussell' "$mini_home/.zshrc" || fail "Mac mini profile was not applied"
 grep -q 'No commit or push was made' <<< "$mini_output" || fail "Mac mini update completion was unclear"
