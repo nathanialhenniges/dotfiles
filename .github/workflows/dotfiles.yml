@@ -1,0 +1,60 @@
+name: Dotfiles checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install test tools on Ubuntu
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck sqlite3 zsh
+      - name: Install missing test tools on macOS
+        if: runner.os == 'macOS'
+        run: |
+          command -v shellcheck >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install shellcheck
+          command -v sqlite3 >/dev/null
+          command -v zsh >/dev/null
+      - name: Shell lint
+        run: git ls-files '*.sh' ':!:config/agent/**' -z | xargs -0 shellcheck --severity=warning
+      - name: End-to-end update and apply
+        run: bash tests/test_update.sh
+      - name: Shell regression tests
+        run: |
+          for test in tests/test_*.sh; do
+            [[ "$test" != tests/test_update.sh ]] || continue
+            if [[ "$RUNNER_OS" == Linux ]]; then
+              case "$test" in
+                tests/test_obs_scenes_backup.sh|tests/test_yt_archive_project.sh)
+                  echo "Runs on macOS only: $test"
+                  continue
+                  ;;
+              esac
+            fi
+            echo "::group::$test"
+            bash "$test"
+            echo '::endgroup::'
+          done
+      - name: Python regression tests
+        run: python3 -m unittest discover -s tests
