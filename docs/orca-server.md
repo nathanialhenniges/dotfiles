@@ -35,7 +35,18 @@ The wrapper activates an existing default fnm Node version for agent commands.
 
 ## Connect from the laptop
 
-On the Mac, install the manual forward controls:
+For a runtime already reachable at a Cloudflare WebSocket hostname, use an Orca
+desktop runtime access link for that hostname in **Settings → Remote Orca
+Servers → Add server → Paste access link**. Adding the link in Settings updates
+the existing pairing. Verify the saved connection with
+`orca terminal list --environment "<server name>"`. Each desktop needs its own
+access link from each remote runtime. Mobile pairings use their own links.
+
+Use the manual SSH forward controls when the remote runtime needs an SSH path.
+If all saved connections use their WebSocket addresses, `orca-tunnels restart all`
+is unnecessary and would only restart the legacy SSH forwards.
+
+Install the optional manual forward controls on the Mac:
 
 ```bash
 bash install.sh --orca-tunnels-only        # add --dry-run to preview
