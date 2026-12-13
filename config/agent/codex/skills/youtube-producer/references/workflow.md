@@ -15,7 +15,7 @@ Accept messy notes and ask a compact set of questions, skipping anything already
 1. What is the video idea?
 2. Is it a Short (9:16), a regular video (16:9), or should I recommend?
 3. What should the viewer learn, feel, or do?
-4. How will you record it (Mobbin on iPhone, OBS, screen capture, webcam, or another way)?
+4. How will you record it (Moblin on iPhone, OBS, screen capture, webcam, or another way)?
 
 Ask about the audience, tone, key example, timing, and call to action only when useful. Ask one question at a time if Nathanial seems unsure. State any assumptions in the draft and keep working in the same reply unless one missing choice blocks the plan. Before thumbnail generation, request an actual frame, snoot/sona reference, product image, or screenshot. If he has none, help identify what to capture and continue the script/flow work; don't invent a visual.
 
@@ -33,15 +33,13 @@ Ask about the audience, tone, key example, timing, and call to action only when 
 
 ## Media handoff
 
-Nathanial now records in Vear on iPhone and AirDrops its recordings into `~/Downloads`. He reports no hand tracking and limited manually selectable facial emotes in this setup; favor pauses, voice and occasional supported facial cues over hand gestures. His previous Moblin recording route expired, but retain support for its old filenames. Preserve original filenames. On Nathanial's Mac, the recording destinations are:
+Nathanial reports the Moblin bug affecting his recording workflow is fixed. His current setup uses WolfCue web in Moblin's private browser on iPhone. Do not assume which gestures or avatar emotes Moblin supports; use only cues confirmed for the current setup. Preserve original recording filenames.
 
-```text
-~/Movies/Recordings/Vear/
-~/Movies/Recordings/Mobbin/
-~/Movies/Recordings/OBS/
-```
+Forel watches Downloads. Its existing iPhone rule, **Mobbin iPhone recordings**, routes exact `Recording_YYYY-MM-DD_HHMMSS.mp4` filenames to `~/Movies/Recordings/Mobbin/`. The rule and destination retain their legacy Mobbin spelling; the current Moblin export filename has not been checked against it. The Mac mini rule routes `OBS-MacMini_YYYY-MM-DD HH-MM-SS.mkv`, `.mp4` or `.mov` to `~/Movies/Recordings/OBS/`. Do not broaden either pattern or move/rename source footage without instruction.
 
-Forel's Downloads rules route UUID-named MP4s, such as `27DED70B-8DBE-4EE5-B445-7778A536B066.mp4`, to `Vear/`; legacy `Recording_YYYY-MM-DD_HHMMSS.mp4` files to `Mobbin/`; and `OBS-MacMini_YYYY-MM-DD HH-MM-SS.mkv`, `.mp4` or `.mov` files to `OBS/`. The UUID rule requires the entire extensionless UUID name and MP4 extension, accepts uppercase/lowercase hex, and does not scan subfolders. Any UUID-named MP4 can match regardless of its app; renamed files and AirDrop duplicate suffixes need review. Do not broaden it to every video in Downloads. Current verification is recorded in the local workflow summary; real iPhone footage and the full edit/export round trip still need testing. ChatGPT Web cannot inspect the current watcher or move Mac files. The local layout for any video type uses its date and title:
+The Vear UUID intake rule was removed from Forel on December 10, 2026. Its activity remains, and the pre-change database backup is `~/Library/Application Support/youtube-workflow/backups/forel-before-vear-retirement-20261210.db`. The empty Vear recordings folder was moved to Trash. The earlier synthetic UUID-routing checks are historical and do not establish current Moblin recording or file-routing behavior. This setup's current folder/rule status is recorded in `mrdemonwolf/youtube/docs/adhd-workflow-summary.md`.
+
+The local project layout for any video uses its date and title:
 
 ```text
 YouTube/
@@ -55,16 +53,15 @@ YouTube/
             └── upload-kit.pdf
 ```
 
-The local base is `~/Movies/Final Cut Projects/YouTube`. Import selected takes using Copy to Library and retain the originals in their recording folders until a complete Drive backup is verified. Drive uses `Editing` for closed editing-library backups, `To Upload` for ready upload files, and `Uploaded` for the completed library plus Publish assets, each under year/date-video-title. Existing Thumbnails and channel banner remain. Follow the upload handoff in SKILL.md; Forel sorts recordings into general intake folders and cannot select an episode. Prefer the existing watcher over adding manual sorting or another automation service.
+The local base is `~/Movies/Final Cut Projects/YouTube`. Import selected takes using Copy to Library and retain originals until a complete Drive backup is verified. Drive uses `Editing` for closed editing-library backups, `To Upload` for ready files, and `Uploaded` for the completed library and Publish assets. Forel sorts matching files into general intake folders and cannot select an episode; Nathanial chooses the right take. Prefer the existing watcher over adding manual sorting or another service.
 
-The iPhone sample filename `Recording_2026-10-19_031354.mp4` shows the pattern `Recording_YYYY-MM-DD_HHMMSS.mp4`. It was shared to demonstrate the filename format, not as an episode or a broken transfer.
+The iPhone sample filename `Recording_2026-10-19_031354.mp4` shows the legacy `Recording_YYYY-MM-DD_HHMMSS.mp4` pattern. It was shared to demonstrate the filename format, not as an episode or broken transfer.
 
-OBS's current global filename format is `%CCYY-%MM-%DD %hh-%mm-%ss`; it applies across OBS profiles and names files with the date and time. The agreed destination is `~/Movies/Recordings/OBS/`, with no `Raw` folder or year/month/day subfolders. Nathanial will set the recording path in OBS himself; do not claim it has been configured. Import selected compatible takes into the local library.
+OBS's current global filename format is `%CCYY-%MM-%DD %hh-%mm-%ss`; it applies across profiles. The agreed destination is `~/Movies/Recordings/OBS/`, with no `Raw` folder or year/month/day subfolders. Nathanial will set the recording path in OBS himself; do not claim it has been configured.
 
 The Mac currently has OBS 32.2.2. Recommended recording container is **Hybrid MOV** with Apple VT H.264 for easier Final Cut Pro handoff and crash recovery; automatic remux should stay off with Hybrid MOV. Make one short test and confirm the mic and desktop tracks arrive in Final Cut Pro. If Hybrid MOV is unavailable or the audio tracks do not work as expected, choose MKV and enable automatic remux to MP4. Do not claim the active format was verified from the saved profile: its recording encoder JSON was absent.
 
-Prefab is installed with a tested YouTube Video Project template, available through Finder’s New Folder(s) from Template menu. It creates local date/title folders only. After closing Final Cut Pro, `yt-archive-project '<year>/<date-video-title>'` from Nathanial's dotfiles copies the whole project to `My Drive/MultiMedia Projects/Social Media/YouTube/Editing/<year>/` and checks the local copy; Drive sync and remote visibility require a separate check. The command refuses to replace an existing backup. Forel cannot identify the active episode, so Nathanial selects the takes. Do not change OBS paths or move source footage without instruction.
-
+Prefab is installed with a tested YouTube Video Project template, available through Finder's New Folder(s) from Template menu. It creates local date/title folders only. After closing Final Cut Pro, `yt-archive-project '<year>/<date-video-title>'` from Nathanial's dotfiles copies the project to Drive `Editing/<year>/` and checks the local copy; Drive sync and remote visibility require a separate check. The command refuses to replace an existing backup. Forel cannot identify the active episode, so Nathanial selects the takes. Do not change OBS paths or move source footage without instruction.
 ## Final Cut Pro handoff
 
 - Create/open the episode project from the existing YouTube template.

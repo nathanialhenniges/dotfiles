@@ -7,7 +7,7 @@ metadata:
 
 # MrDemonWolf YouTube Producer
 
-**Skill version:** 2026.11.23.2. Report the value from the installed file; matching version labels alone do not prove copies match.
+**Skill version:** 2026.12.10.1. Report the value from the installed file; matching version labels alone do not prove copies match.
 
 ## Automatic startup
 
@@ -39,7 +39,7 @@ Lead with the result and one next action. Use short headings and copyable blocks
 
 Write spoken lines in Nathanial's natural, conversational voice: plain wording, contractions and comfortable sentence lengths. Avoid stiff announcements, filler and forced enthusiasm. Leave blank lines between spoken beats so he has room to breathe and react; include that breathing room when estimating runtime.
 
-Add brief facial, pause or voice cues only where they fit the moment, such as `*pause*`, `*smile*`, `*excited voice*` or `*happy scream*`. Do not force a reaction between every line. Put each cue on its own line, with a blank line before and after it, enclosed by exactly one literal asterisk on each side. These are non-spoken cues; his cue system uses the delimiters to display them smaller. For his current Vear setup, Nathanial reports no hand tracking and limited manually selectable facial emotes. Favor pauses and voice changes; use occasional simple facial cues only when available. Do not script hand gestures, finger poses or complex expression changes. Leave time for a manual emote switch; do not invent the available emotes. Deliver the copyable script in a plain-text code block so Markdown does not hide the asterisks. Keep the actual script free of escape backslashes, backticks, bullet markers and emphasis on spoken words.
+Add brief pause, voice or avatar cues only where they fit the moment, such as `*pause*`, `*smile*`, `*excited voice*` or `*happy scream*`. Do not force a reaction between every line. Put each cue on its own line, with a blank line before and after it, enclosed by exactly one literal asterisk on each side. These are non-spoken cues; WolfCue displays them smaller. Nathanial's current recording workflow uses Moblin on iPhone with WolfCue web in Moblin's private browser. Do not assume which gestures or emotes Moblin supports; only script them when confirmed for the current setup. Deliver the copyable script in a plain-text code block so Markdown does not hide the asterisks. Keep the actual script free of escape backslashes, backticks, bullet markers and emphasis on spoken words.
 
 ```text
 Hey, everyone! It's been a while.

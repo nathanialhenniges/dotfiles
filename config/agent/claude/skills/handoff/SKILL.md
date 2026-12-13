@@ -1,8 +1,6 @@
 ---
 name: handoff
-description: >-
-  Create a continuation document when the user requests a handoff to another
-  chat or agent.
+description: "Create a continuation document when the user requests a handoff to another chat or agent."
 ---
 
 # handoff

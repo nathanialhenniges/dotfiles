@@ -1,6 +1,6 @@
 ---
 name: mrdw-brand-guidelines
-description: Apply MrDemonWolf branding to requested branded visual or content work.
+description: "Apply MrDemonWolf branding to requested branded visual or content work."
 ---
 
 # mrdw-brand-guidelines

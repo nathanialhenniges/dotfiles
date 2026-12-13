@@ -1,8 +1,6 @@
 ---
 name: uiux-review
-description: >-
-  Review a supplied UI or working app for evidence-backed usability and
-  accessibility findings.
+description: "Review a supplied UI or working app for evidence-backed usability and accessibility findings."
 ---
 
 # uiux-review
@@ -14,3 +12,5 @@ Inspect actual screenshots, prototypes, or live UI with supported tools. State t
 Use current primary sources for accessibility/platform requirements. Static screenshots do not prove unseen behavior.
 Rate findings 0-4; report concrete trigger, impact, evidence, and practical fix. Prioritize blocking defects.
 Review does not authorize redesign. Separate observed issues, hypotheses, and checks needing device/live access.
+
+For external design research, use $mrdw-design-references when relevant.

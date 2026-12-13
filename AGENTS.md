@@ -86,7 +86,9 @@ Personal dotfiles repo for macOS (Apple Silicon + Intel), Ubuntu Desktop, and Li
 
 ## Conventions
 
-- For multi-agent work, follow [`docs/multi-agent.md`](docs/multi-agent.md): split only independent tasks, keep one lead responsible for integration, and save durable decisions and handoffs in relevant project docs rather than relying on chat history.
+- Use one agent for small or tightly coupled changes. For a broad review or independent work that can run in parallel, follow [`docs/multi-agent.md`](docs/multi-agent.md). Give each agent a bounded scope and put concurrent edits in separate worktrees. One lead owns integration, final checks, and the handoff.
+- In Orca, start independent dotfiles worktrees from `origin/main` unless the task calls for a stacked change. Run the checks relevant to the change in the worktree. Keep provisioning and device updates separate from worktree setup hooks.
+- Store portable, repo-specific Orca configuration in the repo when it solves a recurring problem. Keep live Orca settings, pairing links, credentials, and machine-specific icon backups out of this public repo. The two tracked `orca-tools` helpers sync through the Mac update profiles without changing Orca settings.
 
 - When adding a new dotfile: add it to the `files` array in `sync.sh`, then run `./sync.sh`. For nested paths under `~/.config/`, add an explicit `cp` command in the nested config section of `sync.sh`.
 - Custom scripts live in `~/.scripts/` (hidden folder) and are tracked in `config/.scripts/`. `install.sh` copies them to `~/.scripts/` and makes them executable. `sync.sh` pulls them back.
