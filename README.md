@@ -298,6 +298,7 @@ unrelated package), so it is not in the Brewfile. Build and link it from source:
 ```bash
 git clone https://github.com/B0llerwagen/agent-config-sync ~/Developer/other/agent-config-sync
 cd ~/Developer/other/agent-config-sync
+~/Developer/nathanialhenniges/dotfiles/scripts/apply-acs-patches.sh
 npx -y pnpm install && npx -y pnpm build:cli
 cd cli && npm link
 ```

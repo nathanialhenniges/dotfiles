@@ -1,0 +1,42 @@
+diff --git a/cli/src/adapters/base.ts b/cli/src/adapters/base.ts
+index 041eb85..ee4c3a9 100644
+--- a/cli/src/adapters/base.ts
++++ b/cli/src/adapters/base.ts
+@@ -472,6 +472,17 @@ export abstract class BaseAdapter implements ToolAdapter {
+           item.hash = hashFn(item as T);
+           items.push(item as T);
+         } catch (error) {
++          // Skill roots may also contain tool-specific package folders or
++          // manager-owned bookkeeping directories. They are not skills when
++          // the expected entry file is absent, so ignore ENOENT and keep
++          // warning on actual read/parse failures.
++          if (
++            error instanceof Error &&
++            "code" in error &&
++            error.code === "ENOENT"
++          ) {
++            continue;
++          }
+           console.warn(
+             `⚠️  Warning: Failed to read ${dirName}/${entry.name}: ${error instanceof Error ? error.message : "Unknown error"}`,
+           );
+diff --git a/cli/src/commands/doctor.ts b/cli/src/commands/doctor.ts
+index d51b274..929cd55 100644
+--- a/cli/src/commands/doctor.ts
++++ b/cli/src/commands/doctor.ts
+@@ -170,6 +170,7 @@ export async function runDiagnostics(
+         sync,
+         projectDir,
+         level,
++        config.filters,
+       );
+       for (const tool of targets) {
+         const d = plan.diffs[tool];
+@@ -293,6 +294,7 @@ export async function runDoctorFix(
+     sync,
+     projectDir,
+     level,
++    config.filters,
+   );
+ 
+   const driftedTools = Object.entries(plan.diffs).filter(([, d]) => {
