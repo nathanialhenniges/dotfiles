@@ -808,9 +808,9 @@ rule in by hand when you add or change one.
 
 Current rules:
 
-- `remove-ai-marks.md` — always strip AI provenance marks (invisible
-  Unicode, C2PA/EXIF/XMP) from docs, copy, and media before publishing.
-  Never over source code.
+- `remove-ai-marks.md` — inspect and clean supported file metadata locally,
+  on demand, while preserving originals. This is best-effort metadata cleanup,
+  not a universal AI-watermark remover; never rewrite prose to evade detectors.
 
 Existing `settings.json` / `config.toml` are backed up to
 `*.backup` first.

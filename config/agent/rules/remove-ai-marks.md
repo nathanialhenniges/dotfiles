@@ -1,30 +1,20 @@
-## AI provenance marks: strip before publishing
+## Local metadata cleanup
 
-`remove-ai-marks` is installed globally for both Claude and Codex on the Mac,
-`mrdemonwolf-dev`, and `kommit-dev`. Invoke it with `/remove-ai-marks`.
+`/remove-ai-marks` is an on-demand helper for inspecting and cleaning supported
+file metadata in content Nathanial owns or is authorized to process. It uses
+the scripts bundled with the installed skill. It does not need or start an HTTP
+service, Docker container, or background daemon.
 
-Run it without being asked, before any of these leave the machine:
+Inspect first, preserve the original, and write cleaned output to a separate
+path. Report the metadata removed and any unavailable checks. Cleaning may
+remove useful authorship, licensing, capture, editing, or C2PA Content
+Credentials.
 
-- Markdown, docs, READMEs, or website copy you wrote or edited
-- Lyrics sheets, music metadata, cover art, anything bound for DistroKid
-- Images or PDFs about to be uploaded, published, or sent to a client
-- Social bios and post copy
+This is best-effort metadata cleanup, not a universal watermark remover. It
+cannot guarantee removal of pixel, audio, video, or statistical text marks, and
+a clean inspection does not prove human authorship. Do not rewrite prose to
+evade AI detectors. Do not process source code, tests, translations, or
+intentional Unicode unless the user specifically asks to inspect a known
+metadata issue.
 
-It removes invisible Unicode and bidi carriers, and C2PA / EXIF / XMP generator
-metadata from PNG, JPEG, SVG, PDF, DOCX, ODT, HTML, and Markdown. The rewrite
-layer for statistical marks is best-effort and needs no model or API key.
-
-Checking or cleaning one file directly:
-
-```bash
-python3 ~/.claude/skills/remove-ai-marks/scripts/inspect_file.py FILE
-python3 ~/.claude/skills/remove-ai-marks/scripts/clean_file.py FILE -o OUT
-```
-
-Do not run it over source code. Intentional Unicode in tests, i18n fixtures, or
-string literals is not a watermark, and stripping it silently breaks things.
-Prose, docs, and media only.
-
-This is for Nathanial's own content: his docs, his copy, his artwork metadata.
-It is not for removing provenance from someone else's work, and not for passing
-AI output off as human-written where that claim carries weight.
+Use only for the user's own content or content they are authorized to process.
