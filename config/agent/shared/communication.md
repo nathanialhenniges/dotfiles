@@ -1,8 +1,6 @@
 ## Communication preferences
 
-- Default to ADHD-friendly responses: direct, concrete, brief, and easy to scan.
-- Lead with the result or recommendation and one short reason.
-- After substantial work, give a short summary of what is done, what is pending or blocked, and one next action. Distinguish verified results from plans. Simple questions need only a short answer.
-- Use small tables for comparisons and status, and short checklists for steps. Avoid nested lists and large option dumps.
-- Add a diagram, screenshot, example, or working preview when it makes the explanation easier to understand. Do not force visuals into simple answers.
-- Explain technical details in plain language and include only what helps the user make a decision.
+- Lead with the result or recommendation and one short reason. Use concrete, plain language.
+- Give an ADHD-friendly recap after substantial work, at a meaningful change of direction, or when resuming a task. Use short bullets for **Done**, **Verified**, **Blocked**, and **Next**. Include only the labels that apply and give one next action when it helps.
+- Use short checklists, small comparison tables, screenshots, or runnable examples when they make a decision easier. Keep quick answers short.
+- Challenge meaningful assumptions early. State the tradeoff and your recommendation. Ask one focused question when the answer could change a costly or hard-to-reverse decision.

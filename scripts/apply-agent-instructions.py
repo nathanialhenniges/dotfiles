@@ -1,18 +1,31 @@
 #!/usr/bin/env python3
-"""Apply one portable communication policy without replacing personal instructions."""
+"""Apply portable agent instructions without replacing personal notes."""
 import os
 from pathlib import Path
 import tempfile
 
 START = '<!-- dotfiles communication start -->'
 END = '<!-- dotfiles communication end -->'
+CODEX_START = '<!-- dotfiles codex start -->'
+CODEX_END = '<!-- dotfiles codex end -->'
 
 
-def apply(home, policy):
+def managed_block(text, policy, start, end, path):
+    if start not in text and end not in text:
+        separator = '\n\n' if text.strip() else ''
+        return text.rstrip() + separator + start + '\n' + policy.rstrip() + '\n' + end + '\n'
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
+        raise ValueError(f'Malformed managed instruction block: {path}')
+    before, rest = text.split(start, 1)
+    _, after = rest.split(end, 1)
+    return before + start + '\n' + policy.rstrip() + '\n' + end + after
+
+
+def apply(home, policy, codex_policy):
     if not home.is_absolute() or home == Path('/') or not home.is_dir():
         raise ValueError('HOME must be an existing absolute directory')
-    targets = [home / 'AGENTS.md', home / '.codex/AGENTS.md',
-               home / '.claude/rules/communication.md']
+    codex_path = home / '.codex/AGENTS.md'
+    targets = [codex_path, home / '.claude/rules/communication.md']
     updates = []
     for path in targets:
         for part in [path, *path.parents]:
@@ -23,15 +36,10 @@ def apply(home, policy):
         if path.exists() and not path.is_file():
             raise ValueError(f'Not an instruction file: {path}')
         original = path.read_text() if path.exists() else ''
-        if START in original or END in original:
-            if original.count(START) != 1 or original.count(END) != 1 or original.index(START) > original.index(END):
-                raise ValueError(f'Malformed managed communication block: {path}')
-            before, rest = original.split(START, 1)
-            _, after = rest.split(END, 1)
-            text = before + START + '\n' + policy.rstrip() + '\n' + END + after
-        else:
-            text = original.rstrip() + ('\n\n' if original.strip() else '')
-            text += START + '\n' + policy.rstrip() + '\n' + END + '\n'
+        text = original
+        if path == codex_path:
+            text = managed_block(text, codex_policy, CODEX_START, CODEX_END, path)
+        text = managed_block(text, policy, START, END, path)
         updates.append((path, original, text))
     for path, original, text in updates:
         if text == original:
@@ -47,9 +55,11 @@ def apply(home, policy):
             os.replace(temporary, path)
         finally:
             temporary.unlink(missing_ok=True)
-        print(f'Applied communication preferences: {path}')
+        print(f'Applied agent instructions: {path}')
 
 
 if __name__ == '__main__':
-    policy = Path(__file__).resolve().parents[1] / 'config/agent/shared/communication.md'
-    apply(Path(os.environ.get('HOME', '')), policy.read_text())
+    source = Path(__file__).resolve().parents[1] / 'config/agent'
+    apply(Path(os.environ.get('HOME', '')),
+          (source / 'shared/communication.md').read_text(),
+          (source / 'codex/AGENTS.md').read_text())

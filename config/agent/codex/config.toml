@@ -5,9 +5,12 @@
 # The same GitHub plugin marketplaces as Claude Code are added by --agent-setup
 # via `codex plugin marketplace add` (config written here on install).
 
-model = "gpt-5.6-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 service_tier = "default"
+
+[agents]
+max_concurrent_threads_per_session = 6
 
 [features]
 js_repl = false

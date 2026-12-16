@@ -766,10 +766,16 @@ do not unlock the phone or prove that an application builds or runs correctly.
 
 ### Global agent instructions
 
-Global communication preferences live in `config/agent/shared/communication.md`.
-Run `python3 scripts/apply-agent-instructions.py` to apply them to Codex, Claude,
-and the home-level `AGENTS.md` without replacing personal instructions. New chats
-load the ADHD-friendly summary, table, checklist, and visual preferences.
+Run `python3 scripts/apply-agent-instructions.py` to refresh the managed
+blocks in `~/.codex/AGENTS.md` and `~/.claude/rules/communication.md`.
+Both receive `config/agent/shared/communication.md`. Codex also receives
+`config/agent/codex/AGENTS.md` for project routing and delegation guidance.
+Keep machine-specific notes outside the managed blocks. Start a new chat
+after applying. Existing home-level `~/AGENTS.md` files are left alone.
+
+The Linux Codex bootstrap template starts with GPT-6.2 Sol at Medium,
+Standard speed, and a cap of six open subagents. Existing runtime
+configuration is preserved during agent setup.
 
 `--ai` (and therefore `--agent-setup`) also installs
 `bubblewrap`, which Codex needs for its Linux sandbox.
@@ -800,12 +806,9 @@ Rules that every agent on every box should follow live in
 `config/agent/rules/`. They are the canonical copy, kept under version
 control so all three machines can be brought back into agreement.
 
-They are **not** in the sync or apply mapping tables, and that is
-deliberate. Both destinations already hold content nobody else owns:
-`~/.claude/CLAUDE.md` on the Mac carries 200+ lines of project notes, and
-`~/.codex/AGENTS.md` is hand-written per machine. An installer that copied
-over either would delete work no backup would obviously explain. Paste a
-rule in by hand when you add or change one.
+The rule files in this directory are reference material. The instruction
+installer uses the separate Codex and communication sources described
+above and preserves text outside their managed blocks.
 
 Current rules:
 
