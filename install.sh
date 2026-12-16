@@ -202,6 +202,8 @@ if [[ "$OS" == "Darwin" ]]; then
     fi
   fi
 
+  bash "$DOTFILES_DIR/scripts/setup-rust.sh" || die "Rust setup failed"
+
   # Install packages from Brewfile
   brew bundle --file="$DOTFILES_DIR/Brewfile" || die "Homebrew bundle failed"
 

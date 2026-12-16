@@ -129,4 +129,10 @@ eval "$(direnv hook zsh)"
 # Machine-local PATHs appended by application installers belong below this
 # marker. sync.sh drops this block before capturing the file.
 [[ -r "$HOME/.config/dotfiles/android-tools.zsh" ]] && source "$HOME/.config/dotfiles/android-tools.zsh"
+# Rust user toolchain
+if [[ -f "$HOME/.cargo/env" ]]; then
+  path=("$HOME/.cargo/bin" ${path:#"$HOME/.cargo/bin"})
+  source "$HOME/.cargo/env"
+fi
+
 # ---8<--- LOCAL ---8<---

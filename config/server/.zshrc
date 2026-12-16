@@ -90,3 +90,9 @@ command -v gh &>/dev/null && eval "$(gh completion -s zsh)"
 
 # Host-only overrides stay outside the repository.
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# Rust user toolchain
+if [[ -f "$HOME/.cargo/env" ]]; then
+  path=("$HOME/.cargo/bin" ${path:#"$HOME/.cargo/bin"})
+  source "$HOME/.cargo/env"
+fi

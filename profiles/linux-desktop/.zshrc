@@ -54,3 +54,9 @@ fi
   source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 [[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && \
   source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# Rust user toolchain
+if [[ -f "$HOME/.cargo/env" ]]; then
+  path=("$HOME/.cargo/bin" ${path:#"$HOME/.cargo/bin"})
+  source "$HOME/.cargo/env"
+fi

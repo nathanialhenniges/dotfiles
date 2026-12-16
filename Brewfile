@@ -67,7 +67,6 @@ brew "python@3.13"
 brew "python@3.14"
 brew "rclone"
 brew "revylai/tap/greenlight"
-brew "rust"
 brew "scrcpy"
 brew "smartmontools"
 brew "steipete/tap/codexbar", trusted: true

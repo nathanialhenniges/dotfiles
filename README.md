@@ -315,6 +315,13 @@ Set `"use_symlinks_for_skills": false` in `~/.acs.json`, or `acs sync` stops
 to ask about symlinks even with `-y`. After a sync, run `./sync.sh` to back
 the new skills up here.
 
+### Rust development
+
+Full macOS and dev-server setup install stable Rust with rustup for the current user. On Ubuntu desktop, install the compiler prerequisites (`build-essential`, `pkg-config`, `libssl-dev`, `curl`, and `ca-certificates`) using the desktop's package manager, then run `bash scripts/setup-rust.sh` as the desktop user. The Linux desktop dotfiles installer remains home-only. The script adds `rust-src` and `rust-analyzer`; rustfmt and Clippy come with rustup's default profile. Existing rustup defaults are preserved.
+
+On macOS, install Xcode Command Line Tools when prompted and rerun the script after they finish. Homebrew Rust is not included in the Brewfile; an existing Homebrew installation is not removed. Restart the shell to load Cargo's path.
+
+
 ## Tech Stack
 
 | Layer           | Technology                              |

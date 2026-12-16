@@ -15,6 +15,9 @@ check() {
       install_docker install_orca_server restore_docs; do
       eval "$fn() { echo $fn; }"
     done
+    bash() { [[ "$1" == */scripts/setup-rust.sh ]] && echo install_rust; }
+    DOTFILES_DIR=/mock/dotfiles
+
     set -- "$@"
     eval "$parser"
     eval "$dispatch"
@@ -26,16 +29,16 @@ check() {
   printf 'PASS: %s\n' "${*:-minimal default}"
 }
 
-base=$'install_dev_packages\ninstall_bun\ninstall_fnm_node'
+base=$'install_dev_packages\ninstall_rust\ninstall_bun\ninstall_fnm_node'
 check "$base"$'\ninstall_docker'
 check "$base"$'\ninstall_ai_clis\ninstall_claude_swap\ninstall_docker' --ai
 check "$base"$'\ninstall_docker\ninstall_orca_server' --orca-server
-check $'install_dev_packages\ninstall_extra_clis\ninstall_bun\ninstall_fnm_node\ninstall_docker' --extras
+check $'install_dev_packages\ninstall_rust\ninstall_extra_clis\ninstall_bun\ninstall_fnm_node\ninstall_docker' --extras
 check "$base"$'\ninstall_docker\nrestore_docs' --docs
 check "$base"$'\nagent_setup\ninstall_claude_swap\ninstall_chrome\ninstall_docker' --agent-setup --chrome
-check $'install_dev_packages\ninstall_extra_clis\ninstall_bun\ninstall_fnm_node\nagent_setup\ninstall_claude_swap\ninstall_playwright\ninstall_php\ninstall_chrome\ninstall_docker' --agent-setup --playwright --php --extras --chrome
+check $'install_dev_packages\ninstall_rust\ninstall_extra_clis\ninstall_bun\ninstall_fnm_node\nagent_setup\ninstall_claude_swap\ninstall_playwright\ninstall_php\ninstall_chrome\ninstall_docker' --agent-setup --playwright --php --extras --chrome
 check "$base"$'\ninstall_playwright\ninstall_php\ninstall_docker' --playwright --php
-check $'install_dev_packages\ninstall_extra_clis\ninstall_bun\ninstall_fnm_node\ninstall_pnpm\ninstall_ai_clis\nagent_setup\ninstall_claude_swap\ninstall_playwright\ninstall_php\ninstall_chrome\ninstall_docker\nrestore_docs' \
+check $'install_dev_packages\ninstall_rust\ninstall_extra_clis\ninstall_bun\ninstall_fnm_node\ninstall_pnpm\ninstall_ai_clis\nagent_setup\ninstall_claude_swap\ninstall_playwright\ninstall_php\ninstall_chrome\ninstall_docker\nrestore_docs' \
   --extras --docs --pnpm --ai --agent-setup --playwright --php --chrome
 for flag in --extras --docs --playwright --php --orca-server; do
   bash "$SCRIPT" --help | grep -- "$flag" >/dev/null
@@ -63,7 +66,7 @@ printf 'PASS: PHP uses CLI and required extensions without recommended packages\
 # gh is already installed in this fixture; avoid exercising network repo setup.
 gh() { :; }
 packages=$(install_dev_packages)
-[[ "$packages" == *'apt-get install -y --no-install-recommends build-essential python3 python3-venv ripgrep shellcheck zip jq direnv btop'* ]]
+[[ "$packages" == *'apt-get install -y --no-install-recommends build-essential pkg-config libssl-dev curl ca-certificates python3 python3-venv ripgrep shellcheck zip jq direnv btop'* ]]
 [[ "$packages" != *golang* ]]
 printf 'PASS: common script/search/test tools are explicit; Go stays excluded\n'
 eval "$(sed -n '/^install_pnpm() {/,/^}/p' "$SCRIPT")"

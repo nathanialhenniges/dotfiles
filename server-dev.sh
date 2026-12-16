@@ -188,7 +188,7 @@ install_dev_packages() {
   log "Installing dev packages..."
   sudo apt update
   sudo apt-get install -y --no-install-recommends \
-    build-essential python3 python3-venv ripgrep shellcheck zip jq direnv btop
+    build-essential pkg-config libssl-dev curl ca-certificates python3 python3-venv ripgrep shellcheck zip jq direnv btop
   # eza only ships in newer Ubuntu (24.04+) repos — tolerate its absence.
   sudo apt-get install -y --no-install-recommends eza || substep "eza not in apt, skipping"
 
@@ -856,6 +856,7 @@ copy_configs "$DOTFILES_DIR/config/server"
 
 # Dev tooling
 install_dev_packages
+bash "$DOTFILES_DIR/scripts/setup-rust.sh"
 if [[ -n "$INSTALL_EXTRAS" ]]; then install_extra_clis; fi
 install_bun
 install_fnm_node
