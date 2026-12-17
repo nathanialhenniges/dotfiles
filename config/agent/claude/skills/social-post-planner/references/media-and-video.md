@@ -2,6 +2,8 @@
 
 ## Drive and Notion roles
 
+For a video package or repurposed cut, apply [media-and-planner.md](media-and-planner.md) for the folder and exact-file links.
+
 - **Google Drive** holds artwork, videos, recordings, source files and reusable
   templates. The creator profile has the folder links and the proposed
   structure.

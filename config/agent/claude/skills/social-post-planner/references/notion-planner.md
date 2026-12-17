@@ -19,6 +19,8 @@ profile has its links. Never create a second planner or database.
 
 ## One row per placement
 
+For promotions, use the [media linking rules](media-and-planner.md) to connect each placement to its exact asset.
+
 Each row is one platform placement. Platforms may share one media asset, but
 each row gets its own caption written for that platform. Link the shared asset
 in each row instead of duplicating files.

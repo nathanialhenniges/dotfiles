@@ -19,6 +19,7 @@ growing the Twitch community. Keep client and Kommit identities separate.
   It holds planner and Drive links, verified project facts, pillar targets,
   daily targets and series ideas. If the file is missing, say so once and use
   the defaults below; ask for the planner link only before saving.
+- If this workflow is supplied as a chat attachment, use the relevant sections from it and report the attachment as your source when asked.
 - **No profile defaults:** a daily plan is at most 3 posts, one per fitting
   platform, plus up to 5 reply slots; verify every project fact live; ask for
   targets before a larger plan.

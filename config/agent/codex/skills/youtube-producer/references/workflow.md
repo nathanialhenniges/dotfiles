@@ -62,6 +62,12 @@ OBS's current global filename format is `%CCYY-%MM-%DD %hh-%mm-%ss`; it applies 
 The Mac currently has OBS 32.2.2. Recommended recording container is **Hybrid MOV** with Apple VT H.264 for easier Final Cut Pro handoff and crash recovery; automatic remux should stay off with Hybrid MOV. Make one short test and confirm the mic and desktop tracks arrive in Final Cut Pro. If Hybrid MOV is unavailable or the audio tracks do not work as expected, choose MKV and enable automatic remux to MP4. Do not claim the active format was verified from the saved profile: its recording encoder JSON was absent.
 
 Prefab is installed with a tested YouTube Video Project template, available through Finder's New Folder(s) from Template menu. It creates local date/title folders only. After closing Final Cut Pro, `yt-archive-project '<year>/<date-video-title>'` from Nathanial's dotfiles copies the project to Drive `Editing/<year>/` and checks the local copy; Drive sync and remote visibility require a separate check. The command refuses to replace an existing backup. Forel cannot identify the active episode, so Nathanial selects the takes. Do not change OBS paths or move source footage without instruction.
+## One package across platforms
+
+Keep one dated video package and link its verified Drive folder on the existing YouTube card. Save approved exports in its existing Publish layout and stage them in the matching Drive To Upload folder. Each planned placement can then link to the exact file in the Social Post Planner. Reuse the same clean vertical export for Shorts and Reels when cropping, captions and audio fit. Produce a separate cut or silent music-sticker version only when needed. Keep the production card and per-post statuses independent.
+
+For a direct Remotion render, Git owns composition code, scene art and saved timing. Drive holds the media backup and review or upload exports. For a conventional edit, the local Final Cut library remains the source and Drive Editing stores its closed backup. Keep the folder paths with `~` when recording local paths in Notion. Verify cloud links and refresh them if needed after archiving. Do not reorganize existing Drive folders while planning.
+
 ## Final Cut Pro handoff
 
 - Create/open the episode project from the existing YouTube template.

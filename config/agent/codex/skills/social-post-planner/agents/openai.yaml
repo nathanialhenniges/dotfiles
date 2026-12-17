@@ -4,6 +4,4 @@ interface:
   brand_color: "#3AAEE3"
   default_prompt: "Use $mrdw-social-post-planner to plan what I should post today, with captions for the platforms that fit."
 policy:
-  products:
-    - "chatgpt"
   allow_implicit_invocation: true
