@@ -219,6 +219,22 @@ missing_shared=$(
   done < "$ROOT/config/agent/shared-skills.tsv"
 )
 check "shared index targets exist" "" "$missing_shared"
+check "retired skills removed before copy" "yes" \
+  "$(grep -B1 'cp "$agent_dir/claude/settings.json"' "$SCRIPT" | grep -q 'remove_retired_agent_skills' && echo yes || echo no)"
+# A retired path that the repo still ships would delete a live skill on every run.
+shipped_retired=$(
+  eval "$(sed -n '/^RETIRED_AGENT_SKILL_PATHS=(/,/^)/p' "$SCRIPT")"
+  for path in "${RETIRED_AGENT_SKILL_PATHS[@]}"; do
+    case "$path" in
+      .claude/skills/*) repo="$ROOT/config/agent/claude/skills/${path#.claude/skills/}" ;;
+      .codex/skills/*) repo="$ROOT/config/agent/codex/skills/${path#.codex/skills/}" ;;
+      .agents/skills/*) grep -q "^${path#.agents/skills/}	" "$ROOT/config/agent/shared-skills.tsv" && echo "$path"; continue ;;
+      *) echo "unexpected: $path"; continue ;;
+    esac
+    [ ! -e "$repo" ] || echo "$path"
+  done
+)
+check "retired skill paths are not shipped" "" "$shipped_retired"
 
 echo ""
 echo "  $pass passed, $fail failed"

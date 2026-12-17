@@ -664,6 +664,37 @@ if text != original:
 PY
 }
 
+# Skill copies this repo used to ship and has since removed. `cp -R` only adds
+# files, so a box provisioned earlier keeps them, and a later sync.sh run from
+# that box would copy them back into the repo. Remove exactly these paths.
+RETIRED_AGENT_SKILL_PATHS=(
+  .claude/skills/swiftui-pro/skills .claude/skills/swiftui-pro/.claude-plugin
+  .claude/skills/swift-testing-pro/skills .claude/skills/swift-testing-pro/.claude-plugin
+  .claude/skills/swift-concurrency-pro/skills .claude/skills/swift-concurrency-pro/.claude-plugin
+  .codex/skills/swiftui-pro/skills .codex/skills/swiftui-pro/.claude-plugin
+  .codex/skills/swift-testing-pro/skills .codex/skills/swift-testing-pro/.claude-plugin
+  .codex/skills/swift-concurrency-pro/skills .codex/skills/swift-concurrency-pro/.claude-plugin
+  .claude/skills/wordpress-expert/skills .claude/skills/wordpress-expert/.claude-plugin
+  .claude/skills/wordpress-expert/.codex-plugin .claude/skills/wordpress-expert/commands
+  .claude/skills/wordpress-expert/README.md
+  .codex/skills/wordpress-expert/skills .codex/skills/wordpress-expert/.claude-plugin
+  .codex/skills/wordpress-expert/.codex-plugin .codex/skills/wordpress-expert/commands
+  .codex/skills/wordpress-expert/README.md
+  .claude/skills/wordpress-expert-skill .codex/skills/wordpress-expert-skill
+  .agents/skills/wordpress-expert-skill
+)
+
+remove_retired_agent_skills() {
+  local path removed=0
+  for path in "${RETIRED_AGENT_SKILL_PATHS[@]}"; do
+    if [ -e "$HOME/$path" ] || [ -L "$HOME/$path" ]; then
+      rm -rf -- "${HOME:?}/$path"
+      removed=$((removed + 1))
+    fi
+  done
+  [ "$removed" -eq 0 ] || substep "removed $removed retired skill path(s)"
+}
+
 agent_setup() {
   # Needs the Claude Code CLI — install the AI CLIs if they're not here yet.
   command -v claude &>/dev/null || install_ai_clis
@@ -684,6 +715,7 @@ agent_setup() {
   # Curated portable Claude Code settings (model, permissions, plugins, and
   # shared statusline). Written first so plugins load declaratively.
   log "Installing Claude Code settings + skills..."
+  remove_retired_agent_skills
   cp "$agent_dir/claude/settings.json" "$HOME/.claude/settings.json"
   cp -R "$agent_dir/claude/skills/." "$HOME/.claude/skills/"
   substep "settings.json + $(ls -1 "$agent_dir/claude/skills" | wc -l | tr -d ' ') skills installed"

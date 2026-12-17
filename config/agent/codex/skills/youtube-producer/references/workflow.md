@@ -22,7 +22,7 @@ Ask about the audience, tone, key example, timing, and call to action only when 
 ## Keep the work small
 
 - Use the intake above to capture topic, type, viewer payoff, and recording path. Ask for a date only when planning a schedule. Do not require a named show if the idea can be planned without one.
-- Draft one complete, editable run sheet from the idea. Put the hook/script and next action first; group recording, visual, Final Cut Pro, title/description, thumbnail, folder, and Notion details below so Nathanial does not have to build the package himself.
+- Build the plan in the section order from SKILL.md: brief and working title, then script, then the remaining package. Give one complete run sheet only when Nathanial asks for the whole package. Put the hook/script and next action first; group recording, visual, Final Cut Pro, title/description, thumbnail, folder, and Notion details below so Nathanial does not have to build the package himself.
 - Offer alternatives only where a choice materially changes the episode. Ask one focused question only when a missing answer blocks a useful plan; otherwise make a clear, editable recommendation.
 - Make the script structure fit this idea. A Short needs a concise hook and a few spoken beats; long-form needs a clear opening, useful sections and examples, and an ending. Do not force show templates onto unrelated videos.
 - Match the package to the stage: new ideas get the useful script/outline and thumbnail planning; existing videos get one selected title, final description, approved thumbnail/paths and applicable upload choices. Follow `upload-checklist.md`. Social posts, pinned comments, chapters, extra title options and keyword research notes are optional, not required upload fields. Preserve existing approved supporting material without regenerating it.
@@ -86,7 +86,7 @@ For a 16:9 video thumbnail use the publishing kit's 3840×2160 export; for verti
 
 Notion is the source of truth for approved per-video content and status. PDF/ZIP exports are optional on request; keep the working draft readable in Chat and approved fields on the same existing episode card.
 
-The current **YouTube Videos** board is under Creator → Content. Each card includes a **Video type** of Short or Long-form. Present one complete editable run sheet by default, with details grouped under short headings. Nathanial may approve the whole plan or individual sections in plain language. Save only the approved parts to the same Notion card when the Notion connection is available. Create the card after he approves its title and type. Keep unapproved drafts in ChatGPT; do not make him transfer text between apps. Approval of a specific thumbnail candidate authorizes uploading it to `My Drive/MultiMedia Projects/Social Media/YouTube/Thumbnails/<video-slug>/`; find the existing parent folder, create its video subfolder if needed, upload only that approved image, and put its Drive link on the card. Mark recording/editing steps complete only after he confirms them, and mark Published only after publication is confirmed. If Notion or Drive is unavailable, return the approved content or image locally and clearly say what was not saved.
+The current **YouTube Videos** board is under Creator → Content. Each card includes a **Video type** of Short or Long-form. Present new plans one section at a time, as SKILL.md describes, with details grouped under short headings; give the complete run sheet only on request. Nathanial may approve the whole plan or individual sections in plain language. Save only the approved parts to the same Notion card when the Notion connection is available. Create the card after he approves its title and type. Keep unapproved drafts in ChatGPT; do not make him transfer text between apps. Approval of a specific thumbnail candidate authorizes uploading it to `My Drive/MultiMedia Projects/Social Media/YouTube/Thumbnails/<video-slug>/`; find the existing parent folder, create its video subfolder if needed, upload only that approved image, and put its Drive link on the card. Mark recording/editing steps complete only after he confirms them, and mark Published only after publication is confirmed. If Notion or Drive is unavailable, return the approved content or image locally and clearly say what was not saved.
 
 ## App decisions
 
@@ -101,7 +101,7 @@ The current **YouTube Videos** board is under Creator → Content. Each card inc
 
 ## Video-notes navigation
 
-Start every Notion video card with a native table of contents. Use section headings so script, production, upload copy, thumbnail options and social posts are reachable directly. Keep the TOC first when adding later notes; add it to existing cards if missing without changing approved content or production state.
+Start every Notion video card with a native table of contents. Use section headings so script, production, upload copy, thumbnail options and a link to the social posts in the Social Post Planner are reachable directly. Keep the TOC first when adding later notes; add it to existing cards if missing without changing approved content or production state.
 
 ## Backup before upload handoff
 
