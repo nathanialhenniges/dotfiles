@@ -208,8 +208,28 @@ check "offered in the failure summary" "yes" "$(grep -q 'RAW_URL) --agent-setup-
 
 echo ""
 echo "== both skill packs restore =="
+check "Claude skills copied" "yes" \
+  "$(grep -Fq 'copy_skill_pack "$agent_dir/claude/skills" "$HOME/.claude/skills"' "$SCRIPT" && echo yes || echo no)"
 check "Codex skills copied" "yes" \
-  "$(grep -Fq 'cp -R "$agent_dir/codex/skills/." "$HOME/.codex/skills/"' "$SCRIPT" && echo yes || echo no)"
+  "$(grep -Fq 'copy_skill_pack "$agent_dir/codex/skills" "$HOME/.codex/skills"' "$SCRIPT" && echo yes || echo no)"
+# A skill another installer links in (Orca, npx skills) must be skipped, not
+# overwritten, and must not stop the run under set -e.
+skill_fixture=$(mktemp -d)
+mkdir -p "$skill_fixture/src/plain" "$skill_fixture/src/linked" "$skill_fixture/managed/linked" "$skill_fixture/dest"
+echo new > "$skill_fixture/src/plain/SKILL.md"
+echo repo > "$skill_fixture/src/linked/SKILL.md"
+echo orca > "$skill_fixture/managed/linked/SKILL.md"
+ln -s "$skill_fixture/managed/linked" "$skill_fixture/dest/linked"
+copy_result=$(
+  set -e
+  substep() { :; }
+  eval "$(sed -n '/^copy_skill_pack() {/,/^}/p' "$SCRIPT")"
+  copy_skill_pack "$skill_fixture/src" "$skill_fixture/dest"
+  printf '%s|%s|%s' "$(cat "$skill_fixture/dest/plain/SKILL.md")" \
+    "$(cat "$skill_fixture/managed/linked/SKILL.md")" "$([ -L "$skill_fixture/dest/linked" ] && echo link)"
+)
+rm -rf "$skill_fixture"
+check "linked skills left alone, others copied" "new|orca|link" "$copy_result"
 check "shared index recreated" "yes" \
   "$(grep -Fq 'done < "$agent_dir/shared-skills.tsv"' "$SCRIPT" && echo yes || echo no)"
 missing_shared=$(

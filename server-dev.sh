@@ -688,6 +688,27 @@ RETIRED_AGENT_SKILL_PATHS=(
   .agents/skills/wordpress-expert-skill
 )
 
+# Copy a skill pack one skill at a time. Some installers (Orca, npx skills)
+# keep the real copy in ~/.agents/skills and link it into ~/.claude/skills or
+# ~/.codex/skills. `cp -R` cannot replace those links and, under set -e, would
+# stop the whole setup, so a linked skill is left to the tool that manages it.
+copy_skill_pack() { # <source dir> <destination dir>
+  local src=$1 dest=$2 skill name copied=0 linked=()
+  mkdir -p "$dest"
+  for skill in "$src"/*; do
+    [ -e "$skill" ] || continue
+    name=${skill##*/}
+    if [ -L "$dest/$name" ]; then
+      linked+=("$name")
+      continue
+    fi
+    cp -R "$skill" "$dest/"
+    copied=$((copied + 1))
+  done
+  substep "$copied skills installed"
+  [ "${#linked[@]}" -eq 0 ] || substep "left ${#linked[@]} linked skill(s) to their installer: ${linked[*]}"
+}
+
 remove_retired_agent_skills() {
   local path removed=0
   for path in "${RETIRED_AGENT_SKILL_PATHS[@]}"; do
@@ -721,8 +742,8 @@ agent_setup() {
   log "Installing Claude Code settings + skills..."
   remove_retired_agent_skills
   cp "$agent_dir/claude/settings.json" "$HOME/.claude/settings.json"
-  cp -R "$agent_dir/claude/skills/." "$HOME/.claude/skills/"
-  substep "settings.json + $(ls -1 "$agent_dir/claude/skills" | wc -l | tr -d ' ') skills installed"
+  copy_skill_pack "$agent_dir/claude/skills" "$HOME/.claude/skills"
+  substep "settings.json installed"
 
   local m p
   agent_plugin_preflight || substep "^ fix the arrays in server-dev.sh; installing the rest anyway"
@@ -777,8 +798,7 @@ agent_setup() {
 
   log "Installing Codex skills..."
   mkdir -p "$HOME/.codex/skills"
-  cp -R "$agent_dir/codex/skills/." "$HOME/.codex/skills/"
-  substep "$(ls -1 "$agent_dir/codex/skills" | wc -l | tr -d ' ') skills installed"
+  copy_skill_pack "$agent_dir/codex/skills" "$HOME/.codex/skills"
 
   # Codex discovers shared skills through a flat ~/.agents/skills index. Store
   # portable Claude-relative paths in git and recreate machine-local links.
