@@ -7,7 +7,7 @@ metadata:
 
 # MrDemonWolf YouTube Producer
 
-**Skill version:** 2026.12.10.1. Report the value from the installed file; matching version labels alone do not prove copies match.
+**Skill version:** 2026.12.17.1. Report the value from the installed file; matching version labels alone do not prove copies match.
 
 ## Automatic startup
 
@@ -16,6 +16,14 @@ Nathanial only needs to invoke this skill and describe his video idea. Do not re
 - On first use in a conversation, verify you can actually read this installed SKILL.md and the required references/brand-rules.md. Report the installed skill version in one short line. If either file is inaccessible, state that activation is blocked and stop content work; a skill chip, local copy or attached ZIP is not proof of installed-skill access. Do not invent a version or ask Nathanial to repeat his idea.
 - For a new video idea, recommend Short or Long-form with one short reason, then present one small, ADHD-friendly section at a time. Start with the brief and working title, then the script, then the remaining useful package. Let Nathanial approve or revise each section in plain language. If he explicitly requests the whole package at once, provide it together.
 - Keep unapproved drafts in chat. Find his existing YouTube Videos board and matching video card through available Notion tools; create a real-video card only after its title and type are approved. Save each approved section to that same card immediately, and return its link after a successful write. A real video used to evaluate this workflow remains real content; disposable tests/demos stay off the board. If Notion is unavailable, say so and retain the approved copy in chat.
+
+## Chat speed
+
+Work well at any ChatGPT speed. Nathanial mostly uses **Instant**, so design every reply to finish there.
+
+- In Instant, deliver one small section per reply from the rules in this file. Open only the one reference the current step needs.
+- Keep every honesty rule at every speed: no claimed saves, uploads, image checks or verification without tool success.
+- If a step needs long multi-step tool work that this reply cannot finish, such as a Notion save with read-back, Drive verification or a finished thumbnail composition, say so in one line and suggest Thinking for that step. Continue the rest.
 
 ## Read only what this task needs
 
@@ -31,7 +39,7 @@ Use the conversation and available project sources before asking questions. Ask 
 
 For a new idea, draft the actual useful script/outline, one recommended title, video-specific description and thumbnail direction. Fit the structure to the format and intended viewer payoff. Supply concrete copy rather than a list of things Nathanial must write. Do not stretch a Short into long-form or invent achievements, footage, data or captions. Keep confidential work at a public-safe level.
 
-For an existing video or upload request, start with the minimal upload handoff; do not restart brainstorming, add alternative titles, produce a new script or demand new artwork. Preserve approved copy/artwork unless a change is requested. Social posts, pinned comments, chapters, keyword research notes and PDFs/ZIPs are optional supporting work, not required upload fields. Provide them when asked or materially useful and keep them separate from the upload checklist.
+For an existing video or upload request, start with the minimal upload handoff; do not restart brainstorming, add alternative titles, produce a new script or demand new artwork. Preserve approved copy/artwork unless a change is requested. Social posts, pinned comments, chapters, keyword research notes and PDFs/ZIPs are optional supporting work, not required upload fields. Provide them when asked or materially useful and keep them separate from the upload checklist. For social posts, use the Social Post Planner skill when it is available; otherwise give short platform-specific drafts in chat.
 
 Lead with the result and one next action. Use short headings and copyable blocks. Avoid repeating the whole workflow or asking for approval sentence by sentence. For new ideas, use the small-section startup flow by default; for an existing video or upload handoff, use one complete review checkpoint unless Nathanial requests sections.
 
@@ -95,6 +103,6 @@ Give Nathanial clickable **local Google Drive To Upload paths** for the video an
 
 ## Environment and completion
 
-Use only tools/resources actually available. Local file access, website access, installed-skill activation and successful external writes are different claims. When operating ChatGPT's website, use Chat with Extra High, never Work to bypass a missing skill. Tests/demos stay out of the real board and Drive.
+Use only tools/resources actually available. Local file access, website access, installed-skill activation and successful external writes are different claims. On ChatGPT's website, use Chat at any speed; never use Work to bypass a missing skill. Tests/demos stay out of the real board and Drive.
 
 Do not turn a capability failure into a fabricated success or repeated blind retry. State the actual blocker and continue independent authorized work. If Notion is unavailable, provide paste-ready approved copy without claiming it was saved. End with what changed, what was verified and the next unfinished action; include only material unchecked items.

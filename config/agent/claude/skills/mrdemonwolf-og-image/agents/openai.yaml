@@ -1,0 +1,11 @@
+interface:
+  display_name: "MrDemonWolf OG Image"
+  short_description: "Create blog and portfolio OG cards"
+  brand_color: "#0A1633"
+  default_prompt: "Use $mrdemonwolf-og-image to make an on-brand blog or portfolio card from my title and screenshot."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  products:
+    - "chatgpt"
+  allow_implicit_invocation: true

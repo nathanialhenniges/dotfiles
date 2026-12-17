@@ -1,0 +1,11 @@
+interface:
+  display_name: "Launch Check"
+  short_description: "Security and legal checks before you ship"
+  brand_color: "#0A1633"
+  default_prompt: "Use $mrdw-launch-check to check my app before I deploy to production."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  products:
+    - "chatgpt"
+  allow_implicit_invocation: true

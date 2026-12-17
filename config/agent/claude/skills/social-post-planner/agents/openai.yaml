@@ -1,0 +1,9 @@
+interface:
+  display_name: "MrDemonWolf Social Post Planner"
+  short_description: "Plan posts for every social platform"
+  brand_color: "#3AAEE3"
+  default_prompt: "Use $mrdw-social-post-planner to prepare platform-specific drafts and save them in the Social Post Planner."
+policy:
+  products:
+    - "chatgpt"
+  allow_implicit_invocation: true

@@ -1,0 +1,33 @@
+# MrDemonWolf website brand reference
+
+Use the current published website brand guide as the source of truth. These tokens are from `mrdemonwolf/website` `apps/website/src/data/brand.json` and its design notes.
+
+For visual consistency, also follow the website app's `apps/website/src/styles/global.css`: it defines the active design tokens and typography used by the live website. Current display, body, and mono faces are Montserrat, Roboto, and JetBrains Mono respectively.
+
+## Colors
+
+- Brand Navy `#0A1633`: deep backgrounds and anchor color.
+- Wolf Smoke `#0D2A56`: supporting navy surfaces.
+- Deep Blue `#0D4D8C`: links and accent text on white.
+- Sky Blue `#3AAEE3`: brand accents; pair with navy text.
+- Frost `#90DDFC`: soft highlights; pair with navy text.
+- Ice `#EFF7FF`: quiet light backgrounds.
+- Paper `#FFFFFF` and Ink `#1F2A40`: clean surfaces and readable text.
+
+Use the project's own tokens when the requested card belongs to a project with a separate design system. Do not mix in older or guessed palette values.
+
+## Type
+
+- Montserrat for headings.
+- Roboto for body copy.
+- JetBrains Mono for short technical labels.
+
+Keep headlines compact and readable at small preview size. Do not add typefaces just for decoration.
+
+## Wolf mark and voice
+
+The supplied `assets/brand/logo-main.svg` is the official primary mark. Preserve it as-is and use it only when it can be placed intact. Never invent another wolf logo, mascot, or wordmark. The brand is personal, confident, approachable, and technically capable; use furry/wolf motifs with restraint and only when they fit the page.
+
+The byline `Nathanial Henniges · mrdemonwolf.com` may be used only when the user asks for it or the page context clearly calls for it. Never add it automatically to unrelated client or Kommit work.
+
+For MrDemonWolf blog and portfolio preview cards, the official wolf mark can act as a small, consistent publisher signature on the card itself. Keep it intact and secondary to the page title and artwork. Never lay it across an article photo or a client's website screenshot; omit it if the exact mark cannot be preserved.
