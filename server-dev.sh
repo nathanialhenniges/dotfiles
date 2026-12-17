@@ -418,6 +418,9 @@ AGENT_MARKETPLACES=(
   # starts working the moment upstream drops the submodule. The run now says so
   # out loud instead of shrugging.
   expo/skills=expo-plugins
+  # Marketplace name is `cloudflare`, from .claude-plugin/marketplace.json.
+  # One plugin ships the Workers, Wrangler, Next.js, web-perf, and Turnstile skills.
+  cloudflare/skills=cloudflare
 )
 AGENT_PLUGINS=(
   atlassian@claude-plugins-official
@@ -432,6 +435,7 @@ AGENT_PLUGINS=(
   # both resolve to ./plugins/expo — installing them got you the same plugin
   # twice under two dead names.
   expo@expo-plugins
+  cloudflare@cloudflare
 )
 
 # Every failed marketplace/plugin step, replayed at the end of agent_setup.
