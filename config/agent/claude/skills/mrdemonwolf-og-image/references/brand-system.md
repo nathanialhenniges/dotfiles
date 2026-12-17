@@ -2,7 +2,7 @@
 
 Use the current published website brand guide as the source of truth. These tokens are from `mrdemonwolf/website` `apps/website/src/data/brand.json` and its design notes.
 
-For visual consistency, also follow the website app's `apps/website/src/styles/global.css`: it defines the active design tokens and typography used by the live website. Current display, body, and mono faces are Montserrat, Roboto, and JetBrains Mono respectively.
+The live site at mrdemonwolf.com runs on WordPress and Divi. The Astro app in `mrdemonwolf/website` is the planning reference: its `apps/website/src/styles/global.css` holds the planned design tokens and typography. If the live site visibly differs from these tokens, ask which to follow instead of guessing. Current display, body, and mono faces are Montserrat, Roboto, and JetBrains Mono respectively.
 
 ## Colors
 
