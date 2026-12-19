@@ -36,9 +36,11 @@ class CreatorProjectsTest(unittest.TestCase):
                 app_rules.add(rules)
                 for phrase in ('Notion', 'Google Calendar', 'America/Chicago', 'Google Drive', 'read it back'):
                     self.assertIn(phrase, rules)
+                self.assertIn('no guests, including me, and no Meet link', rules)
                 self.assertNotRegex(text, r'Never publish, schedule|go live, publish or schedule\.')
                 if project == 'twitch':
                     self.assertIn('Twitch calendar', text)
+                    self.assertIn('gone from the old slot', text)
                     self.assertIn('Never change OBS or Twitch account settings', text)
                 if project == 'youtube':
                     self.assertIn('YouTube calendar', text)
