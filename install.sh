@@ -70,6 +70,12 @@ apply_macos_dotfiles() (
     [[ ! -e "$target.backup" || -f "$target.backup" ]] || die "backup is not a regular file: $target.backup"
   done
 
+  if [[ "$scope" == desktop && ( -d "$HOME/.codex" || -d "$HOME/.claude" || -d "$HOME/agent" ) ]]; then
+    local -a creator_args=(--creators-only)
+    [[ "$dry_run" != true ]] || creator_args+=(--dry-run)
+    python3 "$DOTFILES_DIR/scripts/apply-agent-instructions.py" "${creator_args[@]}"
+  fi
+
   for mapping in "${mappings[@]}"; do
     [[ "$scope" != orca-tools || "$mapping" == .local/share/orca-tools/* ]] || continue
     IFS=: read -r source relative mode <<< "$mapping"

@@ -14,7 +14,7 @@ backup_dir="$(mktemp -d "$backup_root/design-skills.XXXXXX")"
 for client in codex claude; do
   if [[ "$client" == codex ]]; then dest="$codex_dir"; else dest="$claude_dir"; fi
   mkdir -p "$dest"
-  for name in mrdw-design-references web-design-guidelines uiux-review mrdw-brand-guidelines handoff; do
+  for name in mrdw-design-references web-design-guidelines; do
     if [[ -L "$dest/$name" ]]; then
       echo "Refusing to update symlink: $dest/$name" >&2
       exit 1
@@ -22,6 +22,12 @@ for client in codex claude; do
     rsync -ac --backup --backup-dir="$backup_dir/$client/$name" "$source_skills/$name/" "$dest/$name/"
   done
 done
+
+if [[ "$codex_dir" == "$HOME/.codex/skills" && "$claude_dir" == "$HOME/.claude/skills" ]]; then
+  python3 "$root/scripts/apply-agent-instructions.py" --creators-only
+else
+  echo "Use the Markdown design guides at $root/docs/creator-projects/README.md with custom agent homes."
+fi
 
 # Use the upstream installer for each client's compiled skill and native engine.
 for provider in codex claude; do

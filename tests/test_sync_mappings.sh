@@ -9,6 +9,7 @@
 set -u
 
 REPO="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
+export DOTFILES_DIR="$REPO"
 LIB="$REPO/lib/bootstrap.sh"
 
 # Pull in just the table functions so sourcing the lib cannot run anything else.

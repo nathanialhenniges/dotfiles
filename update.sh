@@ -84,6 +84,9 @@ apply_profile() {
   "${apply_command[@]}" "$@"
   if [[ "$profile" == mac-mini ]]; then
     "$repo_dir/install.sh" --orca-tools-only "$@"
+    if [[ -d "$HOME/.codex" || -d "$HOME/.claude" ]]; then
+      python3 "$repo_dir/scripts/apply-agent-instructions.py" --creators-only "$@"
+    fi
   fi
 }
 

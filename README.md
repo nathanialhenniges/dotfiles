@@ -4,7 +4,11 @@ Configuration files and setup scripts for my development
 environment. Everything is managed with simple copy scripts —
 no symlinks, no stow, no risk of losing configs.
 
-Your terminal is your workshop. Keep it sharp.
+**[Creator projects](docs/creator-projects/README.md)** · Copy the
+[YouTube](docs/creator-projects/youtube.md),
+[Twitch](docs/creator-projects/twitch.md) or
+[Social Media](docs/creator-projects/social-media.md) instructions for ChatGPT Instant.
+No machine setup required.
 
 ## Features
 
@@ -112,6 +116,10 @@ pushes. Ubuntu runs only `linux-desktop.sh`; macOS runs the explicit
 apply-only list, then upgrades claude-swap if already installed via pipx. It does
 not rerun Homebrew, plugin, or Node setup. Existing
 macOS files receive a one-time adjacent `.backup` that later runs preserve.
+
+Both Mac update profiles refresh the [creator guide pointer](#global-agent-instructions)
+for existing Codex and Claude installations. Matched old creator skills move
+to a separate local backup. Preview with the appropriate dry run above.
 
 ### claude-swap and CodexBar (standard macOS only)
 
@@ -229,20 +237,6 @@ The full Mac and Linux desktop syncs also merge portable agent skills. The
 Mac mini profile skips those trees and the Brewfile, keeping its sync limited to
 the shell config.
 
-The MrDemonWolf YouTube Producer skill is backed up in
-`config/agent/codex/skills/youtube-producer/`, including its approved artwork.
-After changing the canonical source in the private `cli-ai-conversations` repo,
-bump `**Skill version:**` in its `SKILL.md`, copy it into this folder and
-`~/.codex/skills/youtube-producer/`, rebuild its
-standalone and ChatGPT Web ZIPs, then run:
-
-```bash
-python3 scripts/check-youtube-producer-sync.py
-```
-
-The check compares local files and the version printed by the skill. It cannot
-verify the installed ChatGPT Web skill; check that separately in ChatGPT Web.
-
 Absolute home paths are rewritten to `$HOME` on capture, so a file recorded on
 the Mac still works on the Ubuntu boxes. For public-repo safety, the sync
 intentionally skips `.gitconfig` and `.npmrc`. Review and update those files
@@ -313,7 +307,7 @@ acs sync --user           # apply
 
 Set `"use_symlinks_for_skills": false` in `~/.acs.json`, or `acs sync` stops
 to ask about symlinks even with `-y`. After a sync, run `./sync.sh` to back
-the new skills up here.
+the new skills up here. The nine retired creator directories stay out of sync.
 
 ### Rust development
 
@@ -779,6 +773,26 @@ Both receive `config/agent/shared/communication.md`. Codex also receives
 `config/agent/codex/AGENTS.md` for project routing and delegation guidance.
 Keep machine-specific notes outside the managed blocks. Start a new chat
 after applying. Existing home-level `~/AGENTS.md` files are left alone.
+
+Both agents use [the Markdown index](docs/creator-projects/README.md) in this
+checkout. To preview or apply only the creator change on any existing setup,
+run these commands from the checkout you plan to keep.
+
+```bash
+python3 scripts/apply-agent-instructions.py --creators-only --dry-run
+python3 scripts/apply-agent-instructions.py --creators-only
+```
+
+The script moves matching old directories to a unique folder under
+`~/.local/state/dotfiles/creator-skills-*/`, preserving their home-relative
+paths. To restore one, move it back to the same relative path under `~` only
+if that destination is empty. The next update will recognize it again.
+Review any reported edits and externally managed links separately. The
+Linux shell profiles leave agents alone. Full agent setup includes this migration.
+
+Git updates refresh the guides that local agents read. In ChatGPT, paste a
+changed instruction block or replace the matching file in Sources manually.
+Leave working projects alone when their instructions and sources are current.
 
 The Linux Codex bootstrap template starts with GPT-6.2 Sol at Medium,
 Standard speed, and a cap of six open subagents. Existing runtime

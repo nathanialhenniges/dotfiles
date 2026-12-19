@@ -136,13 +136,22 @@ resolve_link() { # physical path of a symlink target, including relative links
 }
 
 sync_tree() { # source destination [extra rsync options]
-  local source=$1 destination=$2 file root link resolved skip_system=false
+  local source=$1 destination=$2 file root link resolved skip_system=false retired
   shift 2
   local option
   for option in "$@"; do
     [ "$option" = "--exclude=.system/" ] && skip_system=true
   done
   root=$(cd -P "$source" && pwd -P) || return 1
+  # Older machines and external installers can still have the Markdown-only skills.
+  local -a skip_paths=(-name .DS_Store)
+  if [ "$skip_system" = true ]; then
+    skip_paths+=(-o -name .system -type d)
+  fi
+  while IFS=$'\t' read -r retired _; do
+    skip_paths+=(-o -path "$source/$retired")
+    set -- "$@" "--exclude=/$retired"
+  done < "$DOTFILES_DIR/scripts/retired-creator-skills.tsv" || return 1
   # Skill installers (npx skills, acs) keep the real copy in ~/.agents/skills
   # and link it into ~/.claude/skills and ~/.codex/skills, so links into that
   # one directory are followed. rsync -L copies their contents, which never
@@ -169,13 +178,7 @@ sync_tree() { # source destination [extra rsync options]
       echo "error: refusing to sync skill tree containing secret patterns" >&2
       return 1
     fi
-  done < <(
-    if [ "$skip_system" = true ]; then
-      find "$source" -name .system -type d -prune -o \( -type f -o -type l \) -print0
-    else
-      find "$source" \( -type f -o -type l \) -print0
-    fi
-  )
+  done < <(find "$source" \( "${skip_paths[@]}" \) -prune -o \( -type f -o -type l \) -print0)
   mkdir -p "$destination"
   rsync -aL --exclude=.DS_Store --exclude=__pycache__/ --exclude='*.pyc' \
     "$@" "$source/" "$destination/"
@@ -183,6 +186,8 @@ sync_tree() { # source destination [extra rsync options]
 
 sync_shared_skill_index() { # source destination claude_skills
   local source=$1 destination=$2 claude_skills=$3 entry name target relative existing_index
+  local retired="$DOTFILES_DIR/scripts/retired-creator-skills.tsv"
+  [ -s "$retired" ] || return 1
   existing_index=$(cat "$destination" 2>/dev/null || true)
   mkdir -p "$(dirname "$destination")"
   {
@@ -205,7 +210,11 @@ sync_shared_skill_index() { # source destination claude_skills
       fi
       printf '%s\t%s\n' "$name" "$relative"
     done
-  } | awk -F '\t' 'NF == 2 { rows[$1] = $0 } END { for (name in rows) print rows[name] }' |
+  } | awk -F '\t' '
+    NR == FNR { retired[$1] = 1; next }
+    NF == 2 && !($1 in retired) && !($2 in retired) { rows[$1] = $0 }
+    END { for (name in rows) print rows[name] }
+  ' "$retired" - |
     LC_ALL=C sort > "$destination"
 }
 

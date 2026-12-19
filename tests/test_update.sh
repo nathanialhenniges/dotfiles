@@ -22,6 +22,21 @@ mkdir -p "$fixture/config/.config/ghostty" "$fixture/config/.config/ohmyposh" \
 
 cp "$repo_dir/install.sh" "$repo_dir/update.sh" "$repo_dir/linux-desktop.sh" "$repo_dir/mini.sh" "$fixture/"
 cp "$repo_dir/server-apply.sh" "$fixture/"
+mkdir -p "$fixture/scripts" "$fixture/config/agent/codex" "$fixture/config/agent/shared" "$fixture/docs/creator-projects/guides"
+cp "$repo_dir/scripts/apply-agent-instructions.py" "$repo_dir/scripts/retired-creator-skills.tsv" "$fixture/scripts/"
+cp "$repo_dir/config/agent/codex/AGENTS.md" "$fixture/config/agent/codex/"
+cp "$repo_dir/config/agent/shared/communication.md" "$fixture/config/agent/shared/"
+cp "$repo_dir/docs/creator-projects/README.md" "$fixture/docs/creator-projects/"
+cp "$repo_dir"/docs/creator-projects/guides/*.md "$fixture/docs/creator-projects/guides/"
+mkdir -p "$home_dir/.codex/skills/handoff"
+printf 'old test copy\n' > "$home_dir/.codex/skills/handoff/SKILL.md"
+python3 - "$fixture" "$home_dir" <<'PY'
+import pathlib, runpy, sys
+root, home = map(pathlib.Path, sys.argv[1:])
+old = runpy.run_path(str(root / 'scripts/apply-agent-instructions.py'))
+digest = old['fingerprint'](home / '.codex/skills/handoff')
+(root / 'scripts/retired-creator-skills.tsv').write_text(f'handoff\tmrdw-handoff.md\t{digest}\n')
+PY
 cp -R "$repo_dir/config/server" "$fixture/config/"
 cp "$repo_dir/lib/bootstrap.sh" "$fixture/lib/"
 for file in .zshrc .zprofile .p10k.zsh .profile .aliases .nuxtrc; do
@@ -75,7 +90,12 @@ git -C "$publisher" -c user.name=Test -c user.email=test@example.com \
 git -C "$publisher" push -q origin main
 
 printf 'original user zsh\n' > "$home_dir/.zshrc"
+env PATH="$fake_bin:$PATH" HOME="$home_dir" "$fixture/update.sh" --dry-run >/dev/null
+[[ -f "$home_dir/.codex/skills/handoff/SKILL.md" && ! -e "$home_dir/.codex/AGENTS.md" ]] || fail "agent dry run changed files"
 output="$(env PATH="$fake_bin:$PATH" HOME="$home_dir" "$fixture/update.sh")"
+[[ ! -e "$home_dir/.codex/skills/handoff" && ! -e "$home_dir/.claude" ]] || fail "agent migration scope"
+grep -q 'docs/creator-projects/README.md' "$home_dir/.codex/AGENTS.md" || fail "missing creator guidance"
+grep -qx 'old test copy' "$home_dir"/.local/state/dotfiles/creator-skills-*/.codex/skills/handoff/SKILL.md || fail "missing skill backup"
 [[ -f "$fixture/REMOTE_MARKER" ]] || fail "origin/main was not fast-forwarded"
 cmp -s "$fixture/config/.zshrc" "$home_dir/.zshrc" || fail "macOS zshrc was not applied"
 grep -qxF 'original user zsh' "$home_dir/.zshrc.backup" || fail "original macOS file was not backed up"
@@ -91,7 +111,10 @@ mkdir -p "$mini_home"
 mini_dry_run="$(env PATH="$fake_bin:$PATH" HOME="$mini_home" "$fixture/update.sh" --profile mac-mini --dry-run)"
 [[ "$mini_dry_run" == *"Would apply $mini_home/.zshrc"* ]] || fail "Mac mini dry run did not use its profile"
 [[ -z "$(find "$mini_home" -mindepth 1 -print -quit)" ]] || fail "Mac mini dry run wrote to HOME"
+mkdir "$mini_home/.claude"
 mini_output="$(env PATH="$fake_bin:$PATH" HOME="$mini_home" "$fixture/update.sh" --profile mac-mini)"
+grep -q 'docs/creator-projects/README.md' "$mini_home/.claude/rules/communication.md" || fail "Mac mini missing creator guidance"
+[[ ! -e "$mini_home/.codex" ]] || fail "Mac mini added unused agent"
 for tool in orca-repo-icon.cjs repo-icon-prompt.md; do
   for applied_home in "$home_dir" "$mini_home"; do
     cmp -s "$fixture/config/.local/share/orca-tools/$tool" "$applied_home/.local/share/orca-tools/$tool" || fail "Orca helper not applied: $tool"

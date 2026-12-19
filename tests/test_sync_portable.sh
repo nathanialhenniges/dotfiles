@@ -8,6 +8,8 @@
 set -u
 
 SYNC="${1:-$(cd "$(dirname "$0")/.." && pwd)/sync.sh}"
+DOTFILES_DIR="$(dirname "$SYNC")"
+export DOTFILES_DIR
 LIB="$(dirname "$SYNC")/lib/bootstrap.sh"
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
@@ -109,8 +111,13 @@ check "install retains machine-local block" 1 "$(grep -c 'local/bin' "$TMP/appli
 check "install replaces managed content" 1 "$(grep -c 'managed=v2' "$TMP/applied")"
 
 mkdir -p "$TMP/skills/source" "$TMP/skills/dest"
+mkdir -p "$TMP/skills/source/youtube-producer" "$TMP/skills/source/social-post-planner-extra"
+printf '_authToken=ignored-fixture\n' > "$TMP/skills/source/youtube-producer/SKILL.md"
+printf 'distinct skill\n' > "$TMP/skills/source/social-post-planner-extra/SKILL.md"
 printf 'ordinary skill\n' > "$TMP/skills/source/SKILL.md"
 sync_tree "$TMP/skills/source" "$TMP/skills/dest"
+check "creator skill stays out of sync" no "$( [ -e "$TMP/skills/dest/youtube-producer" ] && echo yes || echo no)"
+check "similarly named skill still syncs" yes "$( [ -f "$TMP/skills/dest/social-post-planner-extra/SKILL.md" ] && echo yes || echo no)"
 check "safe skill tree syncs" yes "$( [ -f "$TMP/skills/dest/SKILL.md" ] && echo yes || echo no)"
 mkdir -p "$TMP/skills/source/nested"
 printf 'linked skill\n' > "$TMP/skills/source/nested/SKILL.md"
@@ -194,11 +201,15 @@ check "non-executable stays plain" no "$([ -x "$TMP/out/plain" ] && echo yes || 
 mkdir -p "$TMP/shared" "$TMP/claude/current"
 ln -s "$TMP/claude/current" "$TMP/shared/current"
 printf 'other-machine\tportable/other\ncurrent\told-path\n' > "$TMP/shared-index.tsv"
+printf 'humanizer\thumanizer\n' >> "$TMP/shared-index.tsv"
+mkdir "$TMP/claude/humanizer"
+ln -s "$TMP/claude/humanizer" "$TMP/shared/alias"
 sync_shared_skill_index "$TMP/shared" "$TMP/shared-index.tsv" "$TMP/claude"
 sync_shared_skill_index "$TMP/shared" "$TMP/shared-index.tsv" "$TMP/claude"
 check "other machine's shared mapping survives" yes "$(grep -Fq $'other-machine\tportable/other' "$TMP/shared-index.tsv" && echo yes || echo no)"
 check "current shared mapping replaces old path" yes "$(grep -Fxq $'current\tcurrent' "$TMP/shared-index.tsv" && echo yes || echo no)"
 check "repeated shared captures avoid duplicates" 2 "$(wc -l < "$TMP/shared-index.tsv" | tr -d ' ')"
+check "retired shared mapping and alias stay out" 0 "$(grep -c humanizer "$TMP/shared-index.tsv" || true)"
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [[ $fail -eq 0 ]]
