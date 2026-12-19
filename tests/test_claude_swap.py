@@ -16,6 +16,8 @@ class ClaudeSwapTest(unittest.TestCase):
             bindir.mkdir()
             (root / 'lib').mkdir()
             (root / 'lib/bootstrap.sh').write_text('')
+            (root / 'scripts').mkdir()
+            (root / 'scripts/setup-rust.sh').write_text('echo rust >> "$HOME/calls"\n')
             source = (ROOT / 'install.sh').read_text()
             (root / 'install.sh').write_text(source.split('# Install Oh My Zsh if missing')[0])
             stubs = {
@@ -43,6 +45,7 @@ esac''',
             self.assertEqual(run().returncode, 0)
             self.assertEqual(run().returncode, 0)
             calls = (root / 'calls').read_text()
+            self.assertEqual(calls.splitlines().count('rust'), 2)
             self.assertEqual(calls.count('pipx install '), 1)
             self.assertNotIn('upgrade', calls)
             self.assertIn(f'--python {tmp}/bin/python3.13 claude-swap', calls)

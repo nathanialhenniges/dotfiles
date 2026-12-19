@@ -15,7 +15,7 @@ check() {
       install_docker install_orca_server restore_docs; do
       eval "$fn() { echo $fn; }"
     done
-    bash() { [[ "$1" == */scripts/setup-rust.sh ]] && echo install_rust; }
+    bash() { [[ "$1" == "$DOTFILES_DIR/scripts/setup-rust.sh" ]] && echo install_rust; }
     DOTFILES_DIR=/mock/dotfiles
 
     set -- "$@"
