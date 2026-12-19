@@ -27,10 +27,21 @@ class CreatorProjectsTest(unittest.TestCase):
         footer = producer.split('### Shared YouTube description footer')[1].split('```text\n')[1].split('\n```')[0]
         self.assertEqual(footer.count('https://mrdwolf.net/'), 5)
         shortcuts = set()
+        app_rules = set()
         for project in ('youtube', 'twitch', 'social-media'):
             with self.subTest(project=project):
                 page = (PROJECTS / f'{project}.md').read_text()
                 text, = re.findall(r'^```text\n(.*?)\n```$', page, re.M | re.S)
+                rules, = re.findall(r'^Use connected apps for requested changes\..*?(?=\n\n)', text, re.M | re.S)
+                app_rules.add(rules)
+                for phrase in ('Notion', 'Google Calendar', 'America/Chicago', 'Google Drive', 'read it back'):
+                    self.assertIn(phrase, rules)
+                self.assertNotRegex(text, r'Never publish, schedule|go live, publish or schedule\.')
+                if project == 'twitch':
+                    self.assertIn('Twitch calendar', text)
+                    self.assertIn('Never change OBS or Twitch account settings', text)
+                if project == 'youtube':
+                    self.assertIn('YouTube calendar', text)
                 self.assertEqual(text.count(footer), int(project == 'youtube'))
                 self.assertIn('Make the social posts for this video', text)
                 self.assertEqual(re.findall(r'^• (\w+)', text, re.M), ['X', 'LinkedIn', 'Instagram', 'Bluesky'])
@@ -38,6 +49,7 @@ class CreatorProjectsTest(unittest.TestCase):
                 for filename in re.findall(r'mrdw-[a-z-]+\.md', text):
                     self.assertTrue((GUIDES / filename).is_file(), filename)
         self.assertEqual(len(shortcuts), 1)
+        self.assertEqual(len(app_rules), 1)
 
     def test_public_files(self):
         index = (PROJECTS / 'README.md').read_text()

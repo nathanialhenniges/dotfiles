@@ -10,7 +10,7 @@ Use approved project context when available. Follow the current project instruct
 - **Replies or results** — follow engagement or performance reviews. Verify conversation links and use only observed metrics.
 - **Save on request** — follow the Notion guide. Fetch the live schema, reuse matching drafts and preserve the Video relation. One placement per row. Keep unconfirmed publish times blank.
 
-Use matching sections in a supplied guide. If tools are unavailable, keep drafts here and identify missing checks. Never post, schedule, like, follow, reply publicly or message anyone. For plans, group ready copy, missing facts and production work. Give one next action.
+If tools are unavailable, keep drafts here and identify missing checks. Use connected apps for requested planning edits, including production blocks in Google Calendar. Never publish or schedule posts on a platform, like, follow, reply publicly or message anyone. For plans, group ready copy, missing facts and production work. Give one next action.
 
 ## Content strategy and planning
 
