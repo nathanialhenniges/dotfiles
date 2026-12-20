@@ -38,12 +38,27 @@ App connections and [permissions](https://help.openai.com/en/articles/20001495-m
 
 ### Verify Notion and Calendar writes in Instant
 
-Open a fresh **Chat → Instant** in Social Media. Use a unique `[TEST]` label for both items and choose two free calendar slots of equal length.
+Open a fresh **Chat → Instant** in Social Media. Use the prompts from the live test below. Replace the angle-bracket placeholders, use the same unique test ID in both prompts, and choose two free calendar slots of equal length.
 
-1. **Notion.** Give the chat your Social Post Planner’s Posts database link. Ask it to check for the exact test title, create one row with status **Draft** and a short test caption, and leave the publish time blank. Have it reopen the row and return the link.
-2. **Google Calendar.** Name your Twitch calendar and both slots in `America/Chicago`. Ask the chat to create one temporary event marked Free, with no guests (including you), reminders, Meet link or notifications. Have it read the event back, move that same event to the second slot, and return its link.
-3. **Verify independently.** Open both links or read them through the connectors separately. Confirm the Notion row’s title, caption, Draft status and blank publish time. Confirm the same event ID appears once at the new time and is absent from the old slot. Check that it has zero guests and no Meet link.
-4. **Clean up.** After verifying the writes, ask Instant to move only the test row to recoverable Trash and quietly remove only the test event. Check that both are gone from the active lists.
+**Write and verify**
+
+```text
+Run a real connector smoke test in this chat. Using Notion, add exactly one draft to the existing Social Post Planner Posts database at <POSTS_DATABASE_URL>. Title it [TEST] Instant write check <TEST_ID>, Status Draft, and put “Temporary connector test. Do not publish.” in Post copy. Use only required properties and no publish date. Search for that exact title before creating. Then reopen the new row and give me its link and saved status.
+
+Using Google Calendar, create one temporary single event named [TEST] Instant calendar edit <TEST_ID> on my Twitch calendar on <DATE>, <ORIGINAL_TIME_RANGE> America/Chicago. Mark it free, omit all attendees including me, add no Meet link, and send no notifications. Read it back, then edit that same existing event to <NEW_TIME_RANGE> Central. Read it back again and confirm once at the new slot and absent from the old slot. Give me the event link and event ID.
+
+Use actual connectors. Do not publish, modify other entries, or remove either test item yet. If a write tool is unavailable, say which operation could not be done and still test the other app.
+```
+
+Open both links or read the records through the connectors separately. Confirm the Notion row’s title, caption, Draft status and blank publish time. Confirm that the same Calendar event ID appears once at the new time, is absent from the old slot, and has zero guests and no Meet link.
+
+**Clean up in the same chat**
+
+```text
+Cleanup for the completed smoke test. Move only the exact Notion test row [TEST] Instant write check <TEST_ID> at <TEST_ROW_URL> to Trash (recoverable). Quietly remove only the exact temporary Twitch calendar event [TEST] Instant calendar edit <TEST_ID>, event ID <TEST_EVENT_ID>, at <DATE> <NEW_TIME_RANGE> America/Chicago. Verify the identifiers before acting. Do not notify anyone. Verify both items are gone from their active lists. Do not modify anything else.
+```
+
+Check both active lists again after cleanup.
 
 In the live test, Instant saved and reopened the Draft row, moved a ten-minute event 15 minutes later, and removed both test items. A separate connector read confirmed the saved values and the cleared active lists.
 
