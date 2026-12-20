@@ -36,6 +36,17 @@ To check access without writing, ask **“Read only. Find the Social Post Planne
 
 App connections and [permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) are separate from Space access. If a chat lacks a tool, report exactly what is still pending. A calendar entry for production work leaves publication and broadcast settings alone.
 
+### Verify Notion and Calendar writes in Instant
+
+Open a fresh **Chat → Instant** in Social Media. Use a unique `[TEST]` label for both items and choose two free calendar slots of equal length.
+
+1. **Notion.** Give the chat your Social Post Planner’s Posts database link. Ask it to check for the exact test title, create one row with status **Draft** and a short test caption, and leave the publish time blank. Have it reopen the row and return the link.
+2. **Google Calendar.** Name your Twitch calendar and both slots in `America/Chicago`. Ask the chat to create one temporary event marked Free, with no guests (including you), reminders, Meet link or notifications. Have it read the event back, move that same event to the second slot, and return its link.
+3. **Verify independently.** Open both links or read them through the connectors separately. Confirm the Notion row’s title, caption, Draft status and blank publish time. Confirm the same event ID appears once at the new time and is absent from the old slot. Check that it has zero guests and no Meet link.
+4. **Clean up.** After verifying the writes, ask Instant to move only the test row to recoverable Trash and quietly remove only the test event. Check that both are gone from the active lists.
+
+In the live test, Instant saved and reopened the Draft row, moved a ten-minute event 15 minutes later, and removed both test items. A separate connector read confirmed the saved values and the cleared active lists.
+
 ## From a video to four posts
 
 Stay in the YouTube or Twitch chat with the approved material. Ask **“Make the social posts for this video”** or **“Make the social posts for this clip.”** Use **“Just X and Bluesky”** to narrow the default X, LinkedIn, Instagram and Bluesky drafts.
