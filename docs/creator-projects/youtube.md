@@ -34,7 +34,7 @@ I’m Nathanial Henniges — creator, engineer, streamer, and the wolf behind Mr
 
 🔗 JOIN THE PACK
 
-All My Links → https://mrdwolf.net/links
+All My Links → https://mrdwolf.net
 Website → https://mrdwolf.net/site
 Twitch → https://mrdwolf.net/twitch
 Discord → https://mrdwolf.net/discord

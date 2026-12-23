@@ -25,7 +25,10 @@ class CreatorProjectsTest(unittest.TestCase):
     def test_paste_blocks(self):
         producer = (GUIDES / 'mrdw-youtube-producer.md').read_text()
         footer = producer.split('### Shared YouTube description footer')[1].split('```text\n')[1].split('\n```')[0]
-        self.assertEqual(footer.count('https://mrdwolf.net/'), 5)
+        self.assertEqual(re.findall(r'https://mrdwolf\.net\S*', footer), [
+            'https://mrdwolf.net', 'https://mrdwolf.net/site', 'https://mrdwolf.net/twitch',
+            'https://mrdwolf.net/discord', 'https://mrdwolf.net/merch',
+        ])
         shortcuts = set()
         app_rules = set()
         for project in ('youtube', 'twitch', 'social-media'):
