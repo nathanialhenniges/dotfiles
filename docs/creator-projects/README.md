@@ -91,3 +91,11 @@ Open one guide and copy its opening instructions, or attach just that Markdown f
 | Design a share image | [Link Preview Art](guides/mrdw-og-image.md) |
 | Suggest an example hostname | [Wolf Demo URLs](guides/mrdw-random-wolf-url.md) |
 | Review launch readiness | [Launch Review](guides/mrdw-launch-check.md) |
+
+## Recover the archived Agent Den bundle
+
+The nine Markdown guides above are current. To inspect the older skill packs,
+artwork, exporter and tests without changing this checkout, run
+`git worktree add --detach ../agent-den-archive ed24438` from the repository root.
+See `docs/creator-skills.md` in that worktree for the original packaging steps.
+The separate cross-platform skill edits are preserved in `bfeb243`.
