@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Social Planner</title>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#0A1633" stroke="#0D4D8C" stroke-width="2"/>
+  <path d="M31 22h12q13 0 13 12v1q0 7-6 11l1 9-11-6h-7q-12 0-12-12v-3q0-12 10-12z" fill="#3AAEE3"/>
+  <path d="M20 10h12q13 0 13 13v3q0 13-13 13h-9l-11 7 1-10q-6-3-6-11v-2q0-13 13-13z" fill="#EFF7FF" stroke="#0A1633" stroke-width="3"/>
+  <path d="M17 21h18m-18 7h11" stroke="#0D4D8C" stroke-width="4" stroke-linecap="round"/>
+</svg>

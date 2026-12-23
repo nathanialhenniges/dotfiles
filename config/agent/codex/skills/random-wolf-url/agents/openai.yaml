@@ -1,11 +1,9 @@
 interface:
-  display_name: "Random Wolf URL"
-  short_description: "Wolf-themed subdomains on demonwolf.dev"
-  brand_color: "#0A1633"
-  default_prompt: "Use $random-wolf-url to suggest five wolf-themed demonwolf.dev subdomains."
+  display_name: "Wolf Demo URLs"
+  short_description: "Suggest wolf-themed addresses for mockups"
   icon_small: "./assets/icon.svg"
-  icon_large: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
+  brand_color: "#3AAEE3"
+  default_prompt: "Use $random-wolf-url to suggest five wolf-themed demo URLs without checking DNS."
 policy:
-  products:
-    - "chatgpt"
   allow_implicit_invocation: true

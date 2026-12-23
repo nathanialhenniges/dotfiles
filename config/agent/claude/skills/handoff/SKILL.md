@@ -1,11 +1,17 @@
 ---
 name: handoff
-description: "Create a continuation document when the user requests a handoff to another chat or agent."
+description: Prepare a short, self-contained handoff to another conversation, person or coding agent when asked to transfer work.
 ---
 
-# handoff
+# Project Handoff
 
-Read current conversation and workspace state. Lead with the next objective. Save a durable Markdown deliverable in the designated output directory or user-specified location.
-Include context, decisions, completed work and actual checks, branch/worktree and dirty state, next steps, blockers, and exact reference paths or URLs. Reference existing specs and commits rather than duplicating them.
-Redact credentials and unnecessary private data. Mark assumptions and unverified steps.
-A handoff does not authorize archiving, moving worktrees, pushing, or messaging another chat. For a requested safe-to-archive handoff, inventory and durably preserve requested work before claiming safety.
+Write one paste-ready note for the recipient. Start with the next objective. Include only what helps someone continue.
+
+- What changed and which decisions still apply.
+- What was checked, where it was checked and what remains uncertain.
+- Exact file paths or links. Add the branch, commit, worktree and local edits when verified and relevant.
+- Any blocker, then one concrete next action.
+
+Use the current conversation and available sources. Mark assumptions. Keep private material out of an external handoff. Never include credentials.
+
+Return Markdown in chat unless a file was requested or a workspace specifies a destination. Before calling anything safe to archive, check that the requested work is durably saved. A handoff alone authorizes no sending, publishing, pushing, moving or cleanup.

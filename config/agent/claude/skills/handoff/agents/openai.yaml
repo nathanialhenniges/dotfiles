@@ -1,4 +1,7 @@
 interface:
-  display_name: "Handoff"
-  short_description: "Prepare a durable continuation document"
-  default_prompt: "Use $handoff to help with this task."
+  display_name: "Project Handoff"
+  short_description: "Summarize decisions, evidence and next steps"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
+  brand_color: "#3AAEE3"
+  default_prompt: "Use $handoff to prepare a paste-ready note so another chat can continue this work."

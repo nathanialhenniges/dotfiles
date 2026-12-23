@@ -24,13 +24,13 @@ ships as MrDemonWolf.
 Balance ideas across the pillars and targets in the creator profile. Treat the
 percentages as a weekly mix, not a quota per day. Shift the mix only from real
 performance data Nathanial supplies or from what content is actually ready,
-and say when you do.
+and say when you do. Without a profile, group ideas by confirmed projects and topics. Do not invent targets.
 
 ## Planning workflow
 
 For a brainstorm or content plan, run all ten steps. For a daily plan, skip
 steps 2–3: pick from the planner's Today and Next rows when Notion is
-connected, otherwise from the creator profile's facts and pillars.
+connected, otherwise from supplied facts and any available profile.
 
 1. Review existing planner rows (Notion) so ideas are not duplicates.
 2. Review recent project updates and relevant website or repository content.
@@ -47,8 +47,11 @@ connected, otherwise from the creator profile's facts and pillars.
 
 ## Sizing
 
-- **Daily plan:** the creator profile's daily targets, never more. Pick items
-  that are Easy or already have assets. Lead with the one post to do first.
+- **Daily plan** — use the profile's experimental targets when available.
+  Without it, choose up to three original posts. On busy days limit the plan
+  to one original and three meaningful replies. Prefer easy posts or approved
+  assets and identify text-only options. Show priority, topic, platform,
+  format, effort, media and next action. Lead with the one post to do first.
 - **Brainstorm:** 10–25 ideas by default, grouped by pillar.
 - **Single post:** one idea, adapted to the platforms that fit.
 
@@ -79,8 +82,8 @@ Do not post everything everywhere. Match the idea to the audience:
   workflows, founder experience, open source, case studies and real
   accomplishments. Professional without sounding corporate.
 - **YouTube, Shorts, Instagram, Reels, TikTok, Facebook, Twitch:** follow the
-  existing workflows in SKILL.md and platform-posting.md; hand YouTube video
-  packages to the YouTube Producer skill.
+  platform guidance in platform-posting.md. Hand YouTube production to
+  YouTube Producer.
 
 Adapt rather than copy: change the hook, length, context and call to action for
 each platform. Furry-community jokes may fit Bluesky and miss on LinkedIn; a
@@ -107,3 +110,17 @@ Prefer evidence-based habits over algorithm folklore:
 
 Label any ranking or reach claim you cannot source to official documentation
 as unverified, or leave it out.
+
+## Performance reviews
+
+For weekly reviews, compare like formats on the same platform in equal periods.
+Report available follower gains, impressions, median impressions per post,
+profile visits, replies, reposts, bookmarks, retention, clicks, conversions and
+Twitch referrals. Note the sample size, missing metrics and any outlier. Never
+treat missing data as zero. Pick one experiment for next week.
+
+Monthly, compare results with the goal of each post. Adjust the mix based on
+repeatable results and available work. Before a verified Premium+ renewal,
+compare the benefits actually used with the cost and a standard-account plan.
+If renewal is uncertain, ask once. Correlation alone cannot establish a paid
+reach boost. Keep posting times and frequency experimental.

@@ -1,9 +1,9 @@
 interface:
-  display_name: "MrDemonWolf Social Post Planner"
-  short_description: "Daily plans, captions and replies for every platform"
+  display_name: "Social Planner"
+  short_description: "Draft posts, replies and clip captions"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
   brand_color: "#3AAEE3"
-  default_prompt: "Use $mrdw-social-post-planner to plan what I should post today, with captions for the platforms that fit."
+  default_prompt: "Use $mrdw-social-post-planner to turn one verified clip into distinct captions for the best two platforms."
 policy:
-  products:
-    - "chatgpt"
   allow_implicit_invocation: true

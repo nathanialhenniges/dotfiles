@@ -1,4 +1,7 @@
 interface:
-  display_name: "Uiux Review"
-  short_description: "Review interface usability and accessibility"
-  default_prompt: "Use $uiux-review to help with this task."
+  display_name: "Interface Review"
+  short_description: "Find usability and accessibility issues"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
+  brand_color: "#3AAEE3"
+  default_prompt: "Use $uiux-review to review this screen and rank the most useful fixes."

@@ -41,11 +41,11 @@ For vertical Shorts, keep the key face and object in the central safe area. Clea
 
 ## Image creation handoff
 
-If an official logo or watermark is requested but not attached, follow the Drive confirmation rule in `SKILL.md`: ask before searching, show the matched file for confirmation, and use it only after Nathanial identifies it as the right mark. If Google Drive is unavailable, ask him to connect it or attach the logo.
+If an official logo or watermark is requested but not attached, ask before searching Drive, show the matched file for confirmation, and use it only after Nathanial identifies it as the right mark. If Google Drive is unavailable, ask him to connect it or attach the logo.
 
 1. Use the supplied episode still/screenshot/photo as the true subject reference. Use the bundled approved wolf image or newer uploaded fursona art as the character reference. Preserve official artwork's proportions, colors, markings, and expression; don't rely on image generation to reproduce exact logo or face details.
-2. Offer three distinct thumbnail ideas first: short headline, composition, topic connection, and a recommendation. Offer an optional supplied photo/screenshot/video frame once; if a suitable image is attached, use it by default and do not ask for it again. Preserve its factual contents. After Nathanial selects a direction, compose the finished image using original assets. If he explicitly wants multiple finished options, create separate files, not a multi-panel sheet. Match 16:9 for regular videos and 9:16 for Shorts. Keep the other content drafting while the thumbnail choice is pending.
-3. Keep exact words out of generated art. Return one short, distinct 2–4 word headline suggestion per candidate so the user can add it in an editor.
+2. When a choice is needed, offer up to three distinct thumbnail ideas: short headline, composition, topic connection, and a recommendation. Offer an optional supplied photo/screenshot/video frame once; if a suitable image is attached, use it by default and do not ask for it again. Preserve its factual contents. After Nathanial selects a direction, compose the finished image using original assets. If he explicitly wants multiple finished options, create separate files, not a multi-panel sheet. Match 16:9 for regular videos and 9:16 for Shorts. Keep the other content drafting while the thumbnail choice is pending.
+3. Keep exact words out of generated art. Place one exact 2–4 word headline per candidate with a text tool. If unavailable, give the overlay wording and mark it unfinished.
 4. Do not fabricate or repaint UI, text, metrics, products, or supplied photos/art. If image generation cannot preserve a factual screenshot accurately, make the composition from original pieces or tell Nathanial which source image to place over the background in an editor.
 5. If no episode-specific visual is attached, use the bundled approved wolf when it honestly fits a commentary/update topic. Ask for a real frame/screenshot/photo when the subject needs factual evidence, and continue other planning while he finds it. Use the bundled thumbnail example only to explain the composition direction, not as a substitute for the real episode visual.
 
@@ -58,3 +58,11 @@ If an official logo or watermark is requested but not attached, follow the Drive
 - No fake screenshots, invented claims, generic AI decoration, or unapproved logo changes.
 - Thumbnail has enough visual impact and subject scale to read at phone size.
 - The approved example guides energy and composition; the episode's real image and latest brand assets guide the actual result.
+
+## Artwork and delivery
+
+Reuse approved artwork and actual supplied episode imagery. Never regenerate the official wolf/logo, repaint screenshots/photos, fabricate interfaces or feed protected Twitch emotes into AI tools. Preserve original source bytes and credentials. Use exact-art deterministic composition; generation may create a character-free background only. If composition is unavailable, mark the finished image blocked rather than providing a lookalike.
+
+A concept/prompt is not a finished thumbnail. Keep the original artwork intact and follow the brand reference for eyes, hoodie, spacing, color, font and contrast. Inspect full and reduced sizes before calling it ready; do not claim contrast certification without measurements.
+
+Use attached thumbnail examples only for hierarchy/energy, never copy another creator's image, wording or branding. Bundled thumbnail-example-mobile-stream.png is composition inspiration; approved-transparent-wolf.png is the fallback character asset, not a universal logo. New approved source assets take priority. If a required official mark is missing, ask before searching Drive for it and verify the candidate rather than guessing. Save the chosen thumbnail to Drive only after approval or an explicit request to upload candidates.

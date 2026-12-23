@@ -19,6 +19,8 @@ profile has its links. Never create a second planner or database.
 
 ## One row per placement
 
+For promotions, use the [media linking rules](media-and-planner.md) to connect each placement to its exact asset.
+
 Each row is one platform placement. Platforms may share one media asset, but
 each row gets its own caption written for that platform. Link the shared asset
 in each row instead of duplicating files.
@@ -37,8 +39,8 @@ in each row instead of duplicating files.
 | Goal | Reach, Replies, Bookmarks, Traffic, Followers. Pick the one that matters most |
 | Post copy | The final caption for this platform, hashtags at the end |
 | Media idea | What to show: screenshot, recording, diagram, VTuber clip |
-| Artwork Drive / Video Drive | Verified Drive links only |
-| Asset URL | Verified link to the final exported asset |
+| Artwork Drive / Video Drive | Use the exact verified file for the matching media type when that property is used. Leave the other blank unless both are needed. |
+| Asset URL | Exact verified export for this placement. The same file can also appear in Video Drive or Artwork Drive if the live schema calls for both. |
 | ImageGen prompt | Optional prompt; a prompt is not a finished asset |
 | Publish time | Only a date and time Nathanial approved, America/Chicago |
 | Post URL | The live post link, added after publication |
@@ -62,12 +64,12 @@ confirmation or direct evidence. A planned time is not a scheduled post.
 
 ## Relations
 
-Preserve existing YouTube Videos relations and URLs. When a post promotes a
-video, read its YouTube video card first: it is the source of truth for the
-approved title, facts and publish date. Keep video production
-status on the YouTube card and social status in this planner. When a post
-promotes a video, relate the row to its YouTube card; the video card links to
-the planner rows instead of holding social copy.
+Preserve existing Video relations and YouTube URLs. For a YouTube promotion,
+read the existing video card for approved facts, title and date. Link the row
+to that card and use the verified watch URL for viewers. Keep production status
+on the card, and captions and placement status in this planner. For a standalone
+Twitch clip without a related YouTube video, leave both YouTube fields blank.
+Never create a YouTube card solely to fill a relation.
 
 ## When Notion is unavailable
 

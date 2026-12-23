@@ -1,16 +1,12 @@
 ---
 name: uiux-review
-description: "Review a supplied UI or working app for evidence-backed usability and accessibility findings."
+description: Review a screen, prototype, website or frontend for usability and accessibility issues. Rank fixes by impact.
 ---
 
-# uiux-review
+# Interface Review
 
-When the preserved workflow conflicts with this entrypoint or current user and environment rules, follow this entrypoint and the active rules.
+Identify the user’s task and inspect the supplied screen, code or live interface. If there is no artifact, ask for one. Say which states, viewport and input methods you checked.
 
-Read workflow.md for report format and references/nng-checklist.md for applicable heuristics.
-Inspect actual screenshots, prototypes, or live UI with supported tools. State tested flows, devices, states, and interaction modes.
-Use current primary sources for accessibility/platform requirements. Static screenshots do not prove unseen behavior.
-Rate findings 0-4; report concrete trigger, impact, evidence, and practical fix. Prioritize blocking defects.
-Review does not authorize redesign. Separate observed issues, hypotheses, and checks needing device/live access.
+Use the [review workflow](workflow.md) for reporting and the applicable parts of the [NN/g checklist](references/nng-checklist.md) for a detailed audit. Verify standards claims against current primary sources. Separate observations from hypotheses. A screenshot alone cannot establish keyboard behavior or responsive layout.
 
-For external design research, use $mrdw-design-references when relevant.
+Lead with the most important issue. Give a severity from 0 to 4, location, evidence, user impact, practical fix and way to check it. If no issues are evident, state the checks still needed. Keep review separate from implementation.

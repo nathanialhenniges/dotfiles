@@ -1,5 +1,7 @@
 interface:
-  display_name: "MrDemonWolf YouTube Producer"
-  short_description: "Scripts, metadata and thumbnails for YouTube"
+  display_name: "YouTube Producer"
+  short_description: "Plan videos, scripts, thumbnails and uploads"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
   brand_color: "#3AAEE3"
-  default_prompt: "Use $mrdemonwolf-youtube-producer for this video. Match the work to its stage: plan new ideas or prepare a minimal upload handoff for an existing video, preserving approved content and using the current upload checklist."
+  default_prompt: "Use $mrdemonwolf-youtube-producer to write a description for my finished video using the channel footer."

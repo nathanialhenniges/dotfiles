@@ -229,6 +229,9 @@ The full Mac and Linux desktop syncs also merge portable agent skills. The
 Mac mini profile skips those trees and the Brewfile, keeping its sync limited to
 the shell config.
 
+See the [creator skills guide](docs/creator-skills.md) for the nine names,
+icons, Instant project setup and platform-specific export files.
+
 The MrDemonWolf YouTube Producer skill is backed up in
 `config/agent/codex/skills/youtube-producer/`, including its approved artwork.
 After changing the canonical source in the private `cli-ai-conversations` repo,

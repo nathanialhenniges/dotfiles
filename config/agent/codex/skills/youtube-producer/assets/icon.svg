@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>YouTube Producer</title>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#0A1633" stroke="#0D4D8C" stroke-width="2"/>
+  <path fill="#3AAEE3" d="M10 26h44v20a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7z"/>
+  <path fill="#0D4D8C" d="M10 26h44v6H10z"/>
+  <g transform="rotate(-11 10 25)">
+    <rect x="10" y="14" width="44" height="10" rx="3" fill="#EFF7FF"/>
+    <path d="M16 14h7l5 10h-7zm15 0h7l5 10h-7z" fill="#0D4D8C"/>
+  </g>
+  <path d="M28 35q0-1.4 1.4-.7l11 6.3q1.2.8 0 1.6l-11 6.3Q28 49 28 47.6z" fill="white"/>
+</svg>

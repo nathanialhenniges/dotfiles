@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Project Handoff</title>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#0A1633" stroke="#0D4D8C" stroke-width="2"/>
+  <rect x="9" y="9" width="31" height="42" rx="6" fill="#EFF7FF"/>
+  <path d="M17 19h15M17 26h10" stroke="#0D4D8C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M26 42h29M44 31l11 11-11 11" fill="none" stroke="#0A1633" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 42h29M44 31l11 11-11 11" fill="none" stroke="#3AAEE3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

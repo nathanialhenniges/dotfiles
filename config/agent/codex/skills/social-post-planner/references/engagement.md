@@ -13,7 +13,7 @@ Twitch, OBS, Apple Music, WordPress and self-hosting.
 ## Finding conversations
 
 - Search the platform or the web for recent posts on these topics. Prefer
-  posts from the last 48 hours on X (older posts leave For You), and active
+  recent X threads (try the last 48 hours first) and active
   threads on Bluesky.
 - For each candidate give the direct link, the author, the date, and one line
   on what the conversation is about. Read the thread before drafting; skip it
@@ -36,9 +36,11 @@ Twitch, OBS, Apple Music, WordPress and self-hosting.
 
 ## Daily replies
 
-A daily plan lists reply slots (the creator profile's target, or 5 without
-it) but drafts no replies. Draft replies only when asked, 3–5 per reply, as a
-short list: link, context line, draft reply. Nathanial posts them himself.
+For a busy day, allow three meaningful replies. Otherwise use the profile's
+target if time permits, or five slots without a profile. These are experiments.
+Draft only on request, one reply per verified conversation, in batches of
+3–5 unless asked for another count. Include a direct link and one sentence of
+context. If you cannot read the thread, ask for the text. Nathanial sends replies.
 
 **Never post, like, repost, follow or message on his behalf.** Drafts need his
 explicit approval, and he sends them.

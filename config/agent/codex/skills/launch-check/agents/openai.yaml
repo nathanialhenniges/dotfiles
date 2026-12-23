@@ -1,11 +1,9 @@
 interface:
-  display_name: "Launch Check"
-  short_description: "Security and legal checks before you ship"
-  brand_color: "#0A1633"
-  default_prompt: "Use $launch-check to check my app before I deploy to production."
+  display_name: "Launch Review"
+  short_description: "Check launch risks and missing evidence"
   icon_small: "./assets/icon.svg"
-  icon_large: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
+  brand_color: "#3AAEE3"
+  default_prompt: "Use $launch-check to review the available release evidence and list the blockers first."
 policy:
-  products:
-    - "chatgpt"
   allow_implicit_invocation: true

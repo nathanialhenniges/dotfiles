@@ -1,4 +1,7 @@
 interface:
-  display_name: "Mrdw Brand Guidelines"
-  short_description: "Apply existing MrDemonWolf brand assets"
-  default_prompt: "Use $mrdw-brand-guidelines to help with this task."
+  display_name: "Brand Guide"
+  short_description: "Check colors, typography, voice and artwork"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
+  brand_color: "#3AAEE3"
+  default_prompt: "Use $mrdw-brand-guidelines to check this design against my approved MrDemonWolf assets."
