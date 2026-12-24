@@ -246,10 +246,10 @@ shipped_retired=$(
   eval "$(sed -n '/^RETIRED_AGENT_SKILL_PATHS=(/,/^)/p' "$SCRIPT")"
   for path in "${RETIRED_AGENT_SKILL_PATHS[@]}"; do
     case "$path" in
-      .claude/skills/*) repo="$ROOT/config/agent/claude/skills/${path#.claude/skills/}" ;;
-      .codex/skills/*) repo="$ROOT/config/agent/codex/skills/${path#.codex/skills/}" ;;
-      .agents/skills/*) grep -q "^${path#.agents/skills/}	" "$ROOT/config/agent/shared-skills.tsv" && echo "$path"; continue ;;
-      *) echo "unexpected: $path"; continue ;;
+      (.claude/skills/*) repo="$ROOT/config/agent/claude/skills/${path#.claude/skills/}" ;;
+      (.codex/skills/*) repo="$ROOT/config/agent/codex/skills/${path#.codex/skills/}" ;;
+      (.agents/skills/*) grep -q "^${path#.agents/skills/}	" "$ROOT/config/agent/shared-skills.tsv" && echo "$path"; continue ;;
+      (*) echo "unexpected: $path"; continue ;;
     esac
     [ ! -e "$repo" ] || echo "$path"
   done
