@@ -18,7 +18,7 @@ class InstructionsTest(unittest.TestCase):
             path = home / '.codex/AGENTS.md'
             path.write_text('Personal instructions stay.\n')
             for policy in ['old policy', 'new policy', 'new policy']:
-                module.apply(home, policy, 'Codex workflow')
+                module.apply(home, policy, 'Shared workflow\n## Codex model selection\nCodex workflow')
             self.assertFalse((home / 'AGENTS.md').exists())
             self.assertEqual(path.read_text().count(module.CODEX_START), 1)
             self.assertIn('Codex workflow', path.read_text())
@@ -26,6 +26,7 @@ class InstructionsTest(unittest.TestCase):
             for relative in ['.codex/AGENTS.md', '.claude/rules/communication.md']:
                 text = (home / relative).read_text()
                 self.assertEqual(text.count(module.START), 1)
+                self.assertEqual(text.count('Shared workflow'), 1)
                 self.assertEqual(text.count(module.CREATOR_START), 1)
                 self.assertIn('docs/creator-projects/README.md', text)
                 self.assertIn('new policy', text)

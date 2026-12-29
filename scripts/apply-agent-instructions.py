@@ -95,7 +95,7 @@ def archive(home, copies, state, dry_run):
         print(f'Archived {path}')
 
 
-def apply(home, policy, codex_policy, *, creators_only=False, dry_run=False):
+def apply(home, policy, codex_policy, *, creators_only=False, existing_only=False, dry_run=False):
     if not home.is_absolute() or home.resolve() == Path('/') or not home.is_dir():
         raise ValueError('HOME must be an existing absolute directory')
     home = home.resolve()
@@ -109,7 +109,7 @@ def apply(home, policy, codex_policy, *, creators_only=False, dry_run=False):
     targets = [codex_path, home / '.claude/rules/communication.md']
     updates = []
     for path in targets:
-        if creators_only and not (home / path.relative_to(home).parts[0]).is_dir():
+        if (creators_only or existing_only) and not (home / path.relative_to(home).parts[0]).is_dir():
             continue
         for part in [path, *path.parents]:
             if part == home:
@@ -121,8 +121,9 @@ def apply(home, policy, codex_policy, *, creators_only=False, dry_run=False):
         original = path.read_text() if path.exists() else ''
         text = original
         if not creators_only:
-            if path == codex_path:
-                text = managed_block(text, codex_policy, CODEX_START, CODEX_END, path)
+            # Only Codex needs the final model selection section.
+            workflow = codex_policy if path == codex_path else codex_policy.partition('\n## Codex model selection\n')[0]
+            text = managed_block(text, workflow, CODEX_START, CODEX_END, path)
             text = managed_block(text, policy, START, END, path)
         text = managed_block(text, pointer, CREATOR_START, CREATOR_END, path)
         updates.append((path, original, text))
@@ -155,10 +156,12 @@ def apply(home, policy, codex_policy, *, creators_only=False, dry_run=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--creators-only', action='store_true', help='Only update creator guidance for existing agents')
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--existing-only', action='store_true', help='Refresh instructions only for existing agent homes')
+    scope.add_argument('--creators-only', action='store_true', help='Only update creator guidance for existing agents')
     args = parser.parse_args()
     source = ROOT / 'config/agent'
     apply(Path(os.environ.get('HOME', '')),
           (source / 'shared/communication.md').read_text(),
           (source / 'codex/AGENTS.md').read_text(),
-          creators_only=args.creators_only, dry_run=args.dry_run)
+          creators_only=args.creators_only, existing_only=args.existing_only, dry_run=args.dry_run)

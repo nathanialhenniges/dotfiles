@@ -95,6 +95,7 @@ env PATH="$fake_bin:$PATH" HOME="$home_dir" "$fixture/update.sh" --dry-run >/dev
 output="$(env PATH="$fake_bin:$PATH" HOME="$home_dir" "$fixture/update.sh")"
 [[ ! -e "$home_dir/.codex/skills/handoff" && ! -e "$home_dir/.claude" ]] || fail "agent migration scope"
 grep -q 'docs/creator-projects/README.md' "$home_dir/.codex/AGENTS.md" || fail "missing creator guidance"
+grep -q 'Codex model selection' "$home_dir/.codex/AGENTS.md" || fail "missing Codex preferences"
 grep -qx 'old test copy' "$home_dir"/.local/state/dotfiles/creator-skills-*/.codex/skills/handoff/SKILL.md || fail "missing skill backup"
 [[ -f "$fixture/REMOTE_MARKER" ]] || fail "origin/main was not fast-forwarded"
 cmp -s "$fixture/config/.zshrc" "$home_dir/.zshrc" || fail "macOS zshrc was not applied"
@@ -114,6 +115,8 @@ mini_dry_run="$(env PATH="$fake_bin:$PATH" HOME="$mini_home" "$fixture/update.sh
 mkdir "$mini_home/.claude"
 mini_output="$(env PATH="$fake_bin:$PATH" HOME="$mini_home" "$fixture/update.sh" --profile mac-mini)"
 grep -q 'docs/creator-projects/README.md' "$mini_home/.claude/rules/communication.md" || fail "Mac mini missing creator guidance"
+grep -q 'Project instructions and skills' "$mini_home/.claude/rules/communication.md" || fail "missing shared workflow"
+if grep -q 'Codex model selection' "$mini_home/.claude/rules/communication.md"; then fail "Codex preferences leaked"; fi
 [[ ! -e "$mini_home/.codex" ]] || fail "Mac mini added unused agent"
 for tool in orca-repo-icon.cjs repo-icon-prompt.md; do
   for applied_home in "$home_dir" "$mini_home"; do

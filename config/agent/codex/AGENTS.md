@@ -1,4 +1,4 @@
-# Codex working agreements
+# Development working agreements
 
 ## Projects and ownership
 
@@ -14,12 +14,22 @@
 - Default to Apple Silicon macOS and Ghostty for workstation instructions. Prefer Cloudflare managed hosting when it fits. Use simple, portable infrastructure and avoid adding databases, queues, auth, analytics, or services without a concrete need. For persistent bots and services, Docker and Dokploy on Linux are reasonable defaults.
 - Verify changing facts against primary sources. Leave publishing, releases, destructive cleanup, credentials, and live billing, DNS, or security changes to me unless explicitly authorized. For material I own and intend to publish, follow the local `remove-ai-marks` rule when appropriate. See `dotfiles/config/agent/rules/remove-ai-marks.md` for scope and exclusions.
 
-## Models, context, and delegation
+## Project instructions and skills
 
-- Use the standard-speed balanced model for everyday work. When choosing a model, use Luna for bounded source gathering, extraction, or repo mapping, Sol for most implementation and review, and Astra for difficult debugging, architecture, or conflicting evidence. Use Terra for screen interpretation and computer-use work when appropriate. Choose the lowest effort that meets the verification bar and step up if uncertainty or rework warrants it.
+- Use the repository’s AGENTS.md as the shared project guide. Before editing, check for more specific AGENTS.md files along the path to the files you will change.
+- When the task matches a project skill, use it if available. If the client lacks that skill, follow the documented procedure and report any missing verification. Skill selection never grants new permissions.
+- For MrDemonWolf projects, use `godot-gdscript-patterns` for WOLF//OVERRIDE GDScript, `wordpress-expert` for WordPress plugin code and `divi5-skill` for Divi APIs. In WolfWave, the Swift and macOS skills are named `swift-development` and `macos-development`. Follow each repo’s own checks and scope.
+- When a problem recurs, suggest a short rule or check in the nearest project guide. Keep provider-specific settings out of shared project instructions.
+
+## Context and delegation
+
 - Keep small and tightly coupled tasks with one agent. Delegate when requested or when an applicable project or skill calls for independent work. Treat the configured concurrency cap as capacity. Give each worker a distinct question or files, the relevant facts, and a short expected return with evidence. Reuse findings, keep overlapping edits with one owner, and assign one lead to integrate and verify.
 - Read targeted files and relevant ranges. Filter searches, tool results, and logs at the source. Load specialized skills and detailed references only as needed. Return findings and evidence instead of transcripts. Preserve decisions, open blockers, and useful commands in a short handoff when context needs a reset.
 
 ## Shared test devices
 
 Use the existing simulators `iPhone 17 Pro`, `Apple Watch Series 12 (46mm)` paired to that iPhone, and `iPad Pro 11-inch (M5)`, and Android AVD `Pixel_10a`. Look up iOS devices by name using `xcrun simctl list devices`. Check booted devices before shutdown, and ask before creating, erasing, or resetting a device. For clean app state, reinstall the app. If a test needs another device, ask first and remove the temporary device afterward.
+
+## Codex model selection
+
+- Use the standard-speed balanced model for everyday work. When choosing a model, use Luna for bounded source gathering, extraction, or repo mapping, Sol for most implementation and review, and Astra for difficult debugging, architecture, or conflicting evidence. Use Terra for screen interpretation and computer-use work when appropriate. Choose the lowest effort that meets the verification bar and step up if uncertainty or rework warrants it.

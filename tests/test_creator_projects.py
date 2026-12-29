@@ -31,12 +31,16 @@ class CreatorProjectsTest(unittest.TestCase):
         ])
         shortcuts = set()
         app_rules = set()
+        reply_rules = set()
         for project in ('youtube', 'twitch', 'social-media'):
             with self.subTest(project=project):
                 page = (PROJECTS / f'{project}.md').read_text()
                 text, = re.findall(r'^```text\n(.*?)\n```$', page, re.M | re.S)
                 rules, = re.findall(r'^Use connected apps for requested changes\..*?(?=\n\n)', text, re.M | re.S)
                 app_rules.add(rules)
+                reply, = re.findall(r'^In replies to me, .*$', text, re.M)
+                self.assertIn('Keep advice separate from copy-ready work', reply)
+                reply_rules.add(reply)
                 for phrase in ('Notion', 'Google Calendar', 'America/Chicago', 'Google Drive', 'read it back'):
                     self.assertIn(phrase, rules)
                 self.assertIn('no guests, including me, and no Meet link', rules)
@@ -55,6 +59,7 @@ class CreatorProjectsTest(unittest.TestCase):
                     self.assertTrue((GUIDES / filename).is_file(), filename)
         self.assertEqual(len(shortcuts), 1)
         self.assertEqual(len(app_rules), 1)
+        self.assertEqual(len(reply_rules), 1)
 
     def test_public_files(self):
         index = (PROJECTS / 'README.md').read_text()

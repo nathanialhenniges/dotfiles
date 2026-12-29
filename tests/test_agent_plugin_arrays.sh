@@ -59,6 +59,8 @@ check "all marketplaces are owner/repo=alias" "" "$malformed"
 echo "== preflight on the real arrays =="
 agent_plugin_preflight >/dev/null 2>&1
 check "real arrays agree" "0" "$?"
+check "Agent Den ships the creator plugin" "yes" \
+  "$(printf '%s\n' "${AGENT_PLUGINS[@]}" | grep -qx 'mrdw-skills@mrdemonwolf' && echo yes)"
 
 echo "== preflight catches the chi-01 bug =="
 # The exact shape of the original defect: a plugin pointing at an alias that no
@@ -228,6 +230,20 @@ copy_result=$(
   printf '%s|%s|%s' "$(cat "$skill_fixture/dest/plain/SKILL.md")" \
     "$(cat "$skill_fixture/managed/linked/SKILL.md")" "$([ -L "$skill_fixture/dest/linked" ] && echo link)"
 )
+index_result=$(
+  set -e
+  export HOME="$skill_fixture"
+  substep() { :; }
+  eval "$(sed -n '/^install_shared_skill_index() {/,/^}/p' "$SCRIPT")"
+  mkdir -p "$HOME/.claude/skills/plain" "$HOME/.agents/skills"
+  ln -s "$HOME/managed/linked" "$HOME/.agents/skills/owned"
+  printf 'plain\tplain\nabsent\tmissing\nowned\tplain\n' > "$HOME/shared-skills.tsv"
+  install_shared_skill_index "$HOME"
+  install_shared_skill_index "$HOME"
+  [[ -d "$HOME/.agents/skills/plain" && ! -L "$HOME/.agents/skills/absent" ]] &&
+    [[ "$(readlink "$HOME/.agents/skills/owned")" == "$HOME/managed/linked" ]] && echo yes
+)
+check "shared index keeps owned links and skips missing targets" "yes" "$index_result"
 rm -rf "$skill_fixture"
 check "linked skills left alone, others copied" "new|orca|link" "$copy_result"
 check "shared index recreated" "yes" \

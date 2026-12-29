@@ -36,7 +36,7 @@
   "effortLevel": "medium",
   "enabledPlugins": {
     "atlassian@claude-plugins-official": true,
-    "caveman@caveman": true,
+    "mrdw-skills@mrdemonwolf": true,
     "claude-wordpress-skills@claude-wordpress-skills": true,
     "coderabbit@claude-plugins-official": true,
     "context-mode@context-mode": true,
@@ -47,10 +47,10 @@
     "cloudflare@cloudflare": true
   },
   "extraKnownMarketplaces": {
-    "caveman": {
+    "mrdemonwolf": {
       "source": {
         "source": "github",
-        "repo": "JuliusBrussee/caveman"
+        "repo": "MrDemonWolf/agent-den"
       }
     },
     "claude-wordpress-skills": {

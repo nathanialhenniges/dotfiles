@@ -406,7 +406,7 @@ install_claude_swap() {
 # catch an AGENT_PLUGINS entry pointing at a marketplace nothing registers.
 AGENT_MARKETPLACES=(
   anthropics/claude-plugins-official=claude-plugins-official
-  JuliusBrussee/caveman=caveman
+  MrDemonWolf/agent-den=mrdemonwolf
   DietrichGebert/ponytail=ponytail
   mksglu/context-mode=context-mode
   elvismdev/claude-wordpress-skills=claude-wordpress-skills
@@ -427,7 +427,7 @@ AGENT_PLUGINS=(
   coderabbit@claude-plugins-official
   frontend-design@claude-plugins-official
   swift-lsp@claude-plugins-official
-  caveman@caveman
+  mrdw-skills@mrdemonwolf
   ponytail@ponytail
   context-mode@context-mode
   claude-wordpress-skills@claude-wordpress-skills
@@ -720,6 +720,30 @@ remove_retired_agent_skills() {
   [ "$removed" -eq 0 ] || substep "removed $removed retired skill path(s)"
 }
 
+install_shared_skill_index() {
+  local agent_dir=$1
+  # Codex discovers shared skills through a flat ~/.agents/skills index. Store
+  # portable Claude-relative paths in git and recreate machine-local links.
+  log "Installing shared skill index..."
+  mkdir -p "$HOME/.agents/skills"
+  local skill_name skill_path skill_link indexed=0
+  while IFS=$'\t' read -r skill_name skill_path; do
+    [ -n "$skill_name" ] || continue
+    skill_link="$HOME/.agents/skills/$skill_name"
+    if [ ! -d "$HOME/.claude/skills/$skill_path" ]; then
+      substep "Missing shared skill target: $skill_path"
+      continue
+    fi
+    if [ -e "$skill_link" ] || [ -L "$skill_link" ]; then
+      substep "$skill_link exists, leaving it alone"
+      continue
+    fi
+    ln -s "$HOME/.claude/skills/$skill_path" "$skill_link"
+    indexed=$((indexed + 1))
+  done < "$agent_dir/shared-skills.tsv"
+  substep "$indexed new shared skills indexed"
+}
+
 agent_setup() {
   # Needs the Claude Code CLI — install the AI CLIs if they're not here yet.
   command -v claude &>/dev/null || install_ai_clis
@@ -800,21 +824,7 @@ agent_setup() {
   mkdir -p "$HOME/.codex/skills"
   copy_skill_pack "$agent_dir/codex/skills" "$HOME/.codex/skills"
 
-  # Codex discovers shared skills through a flat ~/.agents/skills index. Store
-  # portable Claude-relative paths in git and recreate machine-local links.
-  log "Installing shared skill index..."
-  mkdir -p "$HOME/.agents/skills"
-  local skill_name skill_path skill_link
-  while IFS=$'\t' read -r skill_name skill_path; do
-    [ -n "$skill_name" ] || continue
-    skill_link="$HOME/.agents/skills/$skill_name"
-    if [ -e "$skill_link" ] && [ ! -L "$skill_link" ]; then
-      substep "$skill_link exists, leaving it alone"
-      continue
-    fi
-    ln -sfn "$HOME/.claude/skills/$skill_path" "$skill_link"
-  done < "$agent_dir/shared-skills.tsv"
-  substep "$(wc -l < "$agent_dir/shared-skills.tsv" | tr -d ' ') shared skills indexed"
+  install_shared_skill_index "$agent_dir"
 
   # Codex plugins — same Git marketplaces + plugin set as Claude (Codex takes
   # `plugin marketplace add owner/repo` and `plugin add name@marketplace`).

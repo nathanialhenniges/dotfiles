@@ -117,7 +117,7 @@ apply-only list, then upgrades claude-swap if already installed via pipx. It doe
 not rerun Homebrew, plugin, or Node setup. Existing
 macOS files receive a one-time adjacent `.backup` that later runs preserve.
 
-Both Mac update profiles refresh the [creator guide pointer](#global-agent-instructions)
+Both Mac update profiles refresh [shared instructions and creator guidance](#global-agent-instructions)
 for existing Codex and Claude installations. Matched old creator skills move
 to a separate local backup. Preview with the appropriate dry run above.
 
@@ -767,12 +767,33 @@ do not unlock the phone or prove that an application builds or runs correctly.
 
 ### Global agent instructions
 
-Run `python3 scripts/apply-agent-instructions.py` to refresh the managed
-blocks in `~/.codex/AGENTS.md` and `~/.claude/rules/communication.md`.
-Both receive `config/agent/shared/communication.md`. Codex also receives
-`config/agent/codex/AGENTS.md` for project routing and delegation guidance.
-Keep machine-specific notes outside the managed blocks. Start a new chat
-after applying. Existing home-level `~/AGENTS.md` files are left alone.
+Keep project instructions in each repository's `AGENTS.md`. For a recurring
+task, name the trigger, the relevant skill and the command that verifies the
+work. Include a fallback when a client lacks that skill. Avoid duplicating
+these rules in a second provider file. Check instruction discovery in each
+client, especially when a project already has a `CLAUDE.md`.
+
+Edit `config/agent/codex/AGENTS.md` for shared development guidance. Keep
+the final `## Codex model selection` section last. Only Codex receives that
+section. Both Codex and Claude Code receive the shared workflow and
+`config/agent/shared/communication.md` in managed blocks in
+`~/.codex/AGENTS.md` and `~/.claude/rules/communication.md` respectively.
+Keep machine-specific notes outside these blocks. The installer leaves
+`~/AGENTS.md` alone.
+
+Mac updates refresh existing agent homes. To run the same step manually
+from this checkout, preview the changes first. A full bootstrap sets up
+both homes.
+
+```bash
+python3 scripts/apply-agent-instructions.py --existing-only --dry-run
+python3 scripts/apply-agent-instructions.py --existing-only
+```
+
+Start a new session after updating. Grok reads the Claude rule when
+`compat.claude.rules` is enabled. Use `grok inspect` to check discovery
+and folder trust. Untrusted projects skip project instructions. This sync
+does not install skills or plugins, change trust or copy credentials.
 
 Both agents use [the Markdown index](docs/creator-projects/README.md) in this
 checkout. To preview or apply only the creator change on any existing setup,
@@ -865,6 +886,12 @@ been signed in. Log in whenever you like; it's unrelated. It also
 does not activate a shell for you, so it puts an already-installed
 fnm/Node on `PATH` itself rather than reinstalling the CLIs it
 can't see.
+
+The shared plugin list includes [Agent Den](https://github.com/MrDemonWolf/agent-den)'s
+`mrdw-skills@mrdemonwolf` for Codex and Claude Code. Use the creator Markdown
+guides for the current workflows. Ponytail is the default coding style plugin.
+Caveman stays opt-in. Existing installations keep their own plugin settings
+during instruction-only updates.
 
 #### When a plugin doesn't install
 

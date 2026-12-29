@@ -71,9 +71,9 @@ apply_macos_dotfiles() (
   done
 
   if [[ "$scope" == desktop && ( -d "$HOME/.codex" || -d "$HOME/.claude" || -d "$HOME/agent" ) ]]; then
-    local -a creator_args=(--creators-only)
-    [[ "$dry_run" != true ]] || creator_args+=(--dry-run)
-    python3 "$DOTFILES_DIR/scripts/apply-agent-instructions.py" "${creator_args[@]}"
+    local -a instruction_args=(--existing-only)
+    [[ "$dry_run" != true ]] || instruction_args+=(--dry-run)
+    python3 "$DOTFILES_DIR/scripts/apply-agent-instructions.py" "${instruction_args[@]}"
   fi
 
   for mapping in "${mappings[@]}"; do
