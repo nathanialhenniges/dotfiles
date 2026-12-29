@@ -33,4 +33,4 @@ url = "https://developers.openai.com/mcp"
 url = "https://api.mobbin.com/mcp"
 
 [mcp_servers.dub-links]
-url = "https://mcp.dub.sh/mcp/dub-links"
+url = "https://mcp.dub.co/mcp"

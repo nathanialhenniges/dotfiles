@@ -38,6 +38,7 @@ install_portable_mcps
             self.assertTrue(text.startswith(original))
             parsed = tomllib.loads(text)
             self.assertEqual(parsed['mcp_servers']['atlassian']['command'], 'owner-bridge')
+            self.assertEqual(parsed['mcp_servers']['dub-links']['url'], 'https://mcp.dub.co/mcp')
             self.assertEqual(len(parsed['mcp_servers']), 4)
             self.assertEqual(text.count('[mcp_servers.mobbin]'), 1)
             calls = commands.read_text().splitlines()

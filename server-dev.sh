@@ -631,7 +631,7 @@ install_portable_mcps() {
     'atlassian=https://mcp.atlassian.com/v1/mcp' \
     'openaiDeveloperDocs=https://developers.openai.com/mcp' \
     'mobbin=https://api.mobbin.com/mcp' \
-    'dub-links=https://mcp.dub.sh/mcp/dub-links'; do
+    'dub-links=https://mcp.dub.co/mcp'; do
     name="${entry%%=*}"; url="${entry#*=}"
     if command -v claude &>/dev/null; then
       agent_try "Claude $name MCP" claude mcp add --scope user --transport http "$name" "$url" || true

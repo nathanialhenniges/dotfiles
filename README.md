@@ -694,7 +694,9 @@ Replicates the Claude Code + Codex setup on the box (implies
 - Registers Jira/Atlassian, OpenAI Developer Docs, Mobbin, and Dub Links for
   both clients. Claude definitions use user scope, so they apply to every
   project. Existing Codex MCP definitions and plugin registrations are preserved.
-  Authentication remains a separate owner step; no Mac credentials are copied.
+  The `dub-links` entry uses [Dub's unified endpoint](https://dub.co/docs/mcp-server).
+  Authenticate each client separately and review the requested scopes.
+  Setup does not copy Mac credentials or migrate existing logins.
 
 `--orca-server` also configures a private Orca runtime reached through SSH.
 The targeted Mac equivalent is `bash install.sh --orca-server-only`.
