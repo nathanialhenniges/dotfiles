@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh managed instructions and archive exact copies of old creator skills."""
+"""Refresh managed instructions and archive exact copies of retired skills."""
 import argparse
 import hashlib
 import os
@@ -13,7 +13,7 @@ CODEX_END = '<!-- dotfiles codex end -->'
 CREATOR_START = '<!-- dotfiles creator projects start -->'
 CREATOR_END = '<!-- dotfiles creator projects end -->'
 ROOT = Path(__file__).resolve().parents[1]
-RETIRED = ROOT / 'scripts/retired-creator-skills.tsv'
+RETIRED = ROOT / 'scripts/retired-skills.tsv'
 
 
 def managed_block(text, policy, start, end, path):
@@ -39,14 +39,17 @@ def fingerprint(folder):
     return digest.hexdigest()
 
 
-def old_copies(home):
+def old_copies(home, *, creators_only=False):
     # Include the full bootstrap's ~/agent mirror. Leave package-manager links alone.
     known = {}
     for row in RETIRED.read_text().splitlines():
         name, guide, hashes = row.split('\t')
         if not name or name in {'.', '..'} or '/' in name or not hashes:
             raise ValueError(f'Invalid retired skill entry: {name}')
-        if not (ROOT / 'docs/creator-projects/guides' / guide).is_file():
+        if guide == '-':
+            if creators_only:
+                continue
+        elif not (ROOT / 'docs/creator-projects/guides' / guide).is_file():
             raise ValueError(f'Missing replacement guide for {name}: {guide}')
         known[name] = hashes.split()
     copies = {}
@@ -81,8 +84,8 @@ def archive(home, copies, state, dry_run):
             print(f'Would move {path} to a new backup under {state}')
         return
     state.mkdir(parents=True, exist_ok=True)
-    backup = Path(tempfile.mkdtemp(prefix='creator-skills-', dir=state))
-    print(f'Creator skill backup: {backup}')
+    backup = Path(tempfile.mkdtemp(prefix='retired-skills-', dir=state))
+    print(f'Retired skill backup: {backup}')
     for path, expected in copies.items():
         if path.parent.resolve() != path.parent:
             raise ValueError(f'Redirected skill path: {path}')
@@ -103,6 +106,13 @@ def apply(home, policy, codex_policy, *, creators_only=False, existing_only=Fals
     if not index.is_file():
         raise ValueError(f'Missing creator guides: {index}')
     location = Path('~') / index.relative_to(home) if home in index.parents else index
+    skills = ROOT / 'config/agent/claude/skills'
+    if skills.is_dir():
+        source = Path('~') / skills.relative_to(home) if home in skills.parents else skills
+        codex_policy = codex_policy.replace(
+            '## Project instructions and skills\n',
+            f'## Project instructions and skills\n\nIf a named skill is missing, check `{source}` '
+            'for its SKILL.md before falling back to the project docs. Read only the matching guide.\n')
     pointer = (f'For MrDemonWolf creator work, read `{location}` and only the relevant '
                'Markdown instructions. Prefer these to legacy creator skills. Keep client and employer work separate.')
     codex_path = home / '.codex/AGENTS.md'
@@ -127,7 +137,7 @@ def apply(home, policy, codex_policy, *, creators_only=False, existing_only=Fals
             text = managed_block(text, policy, START, END, path)
         text = managed_block(text, pointer, CREATOR_START, CREATOR_END, path)
         updates.append((path, original, text))
-    copies = old_copies(home)
+    copies = old_copies(home, creators_only=creators_only)
     state = home / '.local/state/dotfiles'
     parents = (home / '.local', state.parent, state)
     if copies and any(p.is_symlink() or (p.exists() and not p.is_dir()) for p in parents):

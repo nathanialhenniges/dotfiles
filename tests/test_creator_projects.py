@@ -10,16 +10,19 @@ GUIDES = PROJECTS / "guides"
 
 
 class CreatorProjectsTest(unittest.TestCase):
-    def test_every_retired_skill_has_a_markdown_replacement(self):
-        rows = (ROOT / 'scripts/retired-creator-skills.tsv').read_text().splitlines()
+    def test_every_retired_creator_skill_has_a_markdown_replacement(self):
+        rows = (ROOT / 'scripts/retired-skills.tsv').read_text().splitlines()
         replacements = set()
         for row in rows:
             name, guide, digests = row.split('\t')
             self.assertRegex(digests, r'^[0-9a-f]{64}( [0-9a-f]{64})*$')
-            replacements.add(guide)
+            if guide == '-':
+                self.assertEqual(name, 'divi5-skill')
+            else:
+                replacements.add(guide)
             for client in ('codex', 'claude'):
                 self.assertFalse((ROOT / 'config/agent' / client / 'skills' / name).exists(), name)
-        self.assertEqual(len(rows), 9)
+        self.assertEqual(len(replacements), 9)
         self.assertEqual(replacements, {path.name for path in GUIDES.glob('*.md')})
 
     def test_paste_blocks(self):

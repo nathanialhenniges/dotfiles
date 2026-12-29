@@ -410,13 +410,7 @@ AGENT_MARKETPLACES=(
   DietrichGebert/ponytail=ponytail
   mksglu/context-mode=context-mode
   elvismdev/claude-wordpress-skills=claude-wordpress-skills
-  # KNOWN BROKEN UPSTREAM (checked 2026-07-29): adding this fails, and so does
-  # every expo plugin under it. expo/skills carries a submodule `eval-harness`
-  # pointing at github.com/expo/eval-experiments, which is private or gone, and
-  # the CLI clones marketplaces with submodules — so the clone aborts and the
-  # marketplace never registers. Nothing to fix on our side; kept here so it
-  # starts working the moment upstream drops the submodule. The run now says so
-  # out loud instead of shrugging.
+  # The Claude checkout below skips Expo's private eval-harness submodule.
   expo/skills=expo-plugins
   # Marketplace name is `cloudflare`, from .claude-plugin/marketplace.json.
   # One plugin ships the Workers, Wrangler, Next.js, web-perf, and Turnstile skills.
@@ -498,16 +492,7 @@ MARKETPLACE_CACHE="$HOME/.local/share/claude-marketplaces"
 
 # Last resort for a marketplace the CLI cannot clone the way it wants to.
 #
-# expo/skills carries a submodule pointing at expo/eval-experiments, which is
-# private (added in expo/skills#105 for Expo's own eval CI — no value to anyone
-# installing the plugin). Claude Code clones marketplaces with
-# --recurse-submodules, so the clone aborts and nothing registers; codex does not
-# recurse, which is exactly why codex installs the same repo without complaint.
-#
-# Cloning without submodules and adding the resulting DIRECTORY works, under the
-# same alias with the same plugins. This runs ONLY after the normal add has
-# already failed, so the day upstream drops the submodule the ordinary path
-# succeeds first and this never fires. Nothing to remember to undo.
+# Preserve the marketplace alias for clients without sparse checkout support.
 marketplace_add_local() { # <owner/repo> <cli>
   local repo=$1 cli=$2
   local dir="$MARKETPLACE_CACHE/${repo//\//-}"
@@ -775,11 +760,16 @@ agent_setup() {
   # Claude Code plugins — add each marketplace, then install each plugin.
   if command -v claude &>/dev/null; then
     log "Adding Claude Code plugin marketplaces..."
+    local -a source_args
     for m in "${AGENT_MARKETPLACES[@]}"; do
+      source_args=("${m%%=*}")
+      if [[ "${m%%=*}" == expo/skills ]]; then
+        source_args+=(--sparse .claude-plugin plugins/expo)
+      fi
       # agent_try returns non-zero on a real failure, so the fallback only runs
       # when the normal add genuinely didn't work. `|| true` keeps set -e out of
       # it when both paths fail — that is reported, not fatal.
-      agent_try "claude marketplace ${m%%=*}" claude plugin marketplace add "${m%%=*}" \
+      agent_try "claude marketplace ${m%%=*}" claude plugin marketplace add "${source_args[@]}" \
         || marketplace_add_local "${m%%=*}" claude || true
     done
     log "Installing Claude Code plugins..."

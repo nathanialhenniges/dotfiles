@@ -23,7 +23,7 @@ mkdir -p "$fixture/config/.config/ghostty" "$fixture/config/.config/ohmyposh" \
 cp "$repo_dir/install.sh" "$repo_dir/update.sh" "$repo_dir/linux-desktop.sh" "$repo_dir/mini.sh" "$fixture/"
 cp "$repo_dir/server-apply.sh" "$fixture/"
 mkdir -p "$fixture/scripts" "$fixture/config/agent/codex" "$fixture/config/agent/shared" "$fixture/docs/creator-projects/guides"
-cp "$repo_dir/scripts/apply-agent-instructions.py" "$repo_dir/scripts/retired-creator-skills.tsv" "$fixture/scripts/"
+cp "$repo_dir/scripts/apply-agent-instructions.py" "$repo_dir/scripts/retired-skills.tsv" "$fixture/scripts/"
 cp "$repo_dir/config/agent/codex/AGENTS.md" "$fixture/config/agent/codex/"
 cp "$repo_dir/config/agent/shared/communication.md" "$fixture/config/agent/shared/"
 cp "$repo_dir/docs/creator-projects/README.md" "$fixture/docs/creator-projects/"
@@ -35,7 +35,7 @@ import pathlib, runpy, sys
 root, home = map(pathlib.Path, sys.argv[1:])
 old = runpy.run_path(str(root / 'scripts/apply-agent-instructions.py'))
 digest = old['fingerprint'](home / '.codex/skills/handoff')
-(root / 'scripts/retired-creator-skills.tsv').write_text(f'handoff\tmrdw-handoff.md\t{digest}\n')
+(root / 'scripts/retired-skills.tsv').write_text(f'handoff\tmrdw-handoff.md\t{digest}\n')
 PY
 cp -R "$repo_dir/config/server" "$fixture/config/"
 cp "$repo_dir/lib/bootstrap.sh" "$fixture/lib/"
@@ -96,7 +96,7 @@ output="$(env PATH="$fake_bin:$PATH" HOME="$home_dir" "$fixture/update.sh")"
 [[ ! -e "$home_dir/.codex/skills/handoff" && ! -e "$home_dir/.claude" ]] || fail "agent migration scope"
 grep -q 'docs/creator-projects/README.md' "$home_dir/.codex/AGENTS.md" || fail "missing creator guidance"
 grep -q 'Codex model selection' "$home_dir/.codex/AGENTS.md" || fail "missing Codex preferences"
-grep -qx 'old test copy' "$home_dir"/.local/state/dotfiles/creator-skills-*/.codex/skills/handoff/SKILL.md || fail "missing skill backup"
+grep -qx 'old test copy' "$home_dir"/.local/state/dotfiles/retired-skills-*/.codex/skills/handoff/SKILL.md || fail "missing skill backup"
 [[ -f "$fixture/REMOTE_MARKER" ]] || fail "origin/main was not fast-forwarded"
 cmp -s "$fixture/config/.zshrc" "$home_dir/.zshrc" || fail "macOS zshrc was not applied"
 grep -qxF 'original user zsh' "$home_dir/.zshrc.backup" || fail "original macOS file was not backed up"

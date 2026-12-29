@@ -93,7 +93,7 @@ ExpensiveView(data: data)
 struct FastView: View {
     let title: String
     let count: Int
-    
+
     var body: some View {
         Text("\(title): \(count)")
     }
@@ -103,7 +103,7 @@ struct FastView: View {
 struct SlowerView: View {
     let title: String
     @State private var isExpanded = false  // Property wrapper makes it non-POD
-    
+
     var body: some View {
         Text(title)
     }
@@ -116,7 +116,7 @@ struct SlowerView: View {
 // POD wrapper for fast diffing
 struct ExpensiveView: View {
     let value: Int
-    
+
     var body: some View {
         ExpensiveViewInternal(value: value)
     }
@@ -126,7 +126,7 @@ struct ExpensiveView: View {
 private struct ExpensiveViewInternal: View {
     let value: Int
     @State private var item: Item?
-    
+
     var body: some View {
         // Expensive rendering
     }
@@ -191,12 +191,12 @@ struct DataView: View {
 struct DebugView: View {
     @State private var count = 0
     @State private var name = ""
-    
+
     var body: some View {
         #if DEBUG
         let _ = Self._logChanges()  // Xcode 15.1+: logs to com.apple.SwiftUI subsystem
         #endif
-        
+
         VStack {
             Text("Count: \(count)")
             Text("Name: \(name)")
@@ -232,21 +232,7 @@ struct ItemRow: View {
 }
 ```
 
-**Avoid storing frequently-changing values in the environment.** Every write to *any* environment key forces every view that reads *any* key in that subtree to be checked. So a high-frequency value (scroll offset, window/container size, drag translation, per-frame animation progress, timer ticks, hover location) flowing into an `@Entry` or `.environment(\.key, value)` becomes an invalidation storm.
-
-Instead, hold the value in an `@Observable` model and expose a **coarsened** value — a boolean threshold rather than the raw measurement — so views invalidate only when crossing a meaningful boundary:
-
-```swift
-@MainActor @Observable
-final class ViewportModel {
-    var width: CGFloat = 0 { didSet { isWide = width > 600 } }
-    private(set) var isWide = false   // readers invalidate only when this flips
-}
-```
-
-The same shape applies per row in a list: storing the raw offset on a model and having every row read it still invalidates all visible rows every frame. Give each item its own `@Observable` whose properties track only that item's derived state (e.g. `isVisible`), so each row invalidates at most twice (enter/leave) regardless of scroll speed — see item #10 below.
-
-For purely visual effects driven by scroll position (opacity, scale, rotation), prefer `scrollTransition` or `visualEffect(in:)` — they push the per-frame work to the renderer and skip body re-evaluation entirely. Reach for the `@Observable` + coarsening pattern only when the scroll-derived value must drive non-rendering logic (model updates, prefetches, sibling state).
+For rapidly changing environment values, stable defaults, and closure comparison pitfalls, consult `references/environment-patterns.md`. Moving a raw value into `@Observable` is not enough by itself; readers need a coarsened or per-item property that changes less often.
 
 > Source: "Optimize SwiftUI performance with Instruments" (WWDC25, session 306)
 

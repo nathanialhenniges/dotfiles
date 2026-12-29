@@ -1,32 +1,12 @@
 ---
 name: react-doctor
-description: Use when finishing a feature, fixing a bug, before committing React code, or when the user wants to improve code quality or clean up a codebase. Checks for score regression. Covers lint, accessibility, bundle size, architecture diagnostics.
-version: "1.0.0"
+description: Use for an explicit React Doctor audit or a required repository React Doctor check. Skip routine React edits and unrelated reviews.
+metadata:
+  version: "1.0.0"
 ---
 
 # React Doctor
 
-Scans React codebases for security, performance, correctness, and architecture issues. Outputs a 0–100 health score.
+Run the repository's check or a pinned local executable from the target package or with its workspace filter. Check its supported flags. For a change review use `--verbose --diff` with the intended base. Scan the full project only when requested. If the tool is unavailable, report the gap and use the project's existing checks. Never download a missing executable automatically.
 
-## After making React code changes:
-
-Run `npx react-doctor@latest --verbose --diff` and check the score did not regress.
-
-If the score dropped, fix the regressions before committing.
-
-## For general cleanup or code improvement:
-
-Run `npx react-doctor@latest --verbose` (without `--diff`) to scan the full codebase. Fix issues by severity — errors first, then warnings.
-
-## Command
-
-```bash
-npx react-doctor@latest --verbose --diff
-```
-
-| Flag        | Purpose                                       |
-| ----------- | --------------------------------------------- |
-| `.`         | Scan current directory                        |
-| `--verbose` | Show affected files and line numbers per rule |
-| `--diff`    | Only scan changed files vs base branch        |
-| `--score`   | Output only the numeric score                 |
+Prioritize reproducible accessibility, correctness and performance issues. Separate new findings from existing ones. Keep audit-only requests read-only and verify any authorized fixes with the same check.

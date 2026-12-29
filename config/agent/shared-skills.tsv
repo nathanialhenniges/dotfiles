@@ -1,5 +1,6 @@
 animate-expo	animate-expo
 creator-studio-doc-format	creator-studio-doc-format
+dark-mode-design	dark-mode-design
 design	design
 find-skills	find-skills
 foundation	foundation
@@ -20,9 +21,12 @@ release-review	release-review
 remotion-best-practices	remotion-best-practices
 remove-ai-marks	remove-ai-marks
 review-animations	review-animations
+rust-development	rust-development
 swift	swift
+swift-concurrency	swift-concurrency
 swiftdata	swiftdata
 swiftui	swiftui
 testing	testing
+vercel-react-best-practices	vercel-react-best-practices
 visionos	visionos
 wordpress-expert	wordpress-expert

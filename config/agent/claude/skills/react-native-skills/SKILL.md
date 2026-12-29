@@ -17,6 +17,11 @@ Comprehensive best practices for React Native and Expo applications. Contains
 rules across multiple categories covering performance, animations, UI patterns,
 and platform-specific optimizations.
 
+Check the target package's React Native version and existing libraries first.
+Keep FlatList or the installed virtualizer and image stack unless the task
+justifies a migration. Apply Expo rules only where Expo is in use. Match
+its SDK and build workflow before recommending a config plugin.
+
 ## When to Apply
 
 Reference these guidelines when:
@@ -45,7 +50,7 @@ Reference these guidelines when:
 
 ### 1. List Performance (CRITICAL)
 
-- `list-performance-virtualize` - Use FlashList for large lists
+- `list-performance-virtualize` - Use the existing virtualizer and profile large lists
 - `list-performance-item-memo` - Memoize list item components
 - `list-performance-callbacks` - Stabilize callback references
 - `list-performance-inline-objects` - Avoid inline style objects
@@ -66,7 +71,7 @@ Reference these guidelines when:
 
 ### 4. UI Patterns (HIGH)
 
-- `ui-expo-image` - Use expo-image for all images
+- `ui-expo-image` - Use expo-image where the project already supports it
 - `ui-image-gallery` - Use Galeria for image lightboxes
 - `ui-pressable` - Use Pressable over TouchableOpacity
 - `ui-safe-area-scroll` - Handle safe areas in ScrollViews
@@ -96,7 +101,7 @@ Reference these guidelines when:
 
 ### 8. Configuration (LOW)
 
-- `fonts-config-plugin` - Use config plugins for custom fonts
+- `fonts-config-plugin` - Match the app’s existing font and build workflow
 - `imports-design-system-folder` - Organize design system imports
 - `js-hoist-intl` - Hoist Intl object creation
 

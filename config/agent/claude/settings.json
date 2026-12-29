@@ -75,7 +75,8 @@
     "expo-plugins": {
       "source": {
         "source": "github",
-        "repo": "expo/skills"
+        "repo": "expo/skills",
+        "sparsePaths": [".claude-plugin", "plugins/expo"]
       }
     },
     "ponytail": {

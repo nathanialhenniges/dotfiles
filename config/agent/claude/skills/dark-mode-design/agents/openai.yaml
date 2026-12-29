@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dark Mode Design"
+  short_description: "Design and check readable dark interfaces"
+  default_prompt: "Use $dark-mode-design to review the dark theme and its contrast."

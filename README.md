@@ -118,7 +118,7 @@ not rerun Homebrew, plugin, or Node setup. Existing
 macOS files receive a one-time adjacent `.backup` that later runs preserve.
 
 Both Mac update profiles refresh [shared instructions and creator guidance](#global-agent-instructions)
-for existing Codex and Claude installations. Matched old creator skills move
+for existing Codex and Claude installations. Recognized retired skills move
 to a separate local backup. Preview with the appropriate dry run above.
 
 ### claude-swap and CodexBar (standard macOS only)
@@ -307,7 +307,7 @@ acs sync --user           # apply
 
 Set `"use_symlinks_for_skills": false` in `~/.acs.json`, or `acs sync` stops
 to ask about symlinks even with `-y`. After a sync, run `./sync.sh` to back
-the new skills up here. The nine retired creator directories stay out of sync.
+the new skills up here. Sync excludes the nine retired creator directories and the old Divi skill.
 
 ### Rust development
 
@@ -779,6 +779,20 @@ to `claude-md-and-agents-md`. For an existing Claude Code installation, check
 that setting in `/config`. It lets Claude read the shared guide even in a
 repository with its own `CLAUDE.md`. Use `/memory` to see which files loaded.
 
+The shared guide selects skills by the task and the target package. A new
+project starts with its brief. In a monorepo, check the relevant workspace's
+versions and CI. Read the [installed Next.js docs](https://nextjs.org/docs/app/guides/ai-agents)
+when available. A React Native app may have no Expo dependencies. Follow
+the actual SDK and use the project's own checks. React Doctor is for explicit
+audits or required checks. Dark appearance guidance applies only to theme work.
+
+The portable pack includes [Vercel's React rules](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices),
+[SwiftUI Expert 5.3.1](https://github.com/AvdLee/SwiftUI-Agent-Skill/tree/5d05fea14f6a570b347ff20326a874ed8e4e5c0b)
+and [Swift Concurrency 2.4.0](https://github.com/AvdLee/Swift-Concurrency-Agent-Skill/tree/73194a07a3f1ae43bcd0a2c985a9c49c0a8d371f).
+The local editions prefer existing dependencies, check compiler support
+and keep traces private. The React index links to individual rules.
+Rust and dark mode use short local guides.
+
 Edit `config/agent/codex/AGENTS.md` for shared development guidance. Keep
 the final `## Codex model selection` section last. Only Codex receives that
 section. Both Codex and Claude Code receive the shared workflow and
@@ -800,6 +814,9 @@ Start a new session after updating. Grok reads the Claude rule when
 `compat.claude.rules` is enabled. Use `grok inspect` to check discovery
 and folder trust. Untrusted projects skip project instructions. This sync
 does not install skills or plugins, change trust or copy credentials.
+It points both clients to `config/agent/claude/skills/` in this checkout
+so they can read a missing guide on demand. Keep the checkout available.
+Dev-server agent setup also copies the packs and builds the shared index.
 
 Both agents use [the Markdown index](docs/creator-projects/README.md) in this
 checkout. To preview or apply only the creator change on any existing setup,
@@ -811,9 +828,10 @@ python3 scripts/apply-agent-instructions.py --creators-only
 ```
 
 The script moves matching old directories to a unique folder under
-`~/.local/state/dotfiles/creator-skills-*/`, preserving their home-relative
-paths. To restore one, move it back to the same relative path under `~` only
-if that destination is empty. The next update will recognize it again.
+`~/.local/state/dotfiles/retired-skills-*/`, preserving their home-relative
+paths. Earlier backups use `creator-skills-*`. The creator-only command
+skips retired tools without a replacement guide. To restore one, move it
+back to the same relative path under `~` only if that destination is empty. The next update will recognize it again.
 Review any reported edits and externally managed links separately. The
 Linux shell profiles leave agents alone. Full agent setup includes this migration.
 
@@ -918,18 +936,14 @@ aliases before anything is installed.
 
 #### The submodule fallback
 
-`expo/skills` can't be added the normal way. It carries a git
-submodule pointing at `expo/eval-experiments`, which is private
-(added in expo/skills#105 for Expo's own eval CI — no use to anyone
-installing the plugin). Claude Code clones marketplaces with
-`--recurse-submodules`, so the clone aborts and nothing registers.
-Codex doesn't recurse, which is why codex installs the same repo
-without complaint. Tracked upstream in expo/skills#110.
+Claude uses a sparse checkout of `.claude-plugin` and `plugins/expo` in
+`expo/skills`. This keeps the complete Expo plugin and skips its private
+`eval-harness` submodule. Codex can add the repository directly.
 
 When a marketplace add fails, the script retries once by cloning
 the repo with `--no-recurse-submodules` into
 `~/.local/share/claude-marketplaces/` and adding *that directory*.
-Same alias, same plugins. You'll see:
+Older clients may show the following recovery log.
 
 ```
     FAILED  claude marketplace expo/skills
@@ -938,17 +952,9 @@ Same alias, same plugins. You'll see:
     claude plugin expo@expo-plugins
 ```
 
-The `FAILED` line stays — it's what actually happened — but the
-step is dropped from the closing failure summary, because it was
-repaired. Reporting a fixed step as failed is the same lie as
-reporting a failed step as fine, just pointing the other way.
-
-This only runs *after* the normal add has failed, so the day Expo
-drops the submodule the ordinary path wins and the fallback goes
-dormant on its own. Nothing to remember to undo.
-`extraKnownMarketplaces` in `settings.json` still names the GitHub
-source deliberately — that's the intent; the local clone is the
-workaround, not the goal.
+The initial failure stays in the log. A successful retry clears it from
+the closing failure summary. `extraKnownMarketplaces` keeps the GitHub
+source for subsequent updates.
 
 **Jira/Atlassian needs a one-time OAuth login** — it can't be
 provisioned headlessly. See

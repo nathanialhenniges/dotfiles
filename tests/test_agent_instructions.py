@@ -1,5 +1,6 @@
 import importlib.util
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -11,6 +12,38 @@ spec.loader.exec_module(module)
 
 
 class InstructionsTest(unittest.TestCase):
+    def test_existing_clients_can_use_project_skills_without_an_installer(self):
+        agent = ROOT / 'config/agent'
+        skills = agent / 'claude/skills'
+        policy = (agent / 'codex/AGENTS.md').read_text()
+        shared = dict(line.split('\t') for line in (agent / 'shared-skills.tsv').read_text().splitlines())
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            for folder in ('.codex', '.claude'):
+                (home / folder).mkdir()
+            module.apply(home, 'style', policy, existing_only=True)
+            for path in (home / '.codex/AGENTS.md', home / '.claude/rules/communication.md'):
+                text = path.read_text()
+                self.assertIn(str(skills), text)
+                self.assertNotIn('divi5-skill', text)
+                self.assertIn('node_modules/next/dist/docs/', text)
+                for folder in ('dark-mode-design', 'rust-development', 'swift-concurrency',
+                               'vercel-react-best-practices', 'react-native-skills', 'react-doctor'):
+                    guide = (skills / shared[folder] / 'SKILL.md').read_text()
+                    name = re.search(r'^name: (.+)$', guide, re.M).group(1)
+                    self.assertIn(f'`{name}`', text)
+                self.assertFalse((home / '.agents').exists())
+
+    def test_web_rules_resolve_and_both_swiftui_packs_match(self):
+        agent = ROOT / 'config/agent'
+        web = agent / 'claude/skills/vercel-react-best-practices'
+        rules = set(re.findall(r'^- `([a-z0-9-]+)` - ', (web / 'SKILL.md').read_text(), re.M))
+        self.assertTrue(rules)
+        self.assertEqual(rules, {p.stem for p in (web / 'rules').glob('*.md')})
+        apple = agent / 'claude/skills/swiftui-expert-skill'
+        self.assertTrue((apple / 'SKILL.md').is_file())
+        self.assertEqual(module.fingerprint(apple), module.fingerprint(agent / 'codex/skills/swiftui-expert-skill'))
+
     def test_preserves_personal_rules_and_updates_without_duplicates(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
@@ -78,7 +111,7 @@ class InstructionsTest(unittest.TestCase):
             with patch.object(module, 'RETIRED', registry):
                 for _ in range(2):
                     module.apply(home, 'unrelated', 'unrelated', creators_only=True)
-            backup, = (home / '.local/state/dotfiles').glob('creator-skills-*')
+            backup, = (home / '.local/state/dotfiles').glob('retired-skills-*')
             self.assertEqual((backup / match.relative_to(home) / 'SKILL.md').read_text(), 'shipped')
             self.assertTrue((backup / link.relative_to(home)).is_symlink())
             self.assertFalse(match.exists() or link.is_symlink())
@@ -88,6 +121,28 @@ class InstructionsTest(unittest.TestCase):
             self.assertTrue(rules.read_text().startswith('Keep me.'))
             self.assertEqual(rules.read_text().count(module.CREATOR_START), 1)
             self.assertNotIn('unrelated', rules.read_text())
+
+    def test_only_full_migration_archives_known_retired_tools(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            old = home / '.codex/skills/divi5-skill'
+            edited = home / '.claude/skills/divi5-skill'
+            for path in (old, edited):
+                path.mkdir(parents=True)
+                (path / 'SKILL.md').write_text('original')
+            (edited / 'notes').write_text('personal')
+            registry = home / 'retired.tsv'
+            registry.write_text(f'divi5-skill\t-\t{module.fingerprint(old)}\n')
+            with patch.object(module, 'RETIRED', registry):
+                module.apply(home, '', '', creators_only=True)
+                module.apply(home, '', '', existing_only=True, dry_run=True)
+                self.assertTrue(old.exists())
+                for _ in range(2):
+                    module.apply(home, 'style', 'workflow', existing_only=True)
+            backup, = (home / '.local/state/dotfiles').glob('retired-skills-*')
+            self.assertEqual((backup / old.relative_to(home) / 'SKILL.md').read_text(), 'original')
+            self.assertFalse(old.exists())
+            self.assertEqual((edited / 'notes').read_text(), 'personal')
 
     def test_redirected_backup_refused_before_writing(self):
         with tempfile.TemporaryDirectory() as tmp:

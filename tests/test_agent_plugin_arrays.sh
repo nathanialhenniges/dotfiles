@@ -123,6 +123,23 @@ PY
 )
   check "Claude reads both project guides" "claude-md-and-agents-md" "$instructions"
 
+  expo_paths=$(python3 - "$SETTINGS" <<'PY'
+import json, sys
+source = json.load(open(sys.argv[1]))['extraKnownMarketplaces']['expo-plugins']['source']
+print(' '.join(source['sparsePaths']))
+PY
+)
+  check "Expo keeps the complete plugin and skips the private submodule" ".claude-plugin plugins/expo" "$expo_paths"
+  marketplace_args() {
+    local m
+    local -a AGENT_MARKETPLACES=(expo/skills=expo-plugins cloudflare/skills=cloudflare)
+    agent_try() { shift; echo "$*"; }
+    eval "$(sed -n '/^    local -a source_args$/,/^    done$/p' "$SCRIPT")"
+  }
+  check "sparse paths only apply to Expo" \
+    "claude plugin marketplace add expo/skills --sparse $expo_paths
+claude plugin marketplace add cloudflare/skills" "$(marketplace_args)"
+
   # Every marketplace an enabled plugin depends on must be declared, or the
   # plugin silently never loads on a fresh box.
   missing=$(python3 - "$SETTINGS" <<'PY'

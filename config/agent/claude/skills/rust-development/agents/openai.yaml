@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Development"
+  short_description: "Build and verify changes in Rust workspaces"
+  default_prompt: "Use $rust-development to implement and verify a scoped Rust change."
