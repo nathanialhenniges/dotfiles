@@ -34,6 +34,13 @@
   },
   "model": "opusplan",
   "effortLevel": "medium",
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-and-agents-md"
+      }
+    }
+  },
   "enabledPlugins": {
     "atlassian@claude-plugins-official": true,
     "mrdw-skills@mrdemonwolf": true,

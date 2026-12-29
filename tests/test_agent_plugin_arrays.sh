@@ -115,6 +115,14 @@ PY
 )
   check "enabledPlugins == AGENT_PLUGINS" "" "$drift"
 
+  instructions=$(python3 - "$SETTINGS" <<'PY'
+import json, sys
+config = json.load(open(sys.argv[1])).get("pluginConfigs", {})
+print(config.get("cc-plugin-agents-md@builtin", {}).get("options", {}).get("instructionFiles", ""))
+PY
+)
+  check "Claude reads both project guides" "claude-md-and-agents-md" "$instructions"
+
   # Every marketplace an enabled plugin depends on must be declared, or the
   # plugin silently never loads on a fresh box.
   missing=$(python3 - "$SETTINGS" <<'PY'

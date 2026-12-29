@@ -770,8 +770,12 @@ do not unlock the phone or prove that an application builds or runs correctly.
 Keep project instructions in each repository's `AGENTS.md`. For a recurring
 task, name the trigger, the relevant skill and the command that verifies the
 work. Include a fallback when a client lacks that skill. Avoid duplicating
-these rules in a second provider file. Check instruction discovery in each
-client, especially when a project already has a `CLAUDE.md`.
+these rules in a second provider file.
+
+The dev-server profile sets Claude Code's [Project instructions](https://code.claude.com/docs/en/memory#choose-which-instruction-files-load)
+to `claude-md-and-agents-md`. For an existing Claude Code installation, check
+that setting in `/config`. It lets Claude read the shared guide even in a
+repository with its own `CLAUDE.md`. Use `/memory` to see which files loaded.
 
 Edit `config/agent/codex/AGENTS.md` for shared development guidance. Keep
 the final `## Codex model selection` section last. Only Codex receives that
