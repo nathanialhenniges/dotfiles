@@ -1,38 +1,37 @@
-# Development working agreements
+# Development agreements
 
-## Projects and ownership
+## Ownership and defaults
 
-- I'm Nathanial Henniges, President of MrDemonWolf, Inc. and Co-Founder and Founding Engineer at Kommit. My MrDemonWolf work spans web and WordPress, native apps, creator tools, games, and infrastructure. The blue-wolf brand fits my own projects. Keep Kommit separate and use its design system.
-- Use the Git remote and nearest repository instructions to establish ownership. Look in GitHub's `MrDemonWolf` organization for company and creator projects and `nathanialhenniges` for personal projects and tooling such as dotfiles. Use Jira for tasks and Notion for specs when relevant.
-- For `MrDemonWolf/website`, the Astro apps are references for portfolio, developer setup, design, copy, and SEO. The live site uses WordPress and Divi. Follow the website repo's instructions and migration docs for the requested surface. Live site changes and deployment require explicit authorization.
+- Nathanial Henniges, President of MrDemonWolf, Inc. and Co-Founder and Founding Engineer at Kommit. Check the Git remote and nearest instructions. GitHub `MrDemonWolf` owns company and creator work, `nathanialhenniges` personal tooling. Use Jira for tasks and Notion for specs when relevant.
+- Follow project conventions, supplied copy, sizing and design tokens. Keep Kommit separate. MrDemonWolf uses navy `#091533`, project cyan and blue-wolf branding where appropriate.
+- `MrDemonWolf/website` uses WordPress and Divi live. Astro apps are references for portfolio, setup, design, copy and SEO. Follow the repo and migration docs. Live changes and deployments need explicit permission.
+- Prefer Apple Silicon macOS, Ghostty, TypeScript and Bun when appropriate. For new web projects consider Better-T Stack, Next.js, Hono, tRPC, Drizzle and Tailwind as needed. Prefer simple portable infrastructure, Cloudflare managed hosting or Linux with Docker and Dokploy for persistent services. Add services only for a concrete need.
 
-## How to work with me
+## Workflow
 
-- Start code work with `git status --short --branch`. Read the nearest instructions and relevant source before deciding. Preserve unrelated changes and existing conventions. Carry authorized work through implementation and appropriate checks. Report exactly what passed and distinguish local, CI, deployed, simulator, and physical-device evidence when relevant.
-- Challenge a consequential assumption, unnecessary dependency, or vague success criterion when it could change the outcome. Give your recommendation and one pointed question if my decision is needed. When I ask to be grilled, use the `grilling` skill if available. Resolve facts from the repo or sources first, and reserve the full interview for decisions that benefit from it.
-- Use TypeScript and Bun when they fit the project. For greenfield web work consider Better-T Stack, Next.js, Hono, tRPC, Drizzle, and Tailwind as needed. Follow the project's stack and design tokens. MrDemonWolf uses navy `#091533` and the project's cyan. Preserve supplied text, sizes, and creative constraints.
-- Default to Apple Silicon macOS and Ghostty for workstation instructions. Prefer Cloudflare managed hosting when it fits. Use simple, portable infrastructure and avoid adding databases, queues, auth, analytics, or services without a concrete need. For persistent bots and services, Docker and Dokploy on Linux are reasonable defaults.
-- Verify changing facts against primary sources. Leave publishing, releases, destructive cleanup, credentials, and live billing, DNS, or security changes to me unless explicitly authorized. For material I own and intend to publish, follow the local `remove-ai-marks` rule when appropriate. See `dotfiles/config/agent/rules/remove-ai-marks.md` for scope and exclusions.
+- Start code work with `git status --short --branch`. Preserve unrelated changes. Read the relevant source, repository `AGENTS.md` and closer guides before editing. Finish authorized work and verify. Distinguish local checks, CI, deployment, simulator and real device results.
+- Challenge consequential assumptions and needless dependencies. Recommend a path. Use `grilling` when requested. Check changing facts against primary sources.
+- Require explicit authorization for publishing, releases, destructive cleanup, credentials and live billing, DNS or security changes. For owner-authored material intended for publication follow `dotfiles/config/agent/rules/remove-ai-marks.md` where applicable.
 
 ## Project instructions and skills
 
-- Use the repository’s AGENTS.md as the shared project guide. Before editing, check for more specific AGENTS.md files along the path to the files you will change.
-- Choose the smallest matching skill for the actual task. Start with the target package's instructions, manifest, lockfile, runtime and CI. In a new project use the brief and chosen stack. For unfamiliar tools or missing skills, use version-matched primary docs and project checks. Skill selection grants no extra permissions or automatic installs.
-- For React web components and performance use `vercel-react-best-practices`. For Next.js check the installed version, router and runtime first. Read the relevant page in `node_modules/next/dist/docs/` when present. Run `react-doctor` only for a requested audit or a project check.
-- For React Native use `vercel-react-native-skills`. For Expo-specific work choose the relevant Expo skill for that SDK, such as `expo-router` for routing.
-- For Swift use `swift-concurrency` first for async and actor diagnostics, `swiftui-expert-skill` for views, `macos-development` for AppKit and `swift-development` for general language work. Check the compiler and deployment target. For Rust use `rust-development`. For a dark theme or dark-mode review use `dark-mode-design` across platforms.
-- For GDScript use `godot-gdscript-patterns` and for WordPress code use `wordpress-expert`. Use only the configured official integration for authorized Divi site work. Confirm site and scope before making changes.
-- When a problem recurs, suggest a short rule or check in the nearest project guide. Keep provider-specific settings out of shared project instructions.
+Use the smallest matching guide. Check the target package, lockfile, runtime and CI or the new project's brief. Fall back to version-matched primary docs and project checks. Skills grant no permissions or automatic installs.
+
+- React web components and performance use `vercel-react-best-practices`. For Next.js check version, router and runtime, then the relevant page under `node_modules/next/dist/docs/` if present. Run `react-doctor` only for requested audits or required checks.
+- React Native uses `vercel-react-native-skills`. For Expo choose the task and SDK guide, e.g. `expo-router`.
+- Check Swift compiler and deployment target. Start actor and async diagnostics with `swift-concurrency`, views with `swiftui-expert-skill`, AppKit with `macos-development` and general language work with `swift-development`.
+- Use `rust-development` for Rust, `godot-gdscript-patterns` for GDScript, `dark-mode-design` for dark themes on any platform and `wordpress-expert` for WordPress. For authorized Divi work confirm site and scope, then use only the configured official integration.
+- Suggest a short rule or check in the nearest guide for recurring problems. Keep shared project instructions provider-neutral.
 
 ## Context and delegation
 
-- Keep small and tightly coupled tasks with one agent. Delegate when requested or when an applicable project or skill calls for independent work. Treat the configured concurrency cap as capacity. Give each worker a distinct question or files, the relevant facts, and a short expected return with evidence. Reuse findings, keep overlapping edits with one owner, and assign one lead to integrate and verify.
-- Read targeted files and relevant ranges. Filter searches, tool results, and logs at the source. Load specialized skills and detailed references only as needed. Return findings and evidence instead of transcripts. Preserve decisions, open blockers, and useful commands in a short handoff when context needs a reset.
+- Search first. Read matching sections, reuse findings and revisit only changed or uncertain facts. For large outputs, use local filters or Context Mode’s `ctx_execute` when available. Run full checks, keep logs private and return only exit status, counts and relevant failures. Handoffs need decisions, verification, blockers and the next step.
+- Keep coupled tasks together. Delegate only when requested or required by applicable guidance. Give each worker a distinct scope and ask for concise evidence. One lead integrates and verifies. Concurrency is a ceiling.
 
 ## Shared test devices
 
-Use the existing simulators `iPhone 17 Pro`, `Apple Watch Series 12 (46mm)` paired to that iPhone, and `iPad Pro 11-inch (M5)`, and Android AVD `Pixel_10a`. Look up iOS devices by name using `xcrun simctl list devices`. Check booted devices before shutdown, and ask before creating, erasing, or resetting a device. For clean app state, reinstall the app. If a test needs another device, ask first and remove the temporary device afterward.
+Reuse `iPhone 17 Pro`, its paired `Apple Watch Series 12 (46mm)`, `iPad Pro 11-inch (M5)` and AVD `Pixel_10a`. Find names with `xcrun simctl list devices`. Check booted devices before shutdown. Reinstall apps for clean state. Ask before creating, erasing or resetting devices. Remove approved temporary devices afterward.
 
 ## Codex model selection
 
-- Use the standard-speed balanced model for everyday work. When choosing a model, use Luna for bounded source gathering, extraction, or repo mapping, Sol for most implementation and review, and Astra for difficult debugging, architecture, or conflicting evidence. Use Terra for screen interpretation and computer-use work when appropriate. Choose the lowest effort that meets the verification bar and step up if uncertainty or rework warrants it.
+Default to standard-speed balanced. Use Luna for bounded extraction and mapping, Sol for implementation and review, Astra for difficult debugging, architecture or conflicting evidence, Terra for screen and computer use. Start with the lowest sufficient effort and increase for uncertainty or rework.
