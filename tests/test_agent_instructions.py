@@ -44,6 +44,15 @@ class InstructionsTest(unittest.TestCase):
         self.assertTrue((apple / 'SKILL.md').is_file())
         self.assertEqual(module.fingerprint(apple), module.fingerprint(agent / 'codex/skills/swiftui-expert-skill'))
 
+    def test_optional_swift_reviewer_stays_explicit(self):
+        agent = ROOT / 'config/agent'
+        reviewer = Path('skills/swift-concurrency-pro')
+        for name in ('SKILL.md', 'agents/openai.yaml'):
+            self.assertEqual((agent / 'codex' / reviewer / name).read_text(),
+                             (agent / 'claude' / reviewer / name).read_text())
+        policy = (agent / 'codex' / reviewer / 'agents/openai.yaml').read_text()
+        self.assertIn('allow_implicit_invocation: false', policy)
+
     def test_preserves_personal_rules_and_updates_without_duplicates(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)

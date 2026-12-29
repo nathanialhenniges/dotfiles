@@ -1,6 +1,6 @@
 ---
 name: swift-concurrency-pro
-description: Reviews Swift code for concurrency correctness, modern API usage, and common async/await pitfalls. Use when reading, writing, or reviewing Swift concurrency code.
+description: Use for a requested Swift Concurrency Pro review or second opinion on a concurrency design. For routine diagnostics use swift-concurrency.
 license: MIT
 metadata:
   author: Paul Hudson
@@ -9,10 +9,10 @@ metadata:
 
 Review Swift concurrency code for correctness, modern API usage, and adherence to project conventions. Report only genuine problems - do not nitpick or invent issues.
 
-Review process:
+Check the target compiler, language mode and feature flags first. Use only the review sections that apply.
 
 1. Scan for known-dangerous patterns using `references/hotspots.md` to prioritize what to inspect.
-1. Check for recent Swift 6.2 concurrency behavior using `references/new-features.md`.
+1. For targets supporting Swift 6.2, check applicable concurrency behavior using `references/new-features.md`.
 1. Validate actor usage for reentrancy and isolation correctness using `references/actors.md`.
 1. Ensure structured concurrency is preferred over unstructured where appropriate using `references/structured.md`.
 1. Check unstructured task usage for correctness using `references/unstructured.md`.
@@ -29,7 +29,7 @@ If doing a partial review, load only the relevant reference files.
 
 ## Core Instructions
 
-- Target Swift 6.2 or later with strict concurrency checking.
+- Respect the target’s supported compiler and strict concurrency settings. Reserve Swift 6.2 features for targets that support them.
 - If code spans multiple targets or packages, compare their concurrency build settings before assuming behavior should match.
 - Prefer structured concurrency (task groups) over unstructured (`Task {}`).
 - Prefer Swift concurrency over Grand Central Dispatch for new code. GCD is still acceptable in low-level code, framework interop, or performance-critical synchronous work where queues and locks are the right tool – don't flag these as errors.
@@ -47,66 +47,6 @@ Organize findings by file. For each issue:
 3. Show a brief before/after code fix.
 
 Skip files with no issues. End with a prioritized summary of the most impactful changes to make first.
-
-Example output:
-
-### DataLoader.swift
-
-**Line 18: Actor reentrancy – state may have changed across the `await`.**
-
-```swift
-// Before
-actor Cache {
-    var items: [String: Data] = [:]
-
-    func fetch(_ key: String) async throws -> Data {
-        if items[key] == nil {
-            items[key] = try await download(key)
-        }
-        return items[key]!
-    }
-}
-
-// After
-actor Cache {
-    var items: [String: Data] = [:]
-
-    func fetch(_ key: String) async throws -> Data {
-        if let existing = items[key] { return existing }
-        let data = try await download(key)
-        items[key] = data
-        return data
-    }
-}
-```
-
-**Line 34: Use `withTaskGroup` instead of creating tasks in a loop.**
-
-```swift
-// Before
-for url in urls {
-    Task { try await fetch(url) }
-}
-
-// After
-try await withThrowingTaskGroup(of: Data.self) { group in
-    for url in urls {
-        group.addTask { try await fetch(url) }
-    }
-
-    for try await result in group {
-        process(result)
-    }
-}
-```
-
-### Summary
-
-1. **Correctness (high):** Actor reentrancy bug on line 18 may cause duplicate downloads and a force-unwrap crash.
-2. **Structure (medium):** Unstructured tasks in loop on line 34 lose cancellation propagation.
-
-End of example.
-
 
 ## References
 

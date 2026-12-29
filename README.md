@@ -791,6 +791,8 @@ The portable pack includes [Vercel's React rules](https://github.com/vercel-labs
 and [Swift Concurrency 2.4.0](https://github.com/AvdLee/Swift-Concurrency-Agent-Skill/tree/73194a07a3f1ae43bcd0a2c985a9c49c0a8d371f).
 The local editions prefer existing dependencies, check compiler support
 and keep traces private. The React index links to individual rules.
+Use `swift-concurrency` for async and actor diagnostics. For a second opinion,
+request `swift-concurrency-pro` by name in Codex.
 Rust and dark mode use short local guides.
 
 Edit `config/agent/codex/AGENTS.md` for shared development guidance. Keep

@@ -49,38 +49,11 @@ Review implications:
 - If a protocol requirement truly must be callable from anywhere, this model is the wrong fit.
 
 
-## Run `nonisolated` async functions on the caller's actor by default
+## Check the caller's isolation
 
-Swift 6.2 changes the mental model for plain async methods. A `nonisolated` async function now stays on the caller's actor unless something explicitly offloads it elsewhere.
+For a plain nonisolated async function, check the defining module's `NonisolatedNonsendingByDefault` setting. With the feature enabled, the function inherits the caller's isolation by default. Without it, the earlier default uses the generic executor. Check for explicit annotations too. This setting is independent of default actor isolation. See [SE-0461](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0461-async-function-isolation.md).
 
-```swift
-struct Measurements {
-    func fetchLatest() async throws -> [Double] {
-        let url = URL(string: "https://hws.dev/readings.json")!
-        let (data, _) = try await URLSession.shared.data(from: url)
-        return try JSONDecoder().decode([Double].self, from: data)
-    }
-}
-
-@MainActor
-struct WeatherStation {
-    let measurements = Measurements()
-
-    func getAverageTemperature() async throws -> Double {
-        let readings = try await measurements.fetchLatest()
-        return readings.reduce(0, +) / Double(readings.count)
-    }
-}
-```
-
-Before Swift 6.2, the call to `measurements.fetchLatest()` would leave the caller's actor automatically. In Swift 6.2 and later, it stays on the caller's actor unless you say otherwise.
-
-Review implications:
-
-- Plain async on an owned helper no longer implies background execution.
-- This removes a whole class of "sending risks causing data races" diagnostics.
-- If the old behavior is actually desired, the function needs explicit offloading.
-
+Check the synchronous work inside an async helper. A network wait can suspend while decoding a large response can still block the caller's actor.
 
 ## Offloading work with `@concurrent`
 

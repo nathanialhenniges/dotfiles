@@ -20,7 +20,7 @@
 - Choose the smallest matching skill for the actual task. Start with the target package's instructions, manifest, lockfile, runtime and CI. In a new project use the brief and chosen stack. For unfamiliar tools or missing skills, use version-matched primary docs and project checks. Skill selection grants no extra permissions or automatic installs.
 - For React web components and performance use `vercel-react-best-practices`. For Next.js check the installed version, router and runtime first. Read the relevant page in `node_modules/next/dist/docs/` when present. Run `react-doctor` only for a requested audit or a project check.
 - For React Native use `vercel-react-native-skills`. For Expo-specific work choose the relevant Expo skill for that SDK, such as `expo-router` for routing.
-- For Swift choose `swift-development`, `macos-development`, `swiftui-expert-skill` or `swift-concurrency` by task and deployment target. For Rust use `rust-development`. For a dark theme or dark-mode review use `dark-mode-design` across platforms.
+- For Swift use `swift-concurrency` first for async and actor diagnostics, `swiftui-expert-skill` for views, `macos-development` for AppKit and `swift-development` for general language work. Check the compiler and deployment target. For Rust use `rust-development`. For a dark theme or dark-mode review use `dark-mode-design` across platforms.
 - For GDScript use `godot-gdscript-patterns` and for WordPress code use `wordpress-expert`. Use only the configured official integration for authorized Divi site work. Confirm site and scope before making changes.
 - When a problem recurs, suggest a short rule or check in the nearest project guide. Keep provider-specific settings out of shared project instructions.
 

@@ -64,9 +64,9 @@ Task {
 
 ## Blocking the main actor with synchronous work
 
-**Failure:** CPU-intensive work runs on `@MainActor` (or inside `Task {}` called from `@MainActor`), causing UI freezes. In Swift 6.2 this is more likely because `nonisolated` async functions now stay on the caller's executor by default.
+**Failure:** CPU-intensive work runs on `@MainActor` (or inside `Task {}` called from `@MainActor`), causing UI freezes. Check whether an async helper inherits the caller's isolation under `NonisolatedNonsendingByDefault`.
 
-**Fix:** Move the expensive work into an explicitly offloaded function using `@concurrent`, or use `Task.detached` as a last resort.
+**Fix:** Isolate heavy computation from UI updates. Use `@concurrent` only with a supporting compiler. Verify cancellation and measure UI responsiveness.
 
 
 ## Unbounded AsyncStream buffer
