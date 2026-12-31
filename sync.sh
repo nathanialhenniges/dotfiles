@@ -261,7 +261,8 @@ if [ "$profile" != "mac-mini" ] && [ -d "$HOME/.claude/skills" ]; then
   fi
 fi
 if [ "$profile" != "mac-mini" ] && [ -d "$HOME/.codex/skills" ]; then
-  if sync_tree "$HOME/.codex/skills" "$DOTFILES_DIR/config/agent/codex/skills" --exclude=.system/; then
+  # Canvas Design stays retired from Codex even if an older machine still has it.
+  if sync_tree "$HOME/.codex/skills" "$DOTFILES_DIR/config/agent/codex/skills" --exclude=.system/ --exclude=/canvas-design; then
     echo "  synced   .codex/skills (excluding CLI-owned .system)"
   else
     echo "  skipped  .codex/skills (contains symlinks or secret patterns)"

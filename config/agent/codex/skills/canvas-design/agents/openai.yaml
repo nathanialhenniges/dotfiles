@@ -1,4 +1,0 @@
-interface:
-  display_name: "Canvas Design"
-  short_description: "Create polished static visual artifacts"
-  default_prompt: "Use $canvas-design to help with this task."
