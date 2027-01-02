@@ -1,8 +1,16 @@
-# dotfiles - Personal Development Environment
+# Dotfiles
 
-Configuration files and setup scripts for my development
-environment. Everything is managed with simple copy scripts —
-no symlinks, no stow, no risk of losing configs.
+Shell configuration and setup scripts for my development environment.
+
+## Choose your setup
+
+- **Mac:** [Bootstrap a new Mac](#getting-started) or [update an existing setup](#usage).
+- **Mac mini (shell only):** Run `./mini.sh` from this checkout to apply the Zsh profile.
+- **Ubuntu Desktop:** Start with [`linux-setup`](https://github.com/nathanialhenniges/linux-setup).
+- **Linux server:** [Set up the shell](#server-setup) or [install the development toolchain](#dev-server-setup).
+
+Other setups: [OpenWrt](#openwrt-travel-router), [shared hosting](#shared-hosting-setup),
+and [Codespaces](#github-codespaces).
 
 **[Creator projects](docs/creator-projects/README.md)** · Copy the
 [YouTube](docs/creator-projects/youtube.md),
@@ -12,9 +20,6 @@ No machine setup required.
 
 ## Features
 
-- **One-command setup** — Clone the repo and run `install.sh`
-  to bootstrap a new machine with all dotfiles, packages,
-  Oh My Zsh + plugins, and Node.js.
 - **Simple sync** — Run `sync.sh` to capture your latest
   system dotfiles into the repo for version control.
 - **Automatic backups** — Existing dotfiles are backed up
@@ -26,6 +31,9 @@ No machine setup required.
   `~/.secrets`, which is never committed to git.
 
 ## Getting Started
+
+For a full macOS setup, `install.sh` installs dotfiles, packages, Oh My Zsh
+and its plugins, and Node.js.
 
 > **Ubuntu Desktop:** do not run the general `install.sh`. Use the dedicated
 > [`linux-setup`](https://github.com/nathanialhenniges/linux-setup) repository,

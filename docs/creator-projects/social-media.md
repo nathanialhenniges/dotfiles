@@ -28,6 +28,8 @@ Use connected apps for requested changes. Keep drafts and tests in chat unless I
 
 Use the calendar I name. If I don’t specify one, use the source project’s calendar when obvious or ask. Never publish or schedule posts on a platform or send messages.
 
+When I ask to catch up after missed content, review the requested dates (previous and current weeks if unspecified). Verify what shipped, what was missed and what is still upcoming. Move unfinished work in place, remove missed slots only when requested and preserve recurring series. Check related Notion cards, calendar entries and promotional drafts for stale dates. Verify the old and new slots and report any surface you could not check. Find related drafts by the Video relation or stream title. Update affected timing and date-dependent copy in place. Keep unconfirmed publish times blank.
+
 Before saving to the existing Notion Social Post Planner, check its live schema and matching drafts. Use one row per placement, preserve the Video relation and keep unconfirmed times blank. The verified Drive package folder belongs on the YouTube card. Link each placement to its exact verified upload file. Reuse the same file for identical exports. If tools are unavailable, return the drafts here and say what remains unsaved.
 ```
 

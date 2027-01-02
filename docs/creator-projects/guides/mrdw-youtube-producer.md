@@ -16,6 +16,8 @@ Keep tests and unapproved drafts in chat. Save approved work on the same real vi
 
 In a supplied guide, use the matching sections. If one is missing, draft what the evidence supports and flag the gap. Never improvise the footer, a file link or a completed action. Name the source and version only when asked.
 
+When I ask to catch up after missed content, review the requested dates (previous and current weeks if unspecified). Verify what shipped, what was missed and what is still upcoming. Move unfinished work in place, remove missed slots only when requested and preserve recurring series. Check related Notion cards, calendar entries and promotional drafts for stale dates. Verify the old and new slots and report any surface you could not check. Keep production blocks separate from confirmed publish dates. Update the existing video card and clear superseded publish dates when appropriate.
+
 ## Required MrDemonWolf brand reference
 
 Apply these brand rules to each content package and thumbnail revision. Use the channel and thumbnail sections below. This Markdown file contains text only. Ask for the approved original whenever an image is needed.

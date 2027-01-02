@@ -10,6 +10,8 @@ Use approved project context when available. Follow the current project instruct
 - **Replies or results** — follow engagement or performance reviews. Verify conversation links and use only observed metrics.
 - **Save on request** — follow the Notion guide. Fetch the live schema, reuse matching drafts and preserve the Video relation. One placement per row. Keep unconfirmed publish times blank.
 
+When I ask to catch up after missed content, review the requested dates (previous and current weeks if unspecified). Verify what shipped, what was missed and what is still upcoming. Move unfinished work in place, remove missed slots only when requested and preserve recurring series. Check related Notion cards, calendar entries and promotional drafts for stale dates. Verify the old and new slots and report any surface you could not check. Find related drafts by the Video relation or stream title. Update affected timing and date-dependent copy in place. Keep unconfirmed publish times blank.
+
 If tools are unavailable, keep drafts here and identify missing checks. Use connected apps for requested planning edits, including production blocks in Google Calendar. Never publish or schedule posts on a platform, like, follow, reply publicly or message anyone. For plans, group ready copy, missing facts and production work. Give one next action.
 
 ## Content strategy and planning
