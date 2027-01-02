@@ -14,6 +14,10 @@ max_concurrent_threads_per_session = 6
 
 [features]
 js_repl = false
+omit_skill_descriptions = false
+
+[skills]
+max_context_tokens = 5500
 
 [tui]
 status_line = ["model-with-reasoning", "current-dir", "git-branch", "branch-changes", "pull-request-number", "context-used", "five-hour-limit", "weekly-limit", "task-progress"]
